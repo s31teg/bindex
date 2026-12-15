@@ -71,7 +71,7 @@ The page uses ES modules, which a browser will not load from a `file:` address, 
 python3 -m http.server 8080 --directory site
 ```
 
-and open <http://localhost:8080/insert/>. Node can do the same with `npx http-server site`, but the Python one needs nothing installed. The end-to-end test `e2e/70-insert-generator.spec.ts` serves the folder itself, under `/Bindex/`, to prove that the addresses are relative.
+and open <http://localhost:8080/insert/>. Node can do the same with `npx http-server site`, but the Python one needs nothing installed. The end-to-end test `e2e/70-insert-generator.spec.ts` serves the folder itself, under `/bindex/`, to prove that the addresses are relative.
 
 ## How the shape is tested
 

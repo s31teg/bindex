@@ -174,7 +174,7 @@ describe("the site asks nothing of any other origin", () => {
       // A link a person can follow is not a request the page makes: only an
       // <a href> to this repository is let through.
       const text = read(file).replace(
-        /<a\b[^>]*\bhref="https:\/\/github\.com\/[^"/]+\/Bindex(?:\/[^"]*)?"/g,
+        /<a\b[^>]*\bhref="https:\/\/github\.com\/[^"/]+\/bindex(?:\/[^"]*)?"/g,
         "<a",
       );
       for (const match of text.matchAll(/(?:https?:)?\/\/[A-Za-z0-9.-]+/g)) {

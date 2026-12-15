@@ -87,7 +87,7 @@ This is how to run bindex as a Portainer stack that Portainer builds from this r
 
 | Field | Value |
 |---|---|
-| Repository URL | `https://github.com/s31teg/Bindex.git` |
+| Repository URL | `https://github.com/s31teg/bindex.git` |
 | Repository reference | `refs/heads/main` |
 | Compose path | `docker-compose.yml`, which is the file's name and what Portainer asks for by default |
 

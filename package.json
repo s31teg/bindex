@@ -6,11 +6,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/s31teg/Bindex.git"
+    "url": "git+https://github.com/s31teg/bindex.git"
   },
-  "homepage": "https://github.com/s31teg/Bindex#readme",
+  "homepage": "https://github.com/s31teg/bindex#readme",
   "bugs": {
-    "url": "https://github.com/s31teg/Bindex/issues"
+    "url": "https://github.com/s31teg/bindex/issues"
   },
   "keywords": [
     "inventory",

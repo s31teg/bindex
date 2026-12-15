@@ -51,7 +51,7 @@ export class SafeFetchError extends UnavailableError {
 }
 
 export const MAX_REDIRECTS = 3;
-export const USER_AGENT = `Bindex/${pkg.version}`;
+export const USER_AGENT = `bindex/${pkg.version}`;
 
 export type FetchLike = (input: string, init: RequestInit) => Promise<Response>;
 

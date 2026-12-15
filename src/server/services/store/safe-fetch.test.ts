@@ -286,7 +286,7 @@ describe("safeFetch against a local server", () => {
     expect(init?.credentials).toBe("omit");
     const sent = seen.at(-1)?.headers ?? {};
     expect(sent["user-agent"]).toBe(USER_AGENT);
-    expect(USER_AGENT).toMatch(/^Bindex\/\d+\.\d+\.\d+/);
+    expect(USER_AGENT).toMatch(/^bindex\/\d+\.\d+\.\d+/);
     expect(sent.cookie).toBeUndefined();
     expect(sent.authorization).toBeUndefined();
     expect(sent.referer).toBeUndefined();

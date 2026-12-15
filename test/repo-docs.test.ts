@@ -195,7 +195,7 @@ describe("public repository files", () => {
         `<picture>\\s*<source media="\\(prefers-color-scheme: dark\\)" srcset="docs/screenshots/${dark}">\\s*<img src="docs/screenshots/${light}" alt="[^"]+"[^>]*>\\s*</picture>`,
       ),
     );
-    expect(section).toContain("https://s31teg.github.io/Bindex/gridfinity/");
+    expect(section).toContain("https://s31teg.github.io/bindex/gridfinity/");
     expect(section.indexOf("<picture>")).toBeLessThan(section.indexOf("\n- "));
   });
 
@@ -1271,7 +1271,7 @@ describe("installing, backing up and restoring: what Compose and the documents s
   it("has a Deploying with Portainer section that says what has not been tried", () => {
     const text = section(deployment, "## Deploying with Portainer");
     for (const part of [
-      "https://github.com/s31teg/Bindex.git",
+      "https://github.com/s31teg/bindex.git",
       "refs/heads/main",
       "docker-compose.yml",
       "POSTGRES_PASSWORD",

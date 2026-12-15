@@ -20,7 +20,7 @@ import {
  * Flow 70: the scoop insert generator, the static site in site/.
  *
  * The spec serves the site folder itself from a small node:http server on a
- * free port, under the sub-path /Bindex/ the way GitHub Pages serves a project
+ * free port, under the sub-path /bindex/ the way GitHub Pages serves a project
  * site, so that an address that starts with a slash would fail here. The app
  * and its database are not used.
  *
@@ -42,7 +42,7 @@ import {
  */
 
 const SITE = resolve(__dirname, "..", "site");
-const BASE_PATH = "/Bindex/";
+const BASE_PATH = "/bindex/";
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -301,7 +301,7 @@ for (const profile of PROFILES) {
       const repository = page.getByRole("link", { name: /bindex on GitHub/ });
       await expect(repository).toHaveAttribute(
         "href",
-        /^https:\/\/github\.com\/[^/]+\/Bindex$/,
+        /^https:\/\/github\.com\/[^/]+\/bindex$/,
       );
       await page
         .getByRole("link", { name: /Open the insert generator/ })
@@ -798,7 +798,7 @@ test("the site asks for nothing outside its own folder", async ({
 }) => {
   const { page, context, watched } = await open(browser, PROFILES[1].options);
   await settled(page);
-  // Every request went to the test's own server and stayed under /Bindex/.
+  // Every request went to the test's own server and stayed under /bindex/.
   for (const url of watched.requests) {
     const parsed = new URL(url);
     expect(parsed.origin).toBe(origin);

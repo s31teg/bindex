@@ -11,7 +11,7 @@ To report a security problem, see [SECURITY.md](SECURITY.md) and do not open a p
 You need Node.js 26 or newer, npm, and (to run the app, not to run most tests) a PostgreSQL 14 or newer server. The tests run on an in-memory PostgreSQL (PGlite) and need no server.
 
 ```sh
-git clone https://github.com/s31teg/Bindex.git
+git clone https://github.com/s31teg/bindex.git
 cd bindex
 npm ci
 cp .env.example .env.local

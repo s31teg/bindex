@@ -47,7 +47,7 @@ bindex's owner keeps parts in organiser boxes. The repository also holds a small
   </picture>
 </p>
 
-- **Where.** Once GitHub Pages is switched on for the repository, the page is at <https://s31teg.github.io/Bindex/insert/>. The files are in the [`site/`](site/) folder, and [docs/site.md](docs/site.md) says how it is laid out, published and run on your own machine.
+- **Where.** Once GitHub Pages is switched on for the repository, the page is at <https://s31teg.github.io/bindex/insert/>. The files are in the [`site/`](site/) folder, and [docs/site.md](docs/site.md) says how it is laid out, published and run on your own machine.
 - **It runs in your browser.** Plain JavaScript and WebGL, no server, no account, no tracking, no library and no request to any other site. The address of the page holds your values, so a link reproduces an insert.
 - **What was checked.** At the default dimensions the generated shape matches the original design's volume, surface area, centre of mass and bounding box, and the surface lies within a few hundredths of a millimetre of a reference mesh of it. Hundreds of combinations of values, from each field's lowest to its highest, each gave a closed solid with every face pointing outward and a volume that agrees with a second calculation written from the description of the shape; more than a hundred of them were also searched for faces that pass through each other, and none had any; both file writers are read back by the tests. A combination that would fold the shape over itself, leave no flat base, leave the label pocket without a wall or make the insert deeper than the bin is refused with a sentence that says which value to change. Testing cannot try every combination, so an odd accepted one could still make a poor shape.
 - **What was not.** Nobody on the project has printed a generated file or sliced one, and the 3MF has not been tried against a 3MF validator. The STL and the 3MF of two sizes were loaded once with the command line of Bambu Studio 02.09.02.62, which read each as one sound part of the right size. Treat the first print as a test.
@@ -63,7 +63,7 @@ A second page makes a **Gridfinity bin** of the grid size you choose, with a fla
   </picture>
 </p>
 
-- **Where.** <https://s31teg.github.io/Bindex/gridfinity/>, from the same [`site/`](site/) folder; [docs/site.md](docs/site.md) describes it. Like the insert page it runs in your browser and asks nothing of any other site.
+- **Where.** <https://s31teg.github.io/bindex/gridfinity/>, from the same [`site/`](site/) folder; [docs/site.md](docs/site.md) describes it. Like the insert page it runs in your browser and asks nothing of any other site.
 - **The files.** STL or 3MF. With grooves, the file holds the bin and a divider for every groove, lying flat beside it; your slicer can split them into separate objects.
 - **What was checked.** Thousands of combinations of size, edge, shelf, pocket, lip and grooves were each made into a closed solid of the right outside size with no face passing through another, and a combination that cannot work is refused with a sentence that says which value to change.
 - **What was not.** Nobody on the project has printed one. The Gridfinity dimensions (42 mm units, 7 mm height units, the feet and the stacking lip) follow the published dimensions as this project understands them and were not tried on a baseplate, and the play of a divider in its groove is a first guess. Treat the first print as a test.
@@ -108,7 +108,7 @@ A second page makes a **Gridfinity bin** of the grid size you choose, with a fla
 You need Docker with Compose, on a machine that stays on.
 
 ```sh
-git clone https://github.com/s31teg/Bindex.git
+git clone https://github.com/s31teg/bindex.git
 cd bindex
 cp .env.example .env
 ```
