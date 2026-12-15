@@ -1551,14 +1551,14 @@ describe("a printer that cannot be reached, with stored formats not yet verified
     const printer = await printerFor(zebra);
     const item = await insert();
     const spy = hangConnections();
-    let elapsed = 0;
     try {
-      const started = Date.now();
       const result = await printLabels(t.db, {
         targets: [{ itemId: item.id, copies: 1 }],
         actor: ACTOR,
       });
-      elapsed = Date.now() - started;
+      // One connection opened is one wait. The time it took is not measured:
+      // on a busy machine the database work beside the 500 ms wait took the
+      // total past any limit short of the 1 s that two waits would take.
       expect(spy).toHaveBeenCalledTimes(1);
       expect(result.jobs[0]).toMatchObject({ status: "failed", attempts: 1 });
       expect(result.jobs[0]?.error).toBe(
@@ -1567,8 +1567,6 @@ describe("a printer that cannot be reached, with stored formats not yet verified
     } finally {
       spy.mockRestore();
     }
-    // The connect limit is 500 ms in these tests; a second wait would make it 1 s.
-    expect(elapsed).toBeLessThan(900);
     expect(zebra.jobs).toHaveLength(0);
     const retried = await retryPending(t.db, { printerId: printer.id });
     expect(retried.jobs.map((job) => job.status)).toEqual(["sent"]);

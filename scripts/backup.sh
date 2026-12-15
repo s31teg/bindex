@@ -67,9 +67,14 @@ backup() {
 
   # Nothing is promoted until it is complete, and a failed run leaves nothing
   # behind that could be mistaken for a backup.
+  #
+  # The shell opens the archive itself and tar writes to standard output. With
+  # `tar -czf FILE`, GNU tar leaves the file to a gzip child, and when tar
+  # fails early that child can create FILE after the `rm` below has run,
+  # leaving a .tmp behind (seen on a slow machine).
   if ! pg_dump -Fc -f "$db_tmp" ||
     ! mv "$db_tmp" "$db_final" ||
-    ! tar -czf "$media_tmp" -C "$MEDIA_DIR" . ||
+    ! tar -czf - -C "$MEDIA_DIR" . >"$media_tmp" ||
     ! mv "$media_tmp" "$media_final"; then
     rm -f "$db_tmp" "$media_tmp" "$db_final" "$media_final"
     return 1
