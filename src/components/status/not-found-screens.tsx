@@ -27,7 +27,7 @@ export function ItemNotFoundScreen() {
             </Button>
           }
         >
-          The label may be from another Bindex, or the item was deleted. Search
+          The label may be from another bindex, or the item was deleted. Search
           by name, spec or code instead.
         </EmptyState>
       </PageBody>
@@ -44,7 +44,7 @@ export function PlaceNotFoundScreen() {
           title="No place with that code"
           action={<Button href="/places">All places</Button>}
         >
-          The label may be from another Bindex, or the place was deleted.
+          The label may be from another bindex, or the place was deleted.
         </EmptyState>
       </PageBody>
     </>
@@ -52,7 +52,7 @@ export function PlaceNotFoundScreen() {
 }
 
 /**
- * An address that is no page of Bindex: the lockup, one sentence, the way back.
+ * An address that is no page of bindex: the lockup, one sentence, the way back.
  *
  * `insideShell` is for a page of the signed-in shell that returns the screen
  * as a value (a stale link to a draft or a stock check): the shell's own

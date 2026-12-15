@@ -3,7 +3,7 @@
  * contract): a valid EAN-13 or UPC-A with a correct check digit from random
  * digits, new for every call, so no two tests (and no two items) ever carry
  * the same number. Pure, with no imports: the specs reach it through
- * `e2e/support/data.ts`, and `test/barcode-maker.test.ts` holds it to Bindex's
+ * `e2e/support/data.ts`, and `test/barcode-maker.test.ts` holds it to bindex's
  * own rule for what a retail number is.
  */
 

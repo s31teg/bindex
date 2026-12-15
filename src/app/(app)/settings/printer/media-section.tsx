@@ -67,7 +67,7 @@ const ROLLS = [
 
 /**
  * The Media card. While "Print 50 × 40 mm labels too" is on it starts with
- * "Roll in this printer": what the owner says the printer holds. Bindex never
+ * "Roll in this printer": what the owner says the printer holds. bindex never
  * reads the roll from the printer; it sends each size only to a printer set
  * to that roll. The width and height below stay the 35 × 15 mm roll's.
  */
@@ -143,7 +143,7 @@ export function MediaSection({
           />
           <ResultNote note={rollNote.note} />
           <p className="type-caption text-muted">
-            Bindex sends each size only to a printer set to that roll. Change
+            bindex sends each size only to a printer set to that roll. Change
             this when you change the roll, after calibrating (hold PAUSE and
             CANCEL for 2 seconds, or Calibrate under Test).
           </p>
@@ -151,7 +151,7 @@ export function MediaSection({
       ) : (
         <>
           <p className="type-small m-0 text-muted">
-            Bindex prints only 35 × 15 mm labels. The switch for 50 × 40 mm
+            bindex prints only 35 × 15 mm labels. The switch for 50 × 40 mm
             labels is in Label settings, under Label sizes.
           </p>
           <p className="m-0">
@@ -279,7 +279,7 @@ export function MediaSection({
         open={confirming}
         onClose={() => setConfirming(false)}
         title="Change the printer's settings?"
-        description="This sends the label size, tracking, darkness and speed to the printer and changes its own settings. Every label printed afterwards uses them, from Bindex or from anything else."
+        description="This sends the label size, tracking, darkness and speed to the printer and changes its own settings. Every label printed afterwards uses them, from bindex or from anything else."
         confirmLabel="Apply to printer"
         onConfirm={() => {
           setConfirming(false);

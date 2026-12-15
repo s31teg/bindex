@@ -33,13 +33,13 @@ describe("binary STL", () => {
   it("has an 80-byte header that says what the file is and its size, and is not mistaken for text", () => {
     const header = decoder.decode(bytes.subarray(0, 80));
     expect(
-      header.startsWith("Bindex scoop insert, 53.4 x 36.6 x 39.5 mm"),
+      header.startsWith("bindex scoop insert, 53.4 x 36.6 x 39.5 mm"),
     ).toBe(true);
     expect(header.startsWith("solid")).toBe(false);
     for (let i = 0; i < 80; i++) expect(bytes[i]).toBeLessThan(128);
     // Without a label the size is the mesh's own box.
     const plain = decoder.decode(writeStl(mesh).subarray(0, 80));
-    expect(plain.startsWith("Bindex scoop insert, 53.4 x 36.6 x 39.5 mm")).toBe(
+    expect(plain.startsWith("bindex scoop insert, 53.4 x 36.6 x 39.5 mm")).toBe(
       true,
     );
   });

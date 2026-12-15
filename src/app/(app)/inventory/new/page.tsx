@@ -71,7 +71,7 @@ async function NewItem({
   const one = (value: string | string[] | undefined) =>
     (Array.isArray(value) ? value[0] : value) ?? "";
   const kind = one(params.kind) === "tool" ? "tool" : "part";
-  // From Put away's "Add it to Bindex": the packet's barcode, checked, and that Back goes to the scanner.
+  // From Put away's "Add it to bindex": the packet's barcode, checked, and that Back goes to the scanner.
   const carry = carryFromParams(params.barcode, params.back);
   const db = getDb();
   const [tree, resolved, defaultMinQty] = await Promise.all([

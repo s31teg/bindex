@@ -29,7 +29,7 @@ const GOOD = {
   materials: ["Stainless A2", "Black oxide"],
   packs: [100],
   sources:
-    "Lengths read from my own packets; head sizes are the standard's, which Bindex already draws.",
+    "Lengths read from my own packets; head sizes are the standard's, which bindex already draws.",
 };
 
 const part = (change: Record<string, unknown> = {}) => ({ ...GOOD, ...change });
@@ -715,13 +715,13 @@ describe("7. material_finish", () => {
         code: "material_finish",
         level: "blocking",
         field: "materials.1",
-        text: 'Bindex draws a round magnet in steel only, so "Brass" cannot be shown. Remove it, or choose a material drawn in steel.',
+        text: 'bindex draws a round magnet in steel only, so "Brass" cannot be shown. Remove it, or choose a material drawn in steel.',
       },
       {
         code: "material_finish",
         level: "blocking",
         field: "materials.2",
-        text: 'Bindex draws a round magnet in steel only, so "Black oxide" cannot be shown. Remove it, or choose a material drawn in steel.',
+        text: 'bindex draws a round magnet in steel only, so "Black oxide" cannot be shown. Remove it, or choose a material drawn in steel.',
       },
     ]);
   });
@@ -736,7 +736,7 @@ describe("7. material_finish", () => {
       materials: ["Black oxide"],
     });
     expect(only(plunger, "material_finish")[0]?.text).toBe(
-      'Bindex draws a smooth ball spring plunger in steel only, so "Black oxide" cannot be shown. Remove it, or choose a material drawn in steel.',
+      'bindex draws a smooth ball spring plunger in steel only, so "Black oxide" cannot be shown. Remove it, or choose a material drawn in steel.',
     );
     const bt = findings({
       format: 1,
@@ -749,7 +749,7 @@ describe("7. material_finish", () => {
     expect(only(bt, "material_finish").map((f) => [f.field, f.text])).toEqual([
       [
         "materials.1",
-        'Bindex draws a self-tapping screw in steel or black only, so "Brass" cannot be shown. Remove it, or choose a material drawn in steel or black.',
+        'bindex draws a self-tapping screw in steel or black only, so "Brass" cannot be shown. Remove it, or choose a material drawn in steel or black.',
       ],
     ]);
   });
@@ -923,7 +923,7 @@ describe("10. size_draws", () => {
         code: "size_draws",
         level: "blocking",
         field: "sizes.0.length",
-        text: "M3×4.6×5.7, length: Bindex draws this in steps of 0.5 mm. Use 5.5.",
+        text: "M3×4.6×5.7, length: bindex draws this in steps of 0.5 mm. Use 5.5.",
       },
     ]);
     const diameter = only(
@@ -934,14 +934,14 @@ describe("10. size_draws", () => {
       "size_draws",
     );
     expect(diameter[0]?.text).toBe(
-      "M3×4.64×5, outside diameter: Bindex draws this in steps of 0.1 mm. Use 4.6.",
+      "M3×4.64×5, outside diameter: bindex draws this in steps of 0.1 mm. Use 4.6.",
     );
     const screw = only(
       findings(part({ sizes: [{ thread: "M3", length: 8.3 }] })),
       "size_draws",
     );
     expect(screw[0]?.text).toBe(
-      "M3×8.3, length: Bindex draws this in steps of 0.5 mm. Use 8.5.",
+      "M3×8.3, length: bindex draws this in steps of 0.5 mm. Use 8.5.",
     );
   });
 
@@ -1123,7 +1123,7 @@ describe("12. no_finish", () => {
           code,
           level: "eye",
           field: "materials",
-          text: "No material of this part has a finish Bindex draws, so it will show no picture.",
+          text: "No material of this part has a finish bindex draws, so it will show no picture.",
         },
       ]);
     }
@@ -1138,7 +1138,7 @@ describe("12. no_finish", () => {
 });
 
 describe("13. name_draws_nothing, and 14. name_other_picture", () => {
-  it("says when Bindex reads a kind but draws nothing from a name", () => {
+  it("says when bindex reads a kind but draws nothing from a name", () => {
     const list = only(
       findings({ ...NUT, names: ["Hex nut", "Wing nut"] }),
       "name_draws_nothing",
@@ -1148,12 +1148,12 @@ describe("13. name_draws_nothing, and 14. name_other_picture", () => {
         code: "name_draws_nothing",
         level: "eye",
         field: "names.1",
-        text: 'Bindex reads "Wing nut" as a nut but draws no picture from that name. People who call their item this in Bindex get no picture.',
+        text: 'bindex reads "Wing nut" as a nut but draws no picture from that name. People who call their item this in bindex get no picture.',
       },
     ]);
   });
 
-  it("says when Bindex does not recognise a name", () => {
+  it("says when bindex does not recognise a name", () => {
     const list = only(
       findings({ ...NUT, title: "Thingummy", names: ["Thingummy"] }),
       "name_draws_nothing",
@@ -1163,7 +1163,7 @@ describe("13. name_draws_nothing, and 14. name_other_picture", () => {
         code: "name_draws_nothing",
         level: "eye",
         field: "title",
-        text: 'Bindex does not recognise "Thingummy", so it draws no picture from that name.',
+        text: 'bindex does not recognise "Thingummy", so it draws no picture from that name.',
       },
     ]);
   });
@@ -1178,7 +1178,7 @@ describe("13. name_draws_nothing, and 14. name_other_picture", () => {
         code: "name_other_picture",
         level: "eye",
         field: "names.1",
-        text: 'In Bindex, "Button head cap screw" draws a button head cap screw, not a hex nut.',
+        text: 'In bindex, "Button head cap screw" draws a button head cap screw, not a hex nut.',
       },
     ]);
     expect(
@@ -1380,7 +1380,7 @@ describe("17. no_picture_yet", () => {
         code: "no_picture_yet",
         level: "eye",
         field: "picture",
-        text: 'No picture yet: Bindex draws no picture for this kind of part. It is listed with "No picture yet".',
+        text: 'No picture yet: bindex draws no picture for this kind of part. It is listed with "No picture yet".',
       },
     ]);
   });

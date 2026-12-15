@@ -20,7 +20,7 @@ import type { DrawnSize } from "./family";
 /**
  * The sizes of a drawn part: which fields a size of each of the
  * fourteen pictures holds, how its label is written, how it becomes the values
- * the Choose picture sheet reads (so the library draws exactly what Bindex
+ * the Choose picture sheet reads (so the library draws exactly what bindex
  * would), and the steps its numbers must lie on. Nothing here draws.
  */
 
@@ -117,7 +117,7 @@ export function hasAllFields(type: PictureType, size: DrawnSize): boolean {
  * washer), M3×5×4 (insert: thread × outside diameter × length), M3×6×0.5
  * (sized washer: thread × outside diameter × thickness), 3×16 (dowel:
  * diameter × length), 10×3 (magnet: diameter × thickness), 3×4 (plunger:
- * diameter × length), BT3×8 (self-tapping screw). The forms Bindex itself
+ * diameter × length), BT3×8 (self-tapping screw). The forms bindex itself
  * teaches (`SPEC_HINT`). Numbers are written as JavaScript writes them
  * (`String(n)`). A field the size lacks is left out, so a half-made size
  * still has some label.

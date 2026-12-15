@@ -1,5 +1,5 @@
 /**
- * Which update screens (the error pages' "Bindex was updated" with Reload) are
+ * Which update screens (the error pages' "bindex was updated" with Reload) are
  * on the page now. The notice dialog uses it to keep from saying the same
  * thing twice. A tiny store for useSyncExternalStore, with no React in it.
  */

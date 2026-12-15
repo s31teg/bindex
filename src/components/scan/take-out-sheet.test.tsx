@@ -280,11 +280,11 @@ describe("an answer the sheet shows in its status line", () => {
     const lost = frame(
       run(openTake(oneView), amount(3), press, {
         type: "unknown",
-        text: "No answer from Bindex.",
+        text: "No answer from bindex.",
       }),
     );
     expect(lost).toContain(
-      "Kept as it was until Bindex answers, so it is not taken twice.",
+      "Kept as it was until bindex answers, so it is not taken twice.",
     );
     expect(isDisabled(input(lost))).toBe(true);
     expect(status(lost)).toContain('role="alert"');
@@ -432,14 +432,14 @@ describe("a reader's scan while the sheet is open", () => {
           press,
           {
             type: "unknown",
-            text: "No answer from Bindex.",
+            text: "No answer from bindex.",
           },
           scan,
         ),
       ),
     );
     expect(line).toContain('role="alert"');
-    expect(line).toContain(`No answer from Bindex. ${sentence}`);
+    expect(line).toContain(`No answer from bindex. ${sentence}`);
   });
 });
 

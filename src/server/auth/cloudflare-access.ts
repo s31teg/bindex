@@ -4,11 +4,11 @@ import { z } from "zod";
 import { type FetchLike, safeFetch } from "@/server/services/store/safe-fetch";
 
 /**
- * The Cloudflare Access token, checked by Bindex itself.
+ * The Cloudflare Access token, checked by bindex itself.
  *
  * Cloudflare Access adds `Cf-Access-Jwt-Assertion` to every request it lets
  * through to the origin: a JSON Web Token signed with RS256 by the team's
- * key. Bindex verifies it as Cloudflare's documentation for origin validation
+ * key. bindex verifies it as Cloudflare's documentation for origin validation
  * ("Validate JWTs") describes: the signature against the team's published
  * keys, `iss` the team domain, `aud` holding the application's Audience tag,
  * `exp` in the future and `nbf` not. The header is read, never the
@@ -277,7 +277,7 @@ export function createAccessKeyStore(
     if (at - lastLogged < LOG_INTERVAL_MS) return;
     lastLogged = at;
     log(
-      `[bindex] Could not fetch Cloudflare Access's signing keys from ${teamDomain}, so Bindex asks for the password: ${reason}`,
+      `[bindex] Could not fetch Cloudflare Access's signing keys from ${teamDomain}, so bindex asks for the password: ${reason}`,
     );
   };
 

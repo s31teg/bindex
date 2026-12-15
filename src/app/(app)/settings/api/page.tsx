@@ -30,7 +30,7 @@ export default function Page() {
           <ApiContent />
         </Suspense>
         <p className="type-caption m-0 text-muted">
-          Claude on the web and phone can only reach Bindex over public HTTPS.
+          Claude on the web and phone can only reach bindex over public HTTPS.
         </p>
       </PageBody>
     </>

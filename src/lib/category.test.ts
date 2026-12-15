@@ -104,7 +104,7 @@ describe("shownCategory", () => {
   it("renaming re-reads, typing replaces, clearing brings it back", () => {
     const base = item("BHCS Machine Screw", { spec: "M3×12" });
     expect(shownCategory(base)?.key).toBe("machine-screw");
-    // Renamed to something Bindex does not know: no category.
+    // Renamed to something bindex does not know: no category.
     expect(shownCategory({ ...base, name: "Widget" })).toBeNull();
     // Renamed to a nut: the reading follows.
     expect(shownCategory({ ...base, name: "Hex Nut", spec: "M3" })?.key).toBe(

@@ -960,7 +960,7 @@ test("12. a label opened cold has nothing to go back to: Back is the link to the
   await cold.close();
 });
 
-test("13. a cold item with a from: Back is the link to where it says; a from that is no page of Bindex, or is the item itself, is ignored", async ({
+test("13. a cold item with a from: Back is the link to where it says; a from that is no page of bindex, or is the item itself, is ignored", async ({
   app,
   page,
 }) => {

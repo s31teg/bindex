@@ -230,7 +230,7 @@ export function labelLine(input: LabelLineInput): LabelLine {
   const wanted = Math.max(0, 1 - printedHere);
   return {
     ...base,
-    sentence: "Bindex has no record of a label for it.",
+    sentence: "bindex has no record of a label for it.",
     notice: null,
     needed: 1,
     wanted,
@@ -301,7 +301,7 @@ export function addButton(input: {
 
 export const NO_PLACE_STATUS = "Choose where it goes first.";
 export const LOCKED_LINE =
-  "Kept as it was until Bindex answers, so it is not added twice.";
+  "Kept as it was until bindex answers, so it is not added twice.";
 
 /**
  * The amount and the place are locked while an Add has no known answer: the
@@ -330,12 +330,12 @@ export function addFailureText(
   message?: string,
 ): string {
   if (kind === "silent") {
-    return `No answer from Bindex. It may or may not have been added. ${TRY_AGAIN}`;
+    return `No answer from bindex. It may or may not have been added. ${TRY_AGAIN}`;
   }
   if (kind === "thrown") {
-    return `Could not reach Bindex. It may or may not have been added. ${TRY_AGAIN}`;
+    return `Could not reach bindex. It may or may not have been added. ${TRY_AGAIN}`;
   }
-  return `${message ?? "Bindex failed."} It may or may not have been added. ${TRY_AGAIN}`;
+  return `${message ?? "bindex failed."} It may or may not have been added. ${TRY_AGAIN}`;
 }
 
 export const addedStatus = (added: number, place: string, there: number) =>
@@ -360,10 +360,10 @@ export const scannedNotice = (text: string) =>
 export const rememberedStatus = (text: string, added: boolean) =>
   added
     ? `Remembered ${text} for this item.`
-    : `Bindex already pairs ${text} with this item.`;
+    : `bindex already pairs ${text} with this item.`;
 
 export const unpairedStatus = (text: string) =>
-  `Bindex no longer pairs ${text} with this item.`;
+  `bindex no longer pairs ${text} with this item.`;
 
 // --- After Add ------------------------------------------------------------------------------
 
@@ -443,7 +443,7 @@ export function foundByParts(
   if (!foundBy) return null;
   switch (foundBy.by) {
     case "label":
-      return { before: "Found by its Bindex label", code: foundBy.text };
+      return { before: "Found by its bindex label", code: foundBy.text };
     case "barcode":
       return { before: "Found by its barcode", code: foundBy.text };
     case "store-code":

@@ -18,7 +18,7 @@ import { isVisionEnabled } from "@/server/services/vision";
  * - `publicBaseUrl`: the address encoded into label QR codes. The stored
  *   setting wins over the PUBLIC_BASE_URL environment variable; `source`
  *   says which one is in force.
- * - `storeHost`: the supplier store Bindex may fetch product pages from.
+ * - `storeHost`: the supplier store bindex may fetch product pages from.
  *
  * A PUT field set to `null` removes the stored value, so the default (or the
  * environment) applies again. Fields left out are unchanged.

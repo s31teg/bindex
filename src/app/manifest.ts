@@ -8,8 +8,8 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Bindex",
-    short_name: "Bindex",
+    name: "bindex",
+    short_name: "bindex",
     description:
       "Self-hosted workshop inventory: parts in organiser boxes, tools in cabinets, and QR labels.",
     id: "/",

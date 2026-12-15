@@ -38,7 +38,7 @@ export default function GlobalError({
               </Button>
             }
           >
-            Bindex could not start this page. Try again; if it keeps happening,
+            bindex could not start this page. Try again; if it keeps happening,
             check that the app and its database are running, and read the app's
             log (docker compose logs app).
           </StatusScreen>

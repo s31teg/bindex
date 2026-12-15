@@ -232,7 +232,7 @@ describe("describeDrawing", () => {
       expect(describeDrawing(SAMPLE_DRAWINGS[type])).toMatch(/^[^aeiou]/i);
     }
     expect(words.wouldDraw("hex nut, M3, steel")).toBe(
-      "Bindex would draw a hex nut, M3, steel.",
+      "bindex would draw a hex nut, M3, steel.",
     );
   });
 });
@@ -243,17 +243,17 @@ describe("the Picture field's sentences (section 4.1)", () => {
     expect(words.FIELD_LABEL).toBe("Picture");
     expect(words.NO_PICTURE_YET).toBe("No picture yet.");
     expect(words.NO_PICTURE_YET_CAPTION).toBe(
-      "Type the name and spec, and the picture Bindex draws shows here.",
+      "Type the name and spec, and the picture bindex draws shows here.",
     );
     expect(words.drawnAs(desc)).toBe(
       "Drawn as: heat-set insert, M2, 4 mm across, 3 mm long, brass.",
     );
     expect(words.BINDEX_DECIDES_CAPTION).toBe(
-      "Bindex decides it from the name, spec and material.",
+      "bindex decides it from the name, spec and material.",
     );
     expect(words.NO_PICTURE).toBe("No picture.");
     expect(words.specCaption("insert")).toBe(
-      "Bindex cannot read this spec as the size of a heat-set insert. It reads sizes like M3×5×4 (thread × outside diameter × length) or M3.",
+      "bindex cannot read this spec as the size of a heat-set insert. It reads sizes like M3×5×4 (thread × outside diameter × length) or M3.",
     );
     expect(words.noSpecCaption("insert")).toBe(
       "Add its size in Spec, like M3×5×4.",
@@ -263,10 +263,10 @@ describe("the Picture field's sentences (section 4.1)", () => {
     );
     expect(words.NEODYMIUM_CAPTION).toBe("Write Neodymium in Material.");
     expect(words.materialCaption(" Nylon ")).toBe(
-      "Bindex does not draw this part in Nylon.",
+      "bindex does not draw this part in Nylon.",
     );
     expect(words.NAME_CAPTION).toBe(
-      "Bindex does not recognise this name as a part it draws.",
+      "bindex does not recognise this name as a part it draws.",
     );
     expect(words.DID_YOU_MEAN).toBe("Did you mean:");
     expect(words.specWas("M2×4.3.2")).toBe("Spec was M2×4.3.2.");
@@ -279,12 +279,12 @@ describe("the Picture field's sentences (section 4.1)", () => {
     );
     expect(words.NONE_CHOSEN_LINE).toBe("No picture: your choice.");
     expect(words.wouldDraw(desc)).toBe(
-      "Bindex would draw a heat-set insert, M2, 4 mm across, 3 mm long, brass.",
+      "bindex would draw a heat-set insert, M2, 4 mm across, 3 mm long, brass.",
     );
-    expect(words.WOULD_NOT_DRAW).toBe("Bindex would not draw one either.");
+    expect(words.WOULD_NOT_DRAW).toBe("bindex would not draw one either.");
     expect(words.CHOOSE_PICTURE).toBe("Choose picture");
     expect(words.SHOW_NO_PICTURE).toBe("Show no picture");
-    expect(words.LET_BINDEX_DECIDE).toBe("Let Bindex decide");
+    expect(words.LET_BINDEX_DECIDE).toBe("Let bindex decide");
     expect(words.PICTURE_REFUSED).toBe(
       "That picture cannot be drawn. Choose it again.",
     );
@@ -293,7 +293,7 @@ describe("the Picture field's sentences (section 4.1)", () => {
   it("the spec's reason names the type and its sizes for each of the fourteen", () => {
     for (const type of PICTURE_TYPES) {
       expect(words.specCaption(type)).toBe(
-        `Bindex cannot read this spec as the size of a ${TYPE_NOUN[type]}. It reads sizes like ${SPEC_HINT[type].hint}.`,
+        `bindex cannot read this spec as the size of a ${TYPE_NOUN[type]}. It reads sizes like ${SPEC_HINT[type].hint}.`,
       );
       expect(words.noSpecCaption(type)).toBe(
         `Add its size in Spec, like ${SPEC_HINT[type].short}.`,
@@ -306,16 +306,16 @@ describe("the Choose picture sheet's sentences (section 4.2)", () => {
   it("are written word for word", () => {
     expect(words.SHEET_TITLE).toBe("Choose picture");
     expect(words.sheetDescription("Heat-Insert Nut", null)).toBe(
-      "Pick what Heat-Insert Nut looks like. Bindex draws it with the sizes you give.",
+      "Pick what Heat-Insert Nut looks like. bindex draws it with the sizes you give.",
     );
     expect(words.sheetDescription("  Heat-Insert Nut ", "insert")).toBe(
-      "Pick what Heat-Insert Nut looks like. Bindex draws it with the sizes you give. Nearest to the name: Heat-set insert.",
+      "Pick what Heat-Insert Nut looks like. bindex draws it with the sizes you give. Nearest to the name: Heat-set insert.",
     );
     expect(words.sheetDescription("", null)).toBe(
-      "Pick what this part looks like. Bindex draws it with the sizes you give.",
+      "Pick what this part looks like. bindex draws it with the sizes you give.",
     );
     expect(words.sheetDescription("   ", "nut")).toBe(
-      "Pick what this part looks like. Bindex draws it with the sizes you give. Nearest to the name: Hex nut.",
+      "Pick what this part looks like. bindex draws it with the sizes you give. Nearest to the name: Hex nut.",
     );
     expect(words.SHEET_STEP_TWO_DESCRIPTION).toBe(
       "Its sizes and finish. The picture follows as you change them.",

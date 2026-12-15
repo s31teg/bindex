@@ -104,7 +104,7 @@ export type Dependencies = { store?: StoreDeps };
 export const createDraftSchema = z.object({
   locationId: z.uuid().nullish(),
   /**
-   * The barcode of a packet Put away did not know ("Add it to Bindex"): the
+   * The barcode of a packet Put away did not know ("Add it to bindex"): the
    * draft carries it, and saving remembers it for the new item. Any text; one
    * that `barcodeKey` refuses is left out, as an unknown place is.
    */

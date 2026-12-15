@@ -37,7 +37,7 @@ export const BINDEX_SIGN_IN_MESSAGE =
   'BINDEX_SIGN_IN can only be "always" (or true, yes, on, 1), or left unset. No value turns sign-in off: that is done in Settings > Account, with the password.';
 
 export const BINDEX_ACCESS_MESSAGE =
-  "BINDEX_ACCESS_TEAM_DOMAIN must be your Cloudflare Access team domain, such as example-team.cloudflareaccess.com, and BINDEX_ACCESS_AUD the Audience (AUD) tag of the Access application in front of Bindex, 64 hexadecimal characters. Set both or neither.";
+  "BINDEX_ACCESS_TEAM_DOMAIN must be your Cloudflare Access team domain, such as example-team.cloudflareaccess.com, and BINDEX_ACCESS_AUD the Audience (AUD) tag of the Access application in front of bindex, 64 hexadecimal characters. Set both or neither.";
 
 export const envSchema = z
   .object({

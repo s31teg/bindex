@@ -1,4 +1,4 @@
-# Bindex (docker-compose.yml): app + PostgreSQL, with optional backup and
+# bindex (docker-compose.yml): app + PostgreSQL, with optional backup and
 # tunnel profiles. Docker Compose and Portainer both look for this file name.
 #
 #   cp .env.example .env        # set POSTGRES_PASSWORD

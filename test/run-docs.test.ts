@@ -51,7 +51,7 @@ describe("adding a run: what the documents say is what the code does", () => {
       RETRIED_NOTE,
       "This name is longer than 200 characters. Shorten it.",
       "What are you adding?",
-      "Tick the sizes to add. A number shows one already in Bindex, with its count.",
+      "Tick the sizes to add. A number shows one already in bindex, with its count.",
       "Tick at least one size.",
       "Fill the empty ones in order",
       "Tap the compartments in order.",

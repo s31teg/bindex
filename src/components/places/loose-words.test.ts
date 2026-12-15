@@ -171,7 +171,7 @@ describe("the sentences of design/screens.md M23 to M26", () => {
   it("M25 and M26", () => {
     expect(photoSheetTitle("Bin 4")).toBe("Photo of Bin 4");
     expect(photoSheetDescription("3 Nov 2026")).toBe(
-      "Added 3 Nov 2026. Only people signed in to Bindex, or holding an API token, can see it.",
+      "Added 3 Nov 2026. Only people signed in to bindex, or holding an API token, can see it.",
     );
     expect(photoAlt("Bin 4", "3 Nov 2026")).toBe(
       "Photo of Bin 4, added 3 Nov 2026",

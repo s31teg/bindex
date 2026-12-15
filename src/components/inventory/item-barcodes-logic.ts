@@ -39,11 +39,11 @@ export const NO_BARCODES =
 export const NO_BARCODES_ARCHIVED = "No barcodes.";
 
 export const BARCODE_HELP =
-  "Type the digits under the bars, or scan them with a hand-held reader. Bindex never looks a barcode up anywhere.";
+  "Type the digits under the bars, or scan them with a hand-held reader. bindex never looks a barcode up anywhere.";
 
 /** What the card says when the server did not answer at all. */
 export const NO_ANSWER =
-  "Bindex did not answer. Check the connection and try again.";
+  "bindex did not answer. Check the connection and try again.";
 
 /** The sentence of a toast, as the contract words them. */
 export const rememberedSentence = (text: string, name: string) =>

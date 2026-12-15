@@ -65,7 +65,7 @@ function Problem({ children }: { children: string }) {
 
 /**
  * While sign-in is off (or mismatched or unreadable) a link from outside
- * Bindex must not start a check by being opened: any browser that can get a
+ * bindex must not start a check by being opened: any browser that can get a
  * session holds one, so a forged link would. The button posts a server action,
  * which Next checks the Origin of.
  */
@@ -91,7 +91,7 @@ function ConfirmStart({ placeId, path }: { placeId: string; path: string }) {
             </div>
           }
         >
-          This link was opened from outside Bindex. Start counting this place?
+          This link was opened from outside bindex. Start counting this place?
           <span className="type-small mt-2 block break-words">{path}</span>
         </EmptyState>
       </PageBody>

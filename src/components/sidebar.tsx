@@ -25,7 +25,7 @@ export function Sidebar({ active, className }: SidebarProps) {
     >
       <Pressable
         href="/inventory"
-        aria-label="Bindex, inventory"
+        aria-label="bindex, inventory"
         className="flex h-11 items-center rounded-md px-2"
       >
         <Lockup height={28} />

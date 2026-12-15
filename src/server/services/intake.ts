@@ -203,7 +203,7 @@ export type IntakeDraft = {
   quantity: number | null;
   minQty: number | null;
   labelQty: number | null;
-  /** The owner's chosen picture; null lets Bindex decide. Always null for a tool. */
+  /** The owner's chosen picture; null lets bindex decide. Always null for a tool. */
   pictureChoice: PictureChoice | null;
   locationId: string | null;
   primaryPhotoId: string | null;

@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-# Bindex image: Next.js standalone output plus the bundled migration runner.
+# bindex image: Next.js standalone output plus the bundled migration runner.
 # The same image runs the `app` and the one-shot `migrate` service.
 
 FROM node:26-slim AS base

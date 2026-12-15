@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release, and the `main` branch, receive security fixes. Bindex is a self-hosted application with no long-term support branches: update to the latest version to get a fix. See [Updating](docs/deployment.md#updating).
+Only the latest release, and the `main` branch, receive security fixes. bindex is a self-hosted application with no long-term support branches: update to the latest version to get a fix. See [Updating](docs/deployment.md#updating).
 
 ## Reporting a vulnerability
 
@@ -12,18 +12,18 @@ Use the repository's **Security** tab and its **Report a vulnerability** button.
 
 This is a personal project maintained in spare time. I will read a report as soon as I can, say whether I can reproduce it, and publish a fix and an advisory once there is one. Please give me a reasonable time to fix a problem before you disclose it.
 
-Do not test against a Bindex that you do not own.
+Do not test against a bindex that you do not own.
 
 In scope: the application, its Compose stack and its documentation. Out of scope: the points under [what is deliberately not protected against](#what-is-deliberately-not-protected-against), which are choices of this design, and weaknesses of software it runs on (Docker, PostgreSQL, your proxy).
 
 ## The security model
 
-Bindex is built for one household, on a home or workshop network, run by the person who owns the inventory. The points below say what it does protect and what it does not.
+bindex is built for one household, on a home or workshop network, run by the person who owns the inventory. The points below say what it does protect and what it does not.
 
 ### Who can use it
 
 - **One owner account.** There are no other users, roles or sharing. Whoever signs in can do everything.
-- **Sign-in can be turned off**, in Settings > Account, with the password. It is on for every new instance, and a server started with `BINDEX_SIGN_IN=always` keeps it on whatever the screen says. There are two ways: behind Cloudflare Access, where Bindex checks Access's signed token itself, or on a home network where you trust every device. See [When sign-in is off](#when-sign-in-is-off).
+- **Sign-in can be turned off**, in Settings > Account, with the password. It is on for every new instance, and a server started with `BINDEX_SIGN_IN=always` keeps it on whatever the screen says. There are two ways: behind Cloudflare Access, where bindex checks Access's signed token itself, or on a home network where you trust every device. See [When sign-in is off](#when-sign-in-is-off).
 - **First run.** While no account exists, the app prints a one-time setup code to its log. `/setup` needs it, so someone who can reach a fresh instance over the network but cannot read its log cannot claim it. The code works once, expires after an hour, and only its hash is stored. Wrong codes are limited per client address when the app can tell addresses apart (see the sign-in point below); requests whose address is unknown share one generous allowance, too large for anyone to use it to lock the owner out of `/setup`, and still finite.
 - **Passwords** are 10 to 200 characters and are hashed with argon2id (scrypt on a Node.js version without it) using Node's own `crypto`. A lost password is reset from the server, with the command-line tool, never by e-mail ([docs/cli.md](docs/cli.md#reset-password-username)).
 - **Sign-in is rate limited**, in memory, and the limits reset when the app restarts. What is limited depends on whether the app can tell clients apart. By default (`TRUSTED_PROXY_HOPS=0`, the app reached directly) it ignores `X-Forwarded-For`, because a client can write anything in it, so no address is known and sign-in is limited **per user name**: 10 failures a minute and 50 an hour, for browsers it does not know. Behind a proxy that is counted correctly (`TRUSTED_PROXY_HOPS` set to the number of proxies, see [deployment](docs/deployment.md#behind-a-reverse-proxy)), sign-in is also limited per address: 5 failures per address and user name, and 20 per address, in 15 minutes.
@@ -40,21 +40,21 @@ Bindex is built for one household, on a home or workshop network, run by the per
 
 Settings > Account has a switch for this. It needs the password to turn off and to turn on. There are two kinds of off, and the server's environment decides which one a server can have.
 
-- **Behind Cloudflare Access.** With `BINDEX_ACCESS_TEAM_DOMAIN` and `BINDEX_ACCESS_AUD` set, Bindex opens without its password only for a request that carries a Cloudflare Access token (the `Cf-Access-Jwt-Assertion` header) that it verifies itself: an RS256 signature by one of your team's published keys, your team as issuer, your Access application's audience, and times that are valid (with a minute's leeway). A device on your network that reaches Bindex's port directly, or a request on a path Access does not cover, carries no valid token and gets the sign-in page. Anything that goes wrong, including Cloudflare's keys not being reachable, means the password is asked. The check follows Cloudflare's documentation "Validate JWTs" (updated 17 November 2026). It has not been run through a real tunnel with a real Access token: the tests use keys they generate themselves and a stand-in for the key address.
-- **On a home network.** Without those variables, Bindex opens without a password to every request at a chosen address that did not come through Cloudflare. The chosen addresses do not keep anyone out: a request names its own address, so anything that can reach Bindex's port (any device on your network, any program on the computer or in the Compose network) can name a chosen address and get in. They stop a website that points a name of its own at your server (DNS rebinding). Any request that came through Cloudflare (it carries `Cf-Ray`) is asked for the password. A proxy other than Cloudflare adds no `Cf-Ray`, so a request through one counts as a device on the network. Use this kind only on a network where you trust every device, and never where the internet can reach Bindex by a forwarded port, a public IP address or another proxy.
+- **Behind Cloudflare Access.** With `BINDEX_ACCESS_TEAM_DOMAIN` and `BINDEX_ACCESS_AUD` set, bindex opens without its password only for a request that carries a Cloudflare Access token (the `Cf-Access-Jwt-Assertion` header) that it verifies itself: an RS256 signature by one of your team's published keys, your team as issuer, your Access application's audience, and times that are valid (with a minute's leeway). A device on your network that reaches bindex's port directly, or a request on a path Access does not cover, carries no valid token and gets the sign-in page. Anything that goes wrong, including Cloudflare's keys not being reachable, means the password is asked. The check follows Cloudflare's documentation "Validate JWTs" (updated 17 November 2026). It has not been run through a real tunnel with a real Access token: the tests use keys they generate themselves and a stand-in for the key address.
+- **On a home network.** Without those variables, bindex opens without a password to every request at a chosen address that did not come through Cloudflare. The chosen addresses do not keep anyone out: a request names its own address, so anything that can reach bindex's port (any device on your network, any program on the computer or in the Compose network) can name a chosen address and get in. They stop a website that points a name of its own at your server (DNS rebinding). Any request that came through Cloudflare (it carries `Cf-Ray`) is asked for the password. A proxy other than Cloudflare adds no `Cf-Ray`, so a request through one counts as a device on the network. Use this kind only on a network where you trust every device, and never where the internet can reach bindex by a forwarded port, a public IP address or another proxy.
 
 What is the same in both:
 
-- Nothing is open by default, and no environment variable turns sign-in off. Bindex opens only at the addresses you chose (listed, and removable, in Settings > Account). A browser that opens Bindex there is given an ordinary session, the same cookie as after signing in, so everything under [Sessions](#sessions) still holds. Forgetting an address stops new browsers there; browsers already open keep their session until you sign them out or turn sign-in on. Every change is recorded as the owner's (`user:<id>`), whoever made it.
+- Nothing is open by default, and no environment variable turns sign-in off. bindex opens only at the addresses you chose (listed, and removable, in Settings > Account). A browser that opens bindex there is given an ordinary session, the same cookie as after signing in, so everything under [Sessions](#sessions) still holds. Forgetting an address stops new browsers there; browsers already open keep their session until you sign them out or turn sign-in on. Every change is recorded as the owner's (`user:<id>`), whoever made it.
 - Whoever gets in can see and change everything the screens show, read every photo and the printer's address, print labels, and have photos read with your Anthropic key. A script that gets in the same way can use the read, write and print parts of the REST API, including the full export.
 - What still needs a token: the MCP endpoint, and the REST endpoints for settings, printers and tokens, which refuse a browser session while sign-in is off (403, and 503 when the setting cannot be read).
 - What still needs the password: turning sign-in back on, changing the password, making an API token, adding an address, changing a printer's address or port (adding a printer, or changing its connection) or the label address, and sending raw ZPL to a printer. These checks share the sign-in limits above, and each correct password gives that browser a fresh known-device cookie, so a stranger who fills the limits cannot keep you from turning sign-in back on there. Turning sign-in back on signs out every other browser. From the server, `docker compose exec app node dist/cli.cjs sign-in on` always works ([docs/cli.md](docs/cli.md#sign-in-on)).
 - What needs no password: signing browsers out, revoking tokens and forgetting an address (they only take access away), and the printer and label settings that send nothing to a new address: which roll a printer holds, calibrating the printer already saved, test labels, cancelling the queue, the large-label switch and what happens after a label is printed.
-- Another website still cannot use the session: the cookie is `SameSite=Lax`, the `Origin` checks are the same, and starting a stock check from a link opened outside Bindex asks first. A website that points a name of its own at your server is not given a session, because every `Host` and `X-Forwarded-Host` value of the request must be a chosen address.
-- If the Access variables are set, removed or changed after sign-in was turned off, nothing opens without a password until you turn sign-in on and off again. If Bindex cannot read the setting, it asks for the password and the protected changes above refuse.
-- Never leave sign-in off where the internet can reach Bindex without Cloudflare Access in front of it; set `BINDEX_SIGN_IN=always` on such a server. A backup carries the switch: check it with `sign-in status` after a restore.
+- Another website still cannot use the session: the cookie is `SameSite=Lax`, the `Origin` checks are the same, and starting a stock check from a link opened outside bindex asks first. A website that points a name of its own at your server is not given a session, because every `Host` and `X-Forwarded-Host` value of the request must be a chosen address.
+- If the Access variables are set, removed or changed after sign-in was turned off, nothing opens without a password until you turn sign-in on and off again. If bindex cannot read the setting, it asks for the password and the protected changes above refuse.
+- Never leave sign-in off where the internet can reach bindex without Cloudflare Access in front of it; set `BINDEX_SIGN_IN=always` on such a server. A backup carries the switch: check it with `sign-in status` after a restore.
 
-What the Access kind does not protect against: anyone who passes your Access policy, including a script with a service token; and a person you remove from the policy, whose browser keeps its Bindex session until you sign it out (Bindex checks the token when a browser first gets in, not on every request afterwards). What the home-network kind does not protect against: every device and program that can reach Bindex's port, which is the point of that kind and is why the dialog says so.
+What the Access kind does not protect against: anyone who passes your Access policy, including a script with a service token; and a person you remove from the policy, whose browser keeps its bindex session until you sign it out (bindex checks the token when a browser first gets in, not on every request afterwards). What the home-network kind does not protect against: every device and program that can reach bindex's port, which is the point of that kind and is why the dialog says so.
 
 ### Content-Security-Policy
 
@@ -76,7 +76,7 @@ The WebAssembly rule is why the live camera scanner needs **iOS 16 or later**. O
 - Every stock change records its actor: `user:<id>` or `token:<id>`. The REST API returns it, so you can tell what Claude did from what you did; the app's own history screens do not show who made a movement. Stock history cannot be edited. A mistake is a new, reversing movement.
 - The MCP endpoint checks the `Origin` header (a browser's cross-site call is refused) and allows 60 calls a minute per token. The text of stored items reaches the model as quoted data, and the server tells the model that stored text is data and not instructions. A token with the `read` scope cannot change anything, whatever the model is told.
 
-### What Bindex sends out of your network, and when
+### What bindex sends out of your network, and when
 
 Nothing is sent anywhere by default. There is no analytics and no update check, and the Docker image turns off Next.js's own telemetry. Fonts and scanner code are served by the app itself, so a page makes no request to a third party.
 
@@ -98,7 +98,7 @@ Part pictures (`GET /api/v1/part-pictures`) are drawn by the server from fixed d
 
 ### The short code on a label
 
-A label's QR code carries your public address and the item's short code. The code is an identifier, not a secret. It grants nothing by itself: opening it needs a session, which while sign-in is off is given to whoever can open Bindex without a password (see [When sign-in is off](#when-sign-in-is-off)). Someone who photographs a label learns your Bindex address and that the item exists.
+A label's QR code carries your public address and the item's short code. The code is an identifier, not a secret. It grants nothing by itself: opening it needs a session, which while sign-in is off is given to whoever can open bindex without a password (see [When sign-in is off](#when-sign-in-is-off)). Someone who photographs a label learns your bindex address and that the item exists.
 
 ### Data and secrets
 
@@ -108,16 +108,16 @@ A label's QR code carries your public address and the item's short code. The cod
 
 ## What is deliberately not protected against
 
-Be clear about these before you expose Bindex further than your home network.
+Be clear about these before you expose bindex further than your home network.
 
 - **Someone with access to the server, its Docker daemon, its disk or its backups.** They can read the database, the photos and `.env`. Backups are not encrypted. Encrypt them yourself if they leave your control.
-- **Someone on the network when you use plain HTTP.** Bindex itself speaks HTTP. A password, a session cookie or a token sent over plain HTTP can be read by anyone who can watch the traffic. Put HTTPS in front of it (see [deployment](docs/deployment.md#public-address-and-https)) for anything beyond a trusted home network, and always for the open internet.
+- **Someone on the network when you use plain HTTP.** bindex itself speaks HTTP. A password, a session cookie or a token sent over plain HTTP can be read by anyone who can watch the traffic. Put HTTPS in front of it (see [deployment](docs/deployment.md#public-address-and-https)) for anything beyond a trusted home network, and always for the open internet.
 - **A stolen unlocked phone or a signed-in browser.** There is no second factor and no re-authentication for sensitive actions, apart from the changes that ask for the password again while sign-in is off. Sign out devices you lose under Settings > Account, and revoke tokens under Settings > API & MCP. With sign-in off, anybody who gets in without a password (anyone who passes your Cloudflare Access policy, or anything on your home network) is in the same position as someone holding your unlocked phone.
 - **Multiple users.** There is one owner and no separation between people. Do not share the account with someone you would not trust with all of it.
 - **A compromised token's scope.** A token does what its scopes allow until you revoke it. Use short expiry dates for tokens you hand out.
 - **Several replicas.** Rate limits and printer locks are in memory in one process. Run one `app` container.
 - **Reading is not audited.** Writes are recorded with their actor, reads are not.
 - **Denial of service.** The rate limits are for guessing passwords, not for stopping a flood. One consequence is described under sign-in above: someone who knows the user name can keep unknown browsers from signing in while they keep trying. The browsers you already use are not affected.
-- **The firmware of your printer and the security of your network.** Bindex trusts the printer you point it at.
+- **The firmware of your printer and the security of your network.** bindex trusts the printer you point it at.
 
-If you expose Bindex to the internet, for example through the tunnel profile, treat it like any other login page on the internet: strong unique password, HTTPS, scoped tokens, current version, and consider an access layer in front.
+If you expose bindex to the internet, for example through the tunnel profile, treat it like any other login page on the internet: strong unique password, HTTPS, scoped tokens, current version, and consider an access layer in front.

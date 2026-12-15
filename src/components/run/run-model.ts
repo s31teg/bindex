@@ -274,7 +274,7 @@ export function sourceLine(
   if (proposed.source === "swapped") {
     return `Made from your ${proposed.from ?? proposed.name} items.`;
   }
-  return "Bindex's usual name for these.";
+  return "bindex's usual name for these.";
 }
 
 /** The longest name and material an item takes (the item form's own limit). */
@@ -680,7 +680,7 @@ function fieldSentence(field: string, message: string): string {
     case "material":
       return `The material is not accepted: it can have at most ${TEXT_MAX} characters. Change it on step 2.`;
     default:
-      return "Bindex did not accept this line. Change it on step 2.";
+      return "bindex did not accept this line. Change it on step 2.";
   }
 }
 
@@ -708,7 +708,7 @@ export const FIELD_NOTE = "Some lines were not accepted. Fix the marked lines.";
 export const RETRIED_NOTE =
   "Your last press of Add may have got through. The sizes, names and material stay as they were, so nothing is added twice. Go on to Check and add and press Add again.";
 export const NO_ANSWER =
-  "Could not reach Bindex. Press Add again: nothing is added twice.";
+  "Could not reach bindex. Press Add again: nothing is added twice.";
 
 // --- The check step's words --------------------------------------------------------------
 

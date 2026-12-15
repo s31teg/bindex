@@ -4,7 +4,7 @@ import { expect, test } from "./support/test";
 import { toast } from "./support/ui";
 
 /**
- * Flow 76: Gridfinity in the rest of Bindex (design-spec amendment 36 (o),
+ * Flow 76: Gridfinity in the rest of bindex (design-spec amendment 36 (o),
  * screens M7, M12, M20 and M21): a drawer's bins in the place picker, in
  * Add a run, in a stock check, behind a scanned label and in the place tree.
  * The owner has recorded no height and placed no half bin on the drawers of

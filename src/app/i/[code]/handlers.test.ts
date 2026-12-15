@@ -808,7 +808,7 @@ describe("the Barcodes card's actions", () => {
     ]);
   });
 
-  it("refuses with the sentence: words, a Bindex code, an archived item, the 21st", async () => {
+  it("refuses with the sentence: words, a bindex code, an archived item, the 21st", async () => {
     const item = await named();
     expect(
       await remember({ itemId: item.id, text: "heat insert" }),

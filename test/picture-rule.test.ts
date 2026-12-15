@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
  * The one rule (design-spec amendment 48): no screen decides a part's picture
  * except through `itemDrawing` (src/lib/picture-choice/choice.ts), which
  * honours the owner's choice. This reads every source file under src, without
- * its comments, and holds the few places that may reach Bindex's own rule, the
+ * its comments, and holds the few places that may reach bindex's own rule, the
  * picture component, and the direction of the imports. It reads the files that
  * are present, so a file added later (the suggestion, the sheet, the field) is
  * held to it the moment it lands.
@@ -40,7 +40,7 @@ const files = sourceFiles(SRC, false).map((file) => ({
   code: withoutComments(readFileSync(file, "utf8")),
 }));
 
-/** The files that may call Bindex's own rule: it, its engine's callers named by the contract. */
+/** The files that may call bindex's own rule: it, its engine's callers named by the contract. */
 const OWN_RULE_CALLERS = [
   /^src\/lib\/part-picture\//,
   /^src\/lib\/picture-choice\/choice\.ts$/,

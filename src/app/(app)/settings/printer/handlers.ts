@@ -110,7 +110,7 @@ export async function saveConnectionHandler(
   });
   return {
     tone: "ok",
-    text: `Saved. Bindex will use ${where(printer)}. Test the connection to check it.`,
+    text: `Saved. bindex will use ${where(printer)}. Test the connection to check it.`,
   };
 }
 
@@ -180,7 +180,7 @@ export async function saveMediaHandler(
   const stale = rows.filter((row) => row.state === "outdated").length;
   return {
     tone: "ok",
-    text: "Saved in Bindex. The printer itself has not been changed: use Apply to printer for that.",
+    text: "Saved in bindex. The printer itself has not been changed: use Apply to printer for that.",
     details:
       stale > 0
         ? [
@@ -209,7 +209,7 @@ export async function applyMediaHandler(
 }
 
 /**
- * Says which roll a printer holds. Bindex sends each size only to a printer
+ * Says which roll a printer holds. bindex sends each size only to a printer
  * set to that roll; nothing is sent to the printer by this.
  */
 export async function setRollHandler(
@@ -262,7 +262,7 @@ export async function installOrVerifyHandler(
     const details: string[] = [];
     if (verified.extra.length > 0) {
       details.push(
-        `Other BX files on the printer: ${verified.extra.join(", ")}. Remove Bindex formats deletes the ones named like BXP1A.`,
+        `Other BX files on the printer: ${verified.extra.join(", ")}. Remove bindex formats deletes the ones named like BXP1A.`,
       );
     }
     if (needed.length === 0) {
@@ -319,13 +319,13 @@ export async function removeFormatsHandler(
   const details: string[] = [];
   if (result.extra.length > 0) {
     details.push(
-      `Left alone, because Bindex did not install them: ${result.extra.join(", ")}.`,
+      `Left alone, because bindex did not install them: ${result.extra.join(", ")}.`,
     );
   }
   if (!result.directoryAnswered) {
     return {
       tone: "warn",
-      text: `Sent delete commands for ${plural(result.removed.length, "Bindex format")} to ${where(printer)}, but the printer would not list its files, so the removal is not confirmed.`,
+      text: `Sent delete commands for ${plural(result.removed.length, "bindex format")} to ${where(printer)}, but the printer would not list its files, so the removal is not confirmed.`,
       details,
     };
   }
@@ -333,8 +333,8 @@ export async function removeFormatsHandler(
     tone: "ok",
     text:
       result.removed.length === 0
-        ? "No Bindex formats were on the printer."
-        : `Removed ${plural(result.removed.length, "Bindex format")} (${result.removed.join(", ")}) from the printer. Prints now send the whole label until you install them again.`,
+        ? "No bindex formats were on the printer."
+        : `Removed ${plural(result.removed.length, "bindex format")} (${result.removed.join(", ")}) from the printer. Prints now send the whole label until you install them again.`,
     details,
   };
 }
@@ -413,7 +413,7 @@ export async function cancelAllHandler(
   await cancelAll(db, data.printerId);
   return {
     tone: "ok",
-    text: `Cancel sent to ${where(printer)}. It stops after the label it is printing now. Labels waiting in Bindex are not affected.`,
+    text: `Cancel sent to ${where(printer)}. It stops after the label it is printing now. Labels waiting in bindex are not affected.`,
   };
 }
 

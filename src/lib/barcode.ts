@@ -76,7 +76,7 @@ const WEB_ADDRESS = /^(?:[a-z][a-z0-9+.-]*:\/\/|www\.)/i;
  * decides wins:
  *
  * 1. NFKC, trim, a leading symbology identifier (`]C1`) removed.
- * 2. A Bindex code (a label link, or six characters `extractCode` reads as a
+ * 2. A bindex code (a label link, or six characters `extractCode` reads as a
  *    code) is refused: a scan must never take a barcode for a label.
  * 3. A web address: a GS1 Digital Link gives its GTIN; any other is refused.
  * 4. A GS1 element string: the GTIN after `(01)` or after a leading `01`;
@@ -132,9 +132,9 @@ export function barcodeKey(input: string): BarcodeKey {
 const REFUSAL_TEXT: Record<BarcodeRefusal, string> = {
   empty: "Type or scan the barcode.",
   short: "A barcode has at least 4 characters.",
-  long: "Bindex keeps barcodes of up to 64 characters.",
+  long: "bindex keeps barcodes of up to 64 characters.",
   label:
-    "That reads as a Bindex code, so a scan would take it for a label. Bindex cannot remember it as a barcode.",
+    "That reads as a bindex code, so a scan would take it for a label. bindex cannot remember it as a barcode.",
   web: "That is a web address, not a barcode.",
   words:
     "That reads as words, not a barcode. Type the digits under the bars, or scan them.",
@@ -157,7 +157,7 @@ export type BarcodeChoice = {
  * The decoded codes of a photo that may be remembered, one per key in the
  * order found. A retail number is ticked by default; any other code (a Code
  * 128 is often a batch or a shop's number that changes with each delivery) is
- * not. A web address and a Bindex label are left out by `barcodeKey` itself.
+ * not. A web address and a bindex label are left out by `barcodeKey` itself.
  */
 export function photoBarcodeChoices(
   decoded: readonly { format: string; text: string }[],

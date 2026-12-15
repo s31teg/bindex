@@ -386,7 +386,7 @@ test("a failed load says why, links to sign in when the session is gone, and Try
     "The label could not be loaded.",
   );
   await expect(sheet.getByRole("alert")).toContainText(
-    "Could not reach Bindex",
+    "Could not reach bindex",
   );
   const again = sheet.getByRole("button", { name: "Try again" });
   await again.focus();
@@ -554,7 +554,7 @@ test("with no API key, Put something here and /add say photos are not read", asy
   await expect(
     page.getByText("Photos are not read on this server: the photo is kept"),
   ).toBeVisible();
-  await expect(page.getByText("Bindex reads the packaging")).toHaveCount(0);
+  await expect(page.getByText("bindex reads the packaging")).toHaveCount(0);
 });
 
 test("a click or a key press in the sheet cancels the close; a touch scroll does not, and a failure never closes", async ({

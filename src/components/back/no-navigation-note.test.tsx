@@ -20,7 +20,7 @@ describe("NoNavigationNote", () => {
 
   it("says what the owner asked it to say", () => {
     expect(NO_NAVIGATION_WORDS).toBe(
-      "This browser cannot tell Bindex where you came from, so Back opens the page above instead. On an iPhone, iOS 26.2 or later fixes this.",
+      "This browser cannot tell bindex where you came from, so Back opens the page above instead. On an iPhone, iOS 26.2 or later fixes this.",
     );
     expect(renderToStaticMarkup(<NoNavigationLine />)).toContain(
       NO_NAVIGATION_WORDS,

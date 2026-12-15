@@ -440,7 +440,7 @@ export async function testConnection(
   const supported = info.dpmm === 8 || info.dpmm === 12;
   if (!supported) {
     warnings.push(
-      `The printer reports ${info.dpmm} dots/mm; Bindex supports 8 (203 dpi) and 12 (300 dpi), so the stored resolution was left alone.`,
+      `The printer reports ${info.dpmm} dots/mm; bindex supports 8 (203 dpi) and 12 (300 dpi), so the stored resolution was left alone.`,
     );
   }
   const dpmmChanged = supported && info.dpmm !== printer.dpmm;
@@ -521,7 +521,7 @@ export async function getStatus(
 // --- Stored formats --------------------------------------------------------------
 
 /**
- * Format names Bindex owns: the exact grammar formatName() produces, BX, the
+ * Format names bindex owns: the exact grammar formatName() produces, BX, the
  * template letter (P, L or T; W for the 50 x 40 mm label), the layout version
  * digit and the tier letter (BXP1A, BXW1A). Any layout version matches, so an
  * older install is still ours to remove; a foreign file that merely starts
@@ -535,14 +535,14 @@ const LARGE_FORMAT = /^BXW\d[A-C]$/;
 export const isLargeFormatName = (name: string): boolean =>
   LARGE_FORMAT.test(name);
 
-/** Whether `name` (no extension) is a stored format Bindex installs. */
+/** Whether `name` (no extension) is a stored format bindex installs. */
 export const isOwnFormatName = (name: string): boolean => OWN_FORMAT.test(name);
 
 /** Throws unless `name` is one of ours. Everything that deletes goes through this. */
 export function assertOwnFormatName(name: string): void {
   if (!OWN_FORMAT.test(name)) {
     throw new ValidationError(
-      `"${name}" is not a Bindex format; only names like BXP1A can be touched`,
+      `"${name}" is not a bindex format; only names like BXP1A can be touched`,
     );
   }
 }
@@ -550,7 +550,7 @@ export function assertOwnFormatName(name: string): void {
 const baseName = (file: string): string => file.replace(/\.ZPL$/i, "");
 
 /**
- * The stored formats Bindex installs on a printer, for its resolution: the
+ * The stored formats bindex installs on a printer, for its resolution: the
  * seven of the 35 x 15 mm label and, only while "Print 50 x 40 mm labels too"
  * is on, the three of the 50 x 40 mm label (BXW1A to BXW1C).
  *
@@ -703,19 +703,19 @@ export async function installFormats(
 }
 
 export interface VerifyResult {
-  /** On the printer and matching what Bindex would install now. */
+  /** On the printer and matching what bindex would install now. */
   ok: string[];
   /** Not on the printer. */
   missing: string[];
   /** On the printer, but not recorded as installed from the current layout. */
   stale: string[];
-  /** Bindex formats on the printer that no layout uses any more (an older layout version). */
+  /** bindex formats on the printer that no layout uses any more (an older layout version). */
   extra: string[];
   bytesFree: number | null;
 }
 
 /**
- * Compares what the printer holds with the formats Bindex would install for it
+ * Compares what the printer holds with the formats bindex would install for it
  * now. Throws UnavailableError when the printer cannot be reached or does not
  * answer the directory query. Records the check time on the formats that are
  * fine, and forgets the ones that have gone missing.
@@ -783,9 +783,9 @@ export async function verifyFormats(
 }
 
 /**
- * Deletes Bindex's stored formats from the printer: the ones Bindex installs
+ * Deletes bindex's stored formats from the printer: the ones bindex installs
  * and any older layout version it finds there, by exact name, one ^ID each.
- * Never a wildcard, and never a name outside Bindex's own grammar (BX, P, L or
+ * Never a wildcard, and never a name outside bindex's own grammar (BX, P, L or
  * T, a digit, A to C). Other BX-named files someone else put on the flash are
  * left alone and reported as `extra`.
  */
@@ -794,7 +794,7 @@ export async function removeFormats(
   printerId: string,
 ): Promise<{
   removed: string[];
-  /** BX-named files found on the printer that Bindex did not install, and did not touch. */
+  /** BX-named files found on the printer that bindex did not install, and did not touch. */
   extra: string[];
   directoryAnswered: boolean;
 }> {

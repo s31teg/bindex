@@ -1,6 +1,6 @@
 # The insert generator site
 
-`site/` is a small static site, published with GitHub Pages. It is separate from the Bindex app: nothing under `src/` imports it, the Docker image does not carry it (the image's build reads the folder, because the build type-checks the tests of its modules, but the runtime stage copies nothing from it), and the app never serves it. It holds two generators. The first is the **scoop insert generator**: a page where anyone types the inside size of an organiser-box bin and of a label, sees the insert in 3D, and downloads it as STL or 3MF.
+`site/` is a small static site, published with GitHub Pages. It is separate from the bindex app: nothing under `src/` imports it, the Docker image does not carry it (the image's build reads the folder, because the build type-checks the tests of its modules, but the runtime stage copies nothing from it), and the app never serves it. It holds two generators. The first is the **scoop insert generator**: a page where anyone types the inside size of an organiser-box bin and of a label, sees the insert in 3D, and downloads it as STL or 3MF.
 
 Everything happens in the visitor's browser. There is no server, no account, no tracking and no request to any other site: no CDN, no font, no analytics. A test searches the site's files for addresses to prove it (see below).
 
@@ -12,8 +12,8 @@ A block that sits at the front of one bin. Its top is a flat shelf with a shallo
 
 ```
 site/
-  index.html          the landing page: what Bindex is, a link to the generator, a link to the repository
-  assets/             the Bindex lockup and the tab icon (copies of design/brand files)
+  index.html          the landing page: what bindex is, a link to the generator, a link to the repository
+  assets/             the bindex lockup and the tab icon (copies of design/brand files)
   insert/
     index.html        the generator page
     insert.css        the stylesheet (the colours of design/tokens.json, light and dark)

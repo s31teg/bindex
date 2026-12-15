@@ -7,7 +7,7 @@ const read = (path: string) => readFileSync(join(root, path), "utf8");
 
 /** The sentence every screen and document uses for where a category comes from. */
 const SENTENCE =
-  "An item's category is the one typed in its Category field. When the field is empty, Bindex reads one from the item's name and size each time it shows the item, and saves nothing. So renaming an item re-reads it, typing a category replaces the reading, and clearing the field brings the reading back.";
+  "An item's category is the one typed in its Category field. When the field is empty, bindex reads one from the item's name and size each time it shows the item, and saves nothing. So renaming an item re-reads it, typing a category replaces the reading, and clearing the field brings the reading back.";
 
 describe("categories and tables of variants: what the documents say is what the code does", () => {
   it("is on the design side, in screens.md, the README and the architecture page", () => {
@@ -52,7 +52,7 @@ describe("categories and tables of variants: what the documents say is what the 
     for (const id of KIND_IDS) {
       expect(section, id).toContain(`- ${KIND_LABELS[id]}\n`);
     }
-    expect(section).toContain("Bindex reads eleven categories:");
+    expect(section).toContain("bindex reads eleven categories:");
     // The four newer ones are bullets, in the order of the code.
     for (const label of [
       "Self-tapping screws",
@@ -135,7 +135,7 @@ describe("categories and tables of variants: what the documents say is what the 
       "· means none among these results.",
       "· means you have it, under another category.",
       "too many to show as tables",
-      "Not in a table: Bindex could not read their size or type, or there is only one of their kind.",
+      "Not in a table: bindex could not read their size or type, or there is only one of their kind.",
     ]) {
       expect(spec, words).toContain(words);
     }

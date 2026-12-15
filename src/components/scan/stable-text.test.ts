@@ -60,7 +60,7 @@ describe("createStableText", () => {
       clock.timers,
     );
     const sentences = [
-      "Point at a Bindex label",
+      "Point at a bindex label",
       "Label AAAAAA is outside the square. Move it into the square, or tap it.",
       "Found label AAAAAA.",
     ];

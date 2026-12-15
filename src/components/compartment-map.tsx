@@ -604,7 +604,7 @@ function CellContent({
   // one line, with the name under it, from the step its length needs, and two
   // lines (broken before a ×) without the name below that.
   const fit = fitClasses(size.length + plus.length);
-  // A cell that holds one part that shows a picture (drawn by Bindex, or chosen) shows it, a strip, in
+  // A cell that holds one part that shows a picture (drawn by bindex, or chosen) shows it, a strip, in
   // place of the name line, by the same rule: where the size takes one line
   // with 40 px or more beside it, else the size alone, as before.
   const picture =

@@ -34,7 +34,7 @@ import { summaryToScanItem, toScanItem } from "./scan/handlers";
  * One part, one picture, on every screen (design-spec amendment 48). Every
  * reader that hands a part to a screen carries the owner's choice, and the
  * picture the screen works out from what the reader gives (`itemDrawing`) is
- * the same everywhere: Bindex's nut for a nut it reads, the chosen nut for a
+ * the same everywhere: bindex's nut for a nut it reads, the chosen nut for a
  * "Coupling nut" it does not, and none for a screw whose owner chose none.
  */
 
@@ -56,7 +56,7 @@ const CHOSEN_NUT: PictureDrawing = {
 const chosenNut = { source: "drawing", drawing: CHOSEN_NUT } as const;
 const chosenNone = { source: "none" } as const;
 
-/** What Bindex itself draws for the plain nut: the expectation for a part with no choice. */
+/** What bindex itself draws for the plain nut: the expectation for a part with no choice. */
 const BINDEX_NUT = partDrawing({
   name: "Hex nut",
   spec: "M3",
@@ -146,7 +146,7 @@ function expectDrawings(
 }
 
 describe("the expectations themselves", () => {
-  it("Bindex draws the plain nut, the owner's choice differs from anything Bindex reads for the coupling nut, and the screw would be drawn but for the choice", () => {
+  it("bindex draws the plain nut, the owner's choice differs from anything bindex reads for the coupling nut, and the screw would be drawn but for the choice", () => {
     expect(BINDEX_NUT).not.toBeNull();
     expect(
       partDrawing({ name: COUPLING, spec: "M4", material: null, kind: "part" }),

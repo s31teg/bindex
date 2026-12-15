@@ -9,7 +9,7 @@ import {
 /**
  * GET /api/v1/items/{idOrCode}/barcodes: the barcodes remembered for an item,
  * oldest first. POST: remember one (source `api`): 201 when it is new, 200
- * when the item already carries that barcode. Bindex never looks a barcode up
+ * when the item already carries that barcode. bindex never looks a barcode up
  * anywhere; it only remembers which item a barcode belongs to.
  */
 

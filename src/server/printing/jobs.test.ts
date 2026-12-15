@@ -1562,7 +1562,7 @@ describe("a printer that cannot be reached, with stored formats not yet verified
       expect(spy).toHaveBeenCalledTimes(1);
       expect(result.jobs[0]).toMatchObject({ status: "failed", attempts: 1 });
       expect(result.jobs[0]?.error).toBe(
-        `Printer at 127.0.0.1:${zebra.port} did not answer. 127.0.0.1 is this machine itself. When Bindex runs in Docker that is the Bindex container, not the printer or your computer. Enter the printer's own network address`,
+        `Printer at 127.0.0.1:${zebra.port} did not answer. 127.0.0.1 is this machine itself. When bindex runs in Docker that is the bindex container, not the printer or your computer. Enter the printer's own network address`,
       );
     } finally {
       spy.mockRestore();

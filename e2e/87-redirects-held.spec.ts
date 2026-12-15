@@ -11,7 +11,7 @@ import { type App, expect, test } from "./support/test";
  * where the visitor must go, and the browser ends at the target with nothing
  * reported. Unlike `notFound()` (flow 88; see "A page that has begun to stream
  * does not throw" in docs/architecture.md), a redirect needs no special care
- * in Bindex, and the protection is not Bindex's: React can raise error #419
+ * in bindex, and the protection is not bindex's: React can raise error #419
  * for the boundary the redirect marked as failed, and only when the script
  * that marks it (`$RX("B:n","NEXT_REDIRECT;...")`) reaches the browser before
  * the row that carries the redirect (`n:E{"digest":"NEXT_REDIRECT;..."}`, the

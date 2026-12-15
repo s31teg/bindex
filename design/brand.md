@@ -1,9 +1,9 @@
-# Bindex logo
+# bindex logo
 
 ## What the mark is
 
 A lowercase **b** drawn as a parts bin seen from the front. The stem is the bin's back wall, the floor and the low
-front wall form the bowl, and the square in the bowl is one part: the item Bindex has indexed. Bin + index.
+front wall form the bowl, and the square in the bowl is one part: the item bindex has indexed. Bin + index.
 
 ## Construction
 
@@ -35,7 +35,7 @@ the front-wall top and the part top share the line 3 units below the top.
   - The bottom overshoot of b, d and e is trimmed to the baseline so nothing extends below y 64.
 - Width 336 = 42 units. The artwork ends at x 334.3; the width is rounded up to a whole unit so the lockup renders at a whole-pixel width at every pixel-exact height.
 
-`lockup-cap.svg` is the capitalised alternate ("Bindex"), built the same way. The B keeps the typeface's cap height
+`lockup-cap.svg` is the capitalised alternate ("bindex"), built the same way. The B keeps the typeface's cap height
 (top at y 12), so it is lower than the d ascender and the tittle.
 
 `wordmark.svg` is the word alone (248 x 64), same construction, word starting at x 0.

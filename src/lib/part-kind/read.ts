@@ -45,7 +45,7 @@ import {
 import { stripNoise } from "./noise";
 
 /**
- * What Bindex reads of a part from its name, size (spec) and material, and
+ * What bindex reads of a part from its name, size (spec) and material, and
  * nothing else. Pure; the one reader every category and table is built on.
  *
  * The rule is "never a wrong grouping": every word of the name must be known
@@ -1152,7 +1152,7 @@ function readBody(input: PartFacts): PartReading | null {
   return readFastener(input, cleaned);
 }
 
-/** The kind of part and what was read of it, or null when Bindex is not sure. Pure; never throws. */
+/** The kind of part and what was read of it, or null when bindex is not sure. Pure; never throws. */
 export function readPart(input: PartFacts): PartReading | null {
   try {
     return readBody(input);

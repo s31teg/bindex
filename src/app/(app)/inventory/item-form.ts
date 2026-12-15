@@ -96,7 +96,7 @@ export const itemFormSchema = z
     barcode: text(200),
     /**
      * The picture the owner chose: undefined when it was not touched (a new
-     * item stores none, an edit leaves what is stored), null for "Bindex
+     * item stores none, an edit leaves what is stored), null for "bindex
      * decides", or a choice the picture route would answer.
      */
     picture: z

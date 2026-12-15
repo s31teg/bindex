@@ -10,7 +10,7 @@ import { choosePlace, mapCells, startsWith } from "./support/ui";
  * label), the item's name under it and the quantity on the third line, with no
  * in-stock mark. Each cell is its own container, so a cell too narrow for the
  * name shows the size alone, and the size may take two or three lines (set by
- * Bindex, broken only before a ×, at a space or after a hyphen, never inside a
+ * bindex, broken only before a ×, at a space or after a hyphen, never inside a
  * number, and never cut while a cell can show it whole). The owner's own case is Box 01, "Screws & Nuts", 5 x 5, with Hex Nut M3 x
  * 20 in A5, on a 375 px phone in the dark theme: the cell reads M3 / Hex Nut /
  * 20. At 320 px a 5-column box shows sizes only, the low glyph stays before a

@@ -207,7 +207,7 @@ test("a lost answer and a second press add nothing twice", async ({
   await expect(
     page.getByRole("alert").filter({
       hasText:
-        "Could not reach Bindex. Press Add again: nothing is added twice.",
+        "Could not reach bindex. Press Add again: nothing is added twice.",
     }),
   ).toBeVisible();
   expect(await itemsIn(app, box)).toHaveLength(4);

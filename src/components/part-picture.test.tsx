@@ -57,7 +57,7 @@ describe("PartPicture", () => {
     expect(html).toContain('loading="eager"');
   });
 
-  it("renders nothing when Bindex cannot tell what the part is: no stand-in, no space", () => {
+  it("renders nothing when bindex cannot tell what the part is: no stand-in, no space", () => {
     for (const [name, spec] of [
       ["Compression Spring", "8×20"],
       ["Deburring Tool", null],
@@ -303,7 +303,7 @@ const chosenNut: PictureChoice = {
 const chosenNone: PictureChoice = { source: "none" };
 
 describe("a chosen picture (amendment 48)", () => {
-  it("draws the chosen drawing for a name Bindex does not read, at that drawing's address", () => {
+  it("draws the chosen drawing for a name bindex does not read, at that drawing's address", () => {
     const html = render(
       <PartPicture
         name="Coupling nut"
@@ -320,7 +320,7 @@ describe("a chosen picture (amendment 48)", () => {
     expect(html).not.toMatch(/chosen/i);
   });
 
-  it("looks like Bindex's own picture of the same drawing", () => {
+  it("looks like bindex's own picture of the same drawing", () => {
     const own = render(
       <PartPicture
         name="Hex nut"
@@ -342,7 +342,7 @@ describe("a chosen picture (amendment 48)", () => {
     expect(chosen).toBe(own);
   });
 
-  it("renders the fallback for a chosen none, even on a part Bindex would draw", () => {
+  it("renders the fallback for a chosen none, even on a part bindex would draw", () => {
     const html = render(
       <PartPicture
         name="Hex Nut"

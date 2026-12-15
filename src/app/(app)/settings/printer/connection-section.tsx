@@ -26,7 +26,7 @@ export function ConnectionSection({
     name !== printer.name ||
     host !== printer.host ||
     port !== String(printer.port);
-  // The password is asked only for a change of where Bindex connects.
+  // The password is asked only for a change of where bindex connects.
   const moves = host.trim() !== printer.host || port !== String(printer.port);
 
   const save = async () =>

@@ -281,7 +281,7 @@ describe("the label line of any other item (8.3)", () => {
       targetKind: null,
       printedHere: 0,
     });
-    expect(first.sentence).toBe("Bindex has no record of a label for it.");
+    expect(first.sentence).toBe("bindex has no record of a label for it.");
     expect(first.button).toEqual({
       words: "Print label",
       variant: "secondary",
@@ -355,7 +355,7 @@ describe("the label line of any other item (8.3)", () => {
         targetKind: "drawer",
         printedHere: 0,
       }).sentence,
-    ).toBe("Bindex has no record of a label for it.");
+    ).toBe("bindex has no record of a label for it.");
   });
 });
 
@@ -417,7 +417,7 @@ describe("what a print recorded (8.2)", () => {
       ),
     ).toBe(0);
     expect(
-      recordedCopies({ tone: "fail", text: "Could not reach Bindex." }, 2),
+      recordedCopies({ tone: "fail", text: "Could not reach bindex." }, 2),
     ).toBe(0);
     expect(
       recordedCopies({ tone: "warn", text: "Large labels are off." }, 2),
@@ -486,10 +486,10 @@ describe("what is locked until Add has an answer", () => {
 
   it("says in words that it may or may not have been added, and that a second press is safe for two minutes", () => {
     expect(addFailureText("silent")).toBe(
-      "No answer from Bindex. It may or may not have been added. Press Add again: within two minutes it is not added twice.",
+      "No answer from bindex. It may or may not have been added. Press Add again: within two minutes it is not added twice.",
     );
     expect(addFailureText("thrown")).toBe(
-      "Could not reach Bindex. It may or may not have been added. Press Add again: within two minutes it is not added twice.",
+      "Could not reach bindex. It may or may not have been added. Press Add again: within two minutes it is not added twice.",
     );
     expect(addFailureText("unknown", "Something went wrong.")).toContain(
       "Something went wrong. It may or may not have been added.",
@@ -520,7 +520,7 @@ describe("the words after Add", () => {
       "Remembered 5012345678900 for this item.",
     );
     expect(rememberedStatus("5012345678900", false)).toBe(
-      "Bindex already pairs 5012345678900 with this item.",
+      "bindex already pairs 5012345678900 with this item.",
     );
   });
 });
@@ -646,7 +646,7 @@ describe("Found by", () => {
       code: "5012345678900",
     });
     expect(foundByParts({ by: "label", text: "7K2Q9X" })).toEqual({
-      before: "Found by its Bindex label",
+      before: "Found by its bindex label",
       code: "7K2Q9X",
     });
     expect(foundByParts({ by: "store-code", text: "AB012" })).toEqual({

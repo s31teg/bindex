@@ -1,4 +1,4 @@
-# Bindex
+# bindex
 
 Self-hosted workshop inventory: small parts in organiser boxes, tools in cabinets, thermal labels with QR codes, and an API/MCP layer so Claude can answer "what do I have?".
 

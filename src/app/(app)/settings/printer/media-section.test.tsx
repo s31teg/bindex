@@ -32,7 +32,7 @@ const render = (props: { largeLabels?: boolean; roll?: LabelSize } = {}) =>
   renderToStaticMarkup(<MediaSection printer={printer} {...props} />);
 
 const POINTER =
-  "Bindex prints only 35 × 15 mm labels. The switch for 50 × 40 mm labels is in Label settings, under Label sizes.";
+  "bindex prints only 35 × 15 mm labels. The switch for 50 × 40 mm labels is in Label settings, under Label sizes.";
 const WARNING =
   "The 50 × 40 mm roll is in. Apply to printer sends the 35 × 15 mm roll's size: untick “Save in the printer”, or apply it with the small roll in.";
 

@@ -23,7 +23,7 @@ export type PhotoChoiceSheetProps = {
 };
 
 /**
- * A photo that holds several labels: Bindex does not guess which one the
+ * A photo that holds several labels: bindex does not guess which one the
  * person meant. Each is a button with its short code and, when the lookup
  * knows it, the part or place it belongs to.
  */

@@ -60,7 +60,7 @@ export type FormatListProps = {
 };
 
 /**
- * The formats this printer should hold. The state is what Bindex last
+ * The formats this printer should hold. The state is what bindex last
  * recorded; "Install or verify" asks the printer and updates it.
  */
 export function FormatList({

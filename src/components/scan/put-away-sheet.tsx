@@ -1004,7 +1004,7 @@ export function PutAwaySheet({
     } catch {
       setPicker((p) => ({
         ...p,
-        error: "Could not reach Bindex. Check the connection.",
+        error: "Could not reach bindex. Check the connection.",
       }));
     }
   }, []);
@@ -1177,7 +1177,7 @@ export function PutAwaySheet({
       if (recorded === 0) return;
       setPrintedHere((n) => n + recorded);
       setQueuedHere((n) => n + queuedCopies(note, copies));
-      // The label line is drawn from what Bindex recorded, never from what this sheet guessed (L4): a label just
+      // The label line is drawn from what bindex recorded, never from what this sheet guessed (L4): a label just
       // sent is a label sent, and one that failed waits in Labels. Only the label is taken from the answer, so
       // an Add pressed meanwhile is never overwritten by an older view.
       try {

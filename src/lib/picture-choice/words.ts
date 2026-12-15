@@ -230,7 +230,7 @@ function plain(value: number): string {
 }
 
 /**
- * What a drawing is, for "Drawn as: …", "Chosen: …" and "Bindex would draw a
+ * What a drawing is, for "Drawn as: …", "Chosen: …" and "bindex would draw a
  * …": the noun with its head, the sizes, the finish. Every phrase begins with
  * a consonant, so "a" is always the article.
  */
@@ -283,22 +283,22 @@ export function describeDrawing(drawing: PictureDrawing): string {
 export const FIELD_LABEL = "Picture";
 export const NO_PICTURE_YET = "No picture yet.";
 export const NO_PICTURE_YET_CAPTION =
-  "Type the name and spec, and the picture Bindex draws shows here.";
+  "Type the name and spec, and the picture bindex draws shows here.";
 export const drawnAs = (desc: string) => `Drawn as: ${desc}.`;
 export const BINDEX_DECIDES_CAPTION =
-  "Bindex decides it from the name, spec and material.";
+  "bindex decides it from the name, spec and material.";
 export const NO_PICTURE = "No picture.";
 export const specCaption = (type: PictureType) =>
-  `Bindex cannot read this spec as the size of a ${TYPE_NOUN[type]}. It reads sizes like ${SPEC_HINT[type].hint}.`;
+  `bindex cannot read this spec as the size of a ${TYPE_NOUN[type]}. It reads sizes like ${SPEC_HINT[type].hint}.`;
 export const noSpecCaption = (type: PictureType) =>
   `Add its size in Spec, like ${SPEC_HINT[type].short}.`;
 export const METAL_CAPTION =
   "Name its metal in Material, like Stainless steel.";
 export const NEODYMIUM_CAPTION = "Write Neodymium in Material.";
 export const materialCaption = (material: string) =>
-  `Bindex does not draw this part in ${material.trim()}.`;
+  `bindex does not draw this part in ${material.trim()}.`;
 export const NAME_CAPTION =
-  "Bindex does not recognise this name as a part it draws.";
+  "bindex does not recognise this name as a part it draws.";
 export const DID_YOU_MEAN = "Did you mean:";
 export const specWas = (before: string) => `Spec was ${before}.`;
 export const UNDO = "Undo";
@@ -306,11 +306,11 @@ export const chosenLine = (desc: string) => `Chosen: ${desc}.`;
 export const CHOSEN_CAPTION =
   "Your choice. It stays when the name or spec changes.";
 export const NONE_CHOSEN_LINE = "No picture: your choice.";
-export const wouldDraw = (desc: string) => `Bindex would draw a ${desc}.`;
-export const WOULD_NOT_DRAW = "Bindex would not draw one either.";
+export const wouldDraw = (desc: string) => `bindex would draw a ${desc}.`;
+export const WOULD_NOT_DRAW = "bindex would not draw one either.";
 export const CHOOSE_PICTURE = "Choose picture";
 export const SHOW_NO_PICTURE = "Show no picture";
-export const LET_BINDEX_DECIDE = "Let Bindex decide";
+export const LET_BINDEX_DECIDE = "Let bindex decide";
 export const PICTURE_REFUSED = "That picture cannot be drawn. Choose it again.";
 
 // --- Choose picture (M37, D12) -------------------------------------------------
@@ -323,7 +323,7 @@ export function sheetDescription(
 ): string {
   const trimmed = name.trim();
   const what = trimmed === "" ? "this part" : trimmed;
-  const base = `Pick what ${what} looks like. Bindex draws it with the sizes you give.`;
+  const base = `Pick what ${what} looks like. bindex draws it with the sizes you give.`;
   return nearest
     ? `${base} Nearest to the name: ${TYPE_NAMES[nearest]}.`
     : base;

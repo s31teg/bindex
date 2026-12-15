@@ -64,8 +64,8 @@ export async function runSignInStartup(
       state.addresses.length > 0 ? state.addresses.join(", ") : "no address";
     write(
       state.mode === "access"
-        ? `[bindex] Sign-in is off behind Cloudflare Access (${state.access.teamDomain}): a browser with a valid Access token at ${where} can see and change everything in Bindex without a password. ${HOW_TO_TURN_ON}`
-        : `[bindex] Sign-in is off for a home network: anything that can reach Bindex and names ${where} can see and change everything in it without a password. ${HOW_TO_TURN_ON}`,
+        ? `[bindex] Sign-in is off behind Cloudflare Access (${state.access.teamDomain}): a browser with a valid Access token at ${where} can see and change everything in bindex without a password. ${HOW_TO_TURN_ON}`
+        : `[bindex] Sign-in is off for a home network: anything that can reach bindex and names ${where} can see and change everything in it without a password. ${HOW_TO_TURN_ON}`,
     );
   } else if (state.state === "mismatch") {
     write(

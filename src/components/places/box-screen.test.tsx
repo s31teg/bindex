@@ -48,7 +48,7 @@ function item(
   };
 }
 
-/** A part Bindex draws, and one it does not. */
+/** A part bindex draws, and one it does not. */
 const DRAWN = (n: number) => item(n, "Heat-set insert", "M3×5×4");
 const PLAIN = (n: number) => item(n, "Compression spring", "8×20");
 
@@ -202,7 +202,7 @@ describe("a chosen picture in the list (amendment 48)", () => {
   const NUT_NONE = (n: number) =>
     item(n, "Hex nut", "M3", { pictureChoice: { source: "none" } });
 
-  it("draws a chosen drawing on a name Bindex does not read, and keeps the room for the rows beside it", () => {
+  it("draws a chosen drawing on a name bindex does not read, and keeps the room for the rows beside it", () => {
     const html = listOf(
       render([
         compartment(0, [COUPLING(1, chosenNut)]),

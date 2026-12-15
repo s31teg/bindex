@@ -42,7 +42,7 @@ describe("ManualEntry help", () => {
   it("says in Put away that a barcode's number may be typed too, and keeps its label and placeholder", () => {
     const html = render({ help: PUT_AWAY_ENTRY_HELP, clearAfterSubmit: true });
     expect(html).toContain(
-      "The six characters on a Bindex label, or the number under a barcode.",
+      "The six characters on a bindex label, or the number under a barcode.",
     );
     expect(html).not.toContain(ENTRY_HELP);
     expect(html).toContain("Or type the code");

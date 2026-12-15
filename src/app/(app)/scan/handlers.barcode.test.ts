@@ -163,7 +163,7 @@ describe("a GS1 code gives its retail number, whatever the batch", () => {
 describe("a barcode two items carry names none of them", () => {
   const text = "5012345678917";
 
-  it("Look up: Not a Bindex label, 2 parts match", async () => {
+  it("Look up: Not a bindex label, 2 parts match", async () => {
     const found = await look(text, "look");
     expect(found).toMatchObject({ kind: "matches", query: text, total: 2 });
     const names = (found as Extract<ScanLookup, { kind: "matches" }>).items
@@ -214,7 +214,7 @@ describe("a barcode two items carry names none of them", () => {
 describe("a barcode nothing carries", () => {
   const text = "5012345678924";
 
-  it("Look up, Take out and Count: Not a Bindex label, nothing matches", async () => {
+  it("Look up, Take out and Count: Not a bindex label, nothing matches", async () => {
     const before = await movementCount();
     expect(await look(text, "look")).toMatchObject({
       kind: "matches",
@@ -262,10 +262,10 @@ describe("a store code that exactly one item carries", () => {
   });
 });
 
-describe("a Bindex label", () => {
+describe("a bindex label", () => {
   const code = () => w.insert.code ?? "";
 
-  it("a label link or the bare code is the item, found by its Bindex label, in every mode", async () => {
+  it("a label link or the bare code is the item, found by its bindex label, in every mode", async () => {
     for (const text of [link(code()), code()]) {
       expect(await look(text, "look")).toMatchObject({
         kind: "item",
@@ -341,7 +341,7 @@ describe("words", () => {
     expect(await movementCount()).toBe(before);
   });
 
-  it("no hit at all, for a text that is not a barcode, is today's Not a Bindex label in Put away", async () => {
+  it("no hit at all, for a text that is not a barcode, is today's Not a bindex label in Put away", async () => {
     expect(await look("zzzzzzzzzzz", "put")).toMatchObject({
       kind: "matches",
       items: [],

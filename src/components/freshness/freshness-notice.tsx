@@ -24,7 +24,7 @@ import { updateScreens } from "./update-screens";
  *
  * - The page is from before an update: a server action is answered "not
  *   found", or /api/health reports another build id.
- * - Something in front of Bindex (a sign-in proxy) has ended the session: a
+ * - Something in front of bindex (a sign-in proxy) has ended the session: a
  *   request fails the way a redirect to another origin does, and /api/health
  *   answers with a redirect.
  *
@@ -39,7 +39,7 @@ export function FreshnessNotice() {
     () => updateScreens.count() > 0,
     () => false,
   );
-  // An error page that already says "Bindex was updated" makes the dialog
+  // An error page that already says "bindex was updated" makes the dialog
   // redundant: it is left shut while that page is there, and shuts if the
   // page appears after it opened.
   const notice = shownNotice(wanted, updateScreenOnPage);

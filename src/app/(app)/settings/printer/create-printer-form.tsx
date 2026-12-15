@@ -13,7 +13,7 @@ import { createPrinterAction } from "./actions";
 export function CreatePrinterForm({
   signInOff = false,
 }: {
-  /** Sign-in is off: where Bindex connects needs the password. */
+  /** Sign-in is off: where bindex connects needs the password. */
   signInOff?: boolean;
 }) {
   const [name, setName] = useState("");
@@ -40,7 +40,7 @@ export function CreatePrinterForm({
   return (
     <Card eyebrow="Add a printer">
       <p className="type-small text-muted">
-        Bindex sends labels to a Zebra printer over the network, on port 9100.
+        bindex sends labels to a Zebra printer over the network, on port 9100.
         Enter the printer's name and address, then test the connection.
       </p>
       <form onSubmit={submit} className="flex flex-col gap-4">

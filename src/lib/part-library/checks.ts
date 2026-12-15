@@ -519,7 +519,7 @@ export function checkPart(
           "material_finish",
           "blocking",
           `materials.${i}`,
-          `Bindex draws a ${TYPE_NOUN[type]} in ${finishes} only, so "${name}" cannot be shown. Remove it, or choose a material drawn in ${finishes}.`,
+          `bindex draws a ${TYPE_NOUN[type]} in ${finishes} only, so "${name}" cannot be shown. Remove it, or choose a material drawn in ${finishes}.`,
         );
       }
     });
@@ -590,7 +590,7 @@ export function checkPart(
           "size_draws",
           "blocking",
           `${sizePath(i)}.${problem.field}`,
-          `${label}, ${sheetFieldWord(type, problem.field)}: Bindex draws this in steps of ${problem.step} mm. Use ${problem.rounded}.`,
+          `${label}, ${sheetFieldWord(type, problem.field)}: bindex draws this in steps of ${problem.step} mm. Use ${problem.rounded}.`,
         );
         return;
       }
@@ -654,11 +654,11 @@ export function checkPart(
         "no_finish",
         "eye",
         "materials",
-        "No material of this part has a finish Bindex draws, so it will show no picture.",
+        "No material of this part has a finish bindex draws, so it will show no picture.",
       );
     }
 
-    // 13, 14. what Bindex makes of each name, asked with the first size of the saved part
+    // 13, 14. what bindex makes of each name, asked with the first size of the saved part
     const first = (description.sizes as (DrawnSize | PlainSize)[])[0];
     const spec =
       first && !isPlain(first) && hasAllFields(type, first)
@@ -694,8 +694,8 @@ export function checkPart(
         "eye",
         field,
         reading
-          ? `Bindex reads "${name}" as ${KIND_WORDS[reading.kind]} but draws no picture from that name. People who call their item this in Bindex get no picture.`
-          : `Bindex does not recognise "${name}", so it draws no picture from that name.`,
+          ? `bindex reads "${name}" as ${KIND_WORDS[reading.kind]} but draws no picture from that name. People who call their item this in bindex get no picture.`
+          : `bindex does not recognise "${name}", so it draws no picture from that name.`,
       );
     }
     for (const { name, field, drawing } of drawn) {
@@ -704,7 +704,7 @@ export function checkPart(
         "name_other_picture",
         "eye",
         field,
-        `In Bindex, "${name}" draws a ${TYPE_NOUN[drawing.type]}, not a ${TYPE_NOUN[type]}.`,
+        `In bindex, "${name}" draws a ${TYPE_NOUN[drawing.type]}, not a ${TYPE_NOUN[type]}.`,
       );
     }
 
@@ -766,7 +766,7 @@ export function checkPart(
       "no_picture_yet",
       "eye",
       "picture",
-      'No picture yet: Bindex draws no picture for this kind of part. It is listed with "No picture yet".',
+      'No picture yet: bindex draws no picture for this kind of part. It is listed with "No picture yet".',
     );
   }
 

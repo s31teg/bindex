@@ -1028,7 +1028,7 @@ export async function printerRemoveAndDelete(run: Run): Promise<void> {
   const port = Number(e2eEnv("E2E_PRINTER_PORT"));
   try {
     await app.visit("/settings/printer");
-    await page.getByRole("button", { name: "Remove Bindex formats" }).click();
+    await page.getByRole("button", { name: "Remove bindex formats" }).click();
     const dialog = page.locator("dialog[open]");
     await expect(dialog).toBeVisible();
     await rows.look(page, "the Remove formats dialog");
@@ -1036,7 +1036,7 @@ export async function printerRemoveAndDelete(run: Run): Promise<void> {
     await expect(
       page
         .getByRole("status")
-        .filter({ hasText: /^Removed \d+ Bindex formats/ }),
+        .filter({ hasText: /^Removed \d+ bindex formats/ }),
     ).toBeVisible();
     await expect(dialog).toBeHidden();
     await rows.look(page, "after Remove formats");
@@ -1081,12 +1081,12 @@ export async function severalPrinters(run: Run): Promise<void> {
   }
 }
 
-/** 17. The scan page's sheets for a typed code: found, not a Bindex label, label not found. No camera in these projects. */
+/** 17. The scan page's sheets for a typed code: found, not a bindex label, label not found. No camera in these projects. */
 export async function scanTyped(run: Run): Promise<void> {
   const { app, scene, rows } = run;
   const { page } = app;
   // "Wing nut" is a search, and a search that finds exactly one item opens that item ("Found it"):
-  // it answers "Not a Bindex label" only when it finds several. The scene has one Wing nut, and a
+  // it answers "Not a bindex label" only when it finds several. The scene has one Wing nut, and a
   // second came from another spec's data (73-add-run's "Wing Nut"), so alone this test failed on
   // a fresh database. Its own second one makes it independent of what ran before.
   await createItem(app.api, {
@@ -1104,7 +1104,7 @@ export async function scanTyped(run: Run): Promise<void> {
     await dismiss(page);
   };
   await typed(scene.part.code, "Found it");
-  await typed("Wing nut", "Not a Bindex label");
+  await typed("Wing nut", "Not a bindex label");
   await typed("https://bindex.example.com/i/ZZ99ZZ", "Label not found");
 }
 
@@ -1642,8 +1642,8 @@ export async function takeOut(run: Run): Promise<void> {
 }
 
 /**
- * 21. M32, Which item is this?: for a barcode nothing carries (Scan its Bindex
- * label and Add it to Bindex at 52 px, Add by hand instead at 44), for a bare
+ * 21. M32, Which item is this?: for a barcode nothing carries (Scan its bindex
+ * label and Add it to bindex at 52 px, Add by hand instead at 44), for a bare
  * six-character text (the search only), and after a place's label (the rows
  * only). M33, Which one came in?, with None of these at 52 px.
  */
@@ -1659,11 +1659,11 @@ export async function whichSheets(run: Run): Promise<void> {
 
   await typeInScanner(page, ean13());
   await expect(
-    which.getByRole("button", { name: "Scan its Bindex label" }),
+    which.getByRole("button", { name: "Scan its bindex label" }),
   ).toBeVisible();
   await rows.look(page, "Which item is this?");
   // The wait for a label: a Cancel above the typed field, and the sheet's place variant after a place's label.
-  await which.getByRole("button", { name: "Scan its Bindex label" }).click();
+  await which.getByRole("button", { name: "Scan its bindex label" }).click();
   await expect(
     page.getByRole("button", { name: "Cancel scanning a label" }),
   ).toBeVisible();
@@ -1675,7 +1675,7 @@ export async function whichSheets(run: Run): Promise<void> {
 
   await typeInScanner(page, "123456");
   await expect(
-    which.getByText(/^No Bindex label has the code 123456/),
+    which.getByText(/^No bindex label has the code 123456/),
   ).toBeVisible();
   await rows.look(
     page,
@@ -1720,7 +1720,7 @@ export async function itemBarcodes(run: Run): Promise<void> {
     await expect(
       card()
         .getByRole("alert")
-        .filter({ hasText: /^That reads as a Bindex code/ }),
+        .filter({ hasText: /^That reads as a bindex code/ }),
     ).toBeVisible();
     await rows.look(page, `${where}: a refusal under the field`);
     await card().getByRole("button", { name: "Cancel" }).click();

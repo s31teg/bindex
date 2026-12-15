@@ -34,7 +34,7 @@ describe("pictureChoiceSchema", () => {
     expect(result.error.issues).toHaveLength(1);
     expect(result.error.issues[0]?.path).toEqual(["drawing", "length"]);
     expect(result.error.issues[0]?.message).toBe(
-      "3.2 is not a length Bindex draws for this picture; the nearest it draws is 3.",
+      "3.2 is not a length bindex draws for this picture; the nearest it draws is 3.",
     );
   });
 

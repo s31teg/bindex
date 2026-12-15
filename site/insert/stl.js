@@ -51,7 +51,7 @@ export function writeStl(mesh, label) {
   );
   const view = new DataView(bytes.buffer);
 
-  const text = `Bindex scoop insert, ${label ?? sizeOf(mesh)}, binary STL in mm`;
+  const text = `bindex scoop insert, ${label ?? sizeOf(mesh)}, binary STL in mm`;
   for (let i = 0; i < Math.min(text.length, STL_HEADER_BYTES); i++) {
     const code = text.charCodeAt(i);
     bytes[i] = code < 128 ? code : 63; // ASCII only

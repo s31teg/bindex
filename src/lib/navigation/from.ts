@@ -3,7 +3,7 @@
  * on arrival. A page that reads it names a Back that goes there. The value is
  * never trusted: it is accepted only when it is one relative address of this
  * app, of a kind on the allow-list below, and it is rebuilt from its parts, so
- * what comes out is always a page of Bindex that opening writes nothing to.
+ * what comes out is always a page of bindex that opening writes nothing to.
  * Browser-safe: nothing here knows about the server or the window.
  */
 

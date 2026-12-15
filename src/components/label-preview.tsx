@@ -19,7 +19,7 @@ export type LabelPreviewProps = {
    * reference (0.6) is used, which matches a label fitted without options.
    */
   glyphWidthRatio?: number;
-  /** Draw the Bindex mark (default true). */
+  /** Draw the bindex mark (default true). */
   showMark?: boolean;
   /**
    * For two previews side by side: the frame shrinks with its figure instead

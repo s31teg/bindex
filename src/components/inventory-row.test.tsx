@@ -145,7 +145,7 @@ describe("InventoryRow", () => {
   });
 
   it("shows the photo frame only when asked", () => {
-    // A part Bindex cannot draw: no picture, so no <img> unless a photo is asked for.
+    // A part bindex cannot draw: no picture, so no <img> unless a photo is asked for.
     const undrawn = { ...part, name: "Wing nut", spec: "M3" };
     expect(render(<InventoryRow {...undrawn} />)).not.toContain("<img");
     const withPhoto = render(
@@ -195,7 +195,7 @@ describe("InventoryRow", () => {
     expect(aligned).toContain('aria-hidden="true"');
   });
 
-  it("a chosen drawing is drawn on a name Bindex does not read, and a chosen none keeps the room only when asked", () => {
+  it("a chosen drawing is drawn on a name bindex does not read, and a chosen none keeps the room only when asked", () => {
     const chosen = render(
       <InventoryRow
         {...part}

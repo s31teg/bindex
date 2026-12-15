@@ -23,7 +23,7 @@ type Row = [
   expected: string[],
 ];
 
-/** The map's table of 144 specs Bindex draws nothing for (the owner's own first), kind "part". */
+/** The map's table of 144 specs bindex draws nothing for (the owner's own first), kind "part". */
 const MAP_ROWS: Row[] = [
   ["Heat-Insert Nut", "Brass", "M2×4.3.2", ["M2×4×3.2", "M2×4.3×2"]],
   ["Heat-Insert Nut", "Brass", "M2×4×3,2", ["M2×4×3.2"]],
@@ -256,7 +256,7 @@ describe("suggestSpecs: the fixture", () => {
     expect(ADDED_ROWS).toHaveLength(29);
   });
 
-  it("every row is a spec Bindex draws nothing for", () => {
+  it("every row is a spec bindex draws nothing for", () => {
     const drawn = ROWS.filter((row) =>
       partDrawing({
         ...part(row[0], row[1], row[2]),
@@ -295,7 +295,7 @@ describe("suggestSpecs: the fixture", () => {
     });
   });
 
-  it("each suggestion's drawing is what Bindex draws for the suggested spec", () => {
+  it("each suggestion's drawing is what bindex draws for the suggested spec", () => {
     for (const row of ROWS) {
       for (const s of suggestSpecs(part(row[0], row[1], row[2]))) {
         expect(
@@ -509,7 +509,7 @@ describe("suggestSpecs: what an offer keeps", () => {
 });
 
 describe("suggestSpecs: both golden corpora", () => {
-  it("of the 39,776 inputs Bindex draws nothing for (18,304 and 21,472), none gets a suggestion", () => {
+  it("of the 39,776 inputs bindex draws nothing for (18,304 and 21,472), none gets a suggestion", () => {
     let none = 0;
     let offered = 0;
     let first = 0;
@@ -610,7 +610,7 @@ describe("noPictureReason", () => {
     expect(noPictureReason(input)).toEqual(expected);
   });
 
-  it("is null for a tool, a blank name and a part Bindex draws", () => {
+  it("is null for a tool, a blank name and a part bindex draws", () => {
     expect(
       noPictureReason({
         ...part("Heat-Insert Nut", "Brass", "M2×4.3.2"),

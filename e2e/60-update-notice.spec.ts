@@ -17,14 +17,14 @@ import { expect, test } from "./support/test";
  * - Normal case: nothing shows, and the page holds the build id /api/health
  *   reports.
  * - A server action answered "not found" (what the server says to a page from
- *   before an update): "Bindex was updated", Not now closes it, Reload reloads.
+ *   before an update): "bindex was updated", Not now closes it, Reload reloads.
  * - /api/health reporting another build, when the page comes back to the front:
  *   the same notice.
  * - /api/health answering with a redirect to another origin (a sign-in proxy):
  *   "Sign in again"; it clears when health answers normally again.
  * - Both forms at 320 px: buttons at least 44 px tall, nothing cut.
  * - A button whose screen does not catch the failure (the "−1" quick amount on
- *   an item page): the error page's update screen says "Bindex was updated"
+ *   an item page): the error page's update screen says "bindex was updated"
  *   once, with one Reload, and the dialog does not open over it.
  *
  * The answers are made up with page.route; a check is started by dispatching
@@ -32,7 +32,7 @@ import { expect, test } from "./support/test";
  * between checks are passed with the page's fake clock.
  */
 
-const UPDATED = "Bindex was updated";
+const UPDATED = "bindex was updated";
 const SIGNED_OUT = "Sign in again";
 
 type App = Parameters<Parameters<typeof test>[2]>[0]["app"];

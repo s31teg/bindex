@@ -28,7 +28,7 @@ export type CheckLineView = {
   photoSrc: string | null;
   /** With the name, spec and kind, decides whether the card shows a picture of the part. */
   itemMaterial?: string | null;
-  /** The owner's chosen picture, or null: Bindex decides. Always given. */
+  /** The owner's chosen picture, or null: bindex decides. Always given. */
   itemPictureChoice: PictureChoice | null;
   itemKind?: "part" | "tool";
 };

@@ -42,7 +42,7 @@ export async function LoginContent({
 
   // While sign-in is off, a browser at an address the owner chose goes on to
   // /enter, which starts its session. Anywhere else the form shows, with a
-  // line of explanation only for a browser that already knows this Bindex.
+  // line of explanation only for a browser that already knows this bindex.
   const decision = await decideOpen(db, await headers());
   if (decision.open && !cameFromEnter) {
     redirect(`/enter?next=${encodeURIComponent(next)}` as Route);

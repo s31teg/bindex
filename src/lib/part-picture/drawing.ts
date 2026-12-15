@@ -61,7 +61,7 @@ import type { PictureDrawing } from "./picture-drawing";
  * every word of its name is either one that names the type or one that is
  * known to change nothing (a material, "machine", "metric"...). A word that
  * is not known ("wing", "spring", "flange", "grub") stops the
- * picture, so a name that says more than Bindex understands gets none. A
+ * picture, so a name that says more than bindex understands gets none. A
  * standard's number ("DIN 985", "ISO 4017") is not a neutral word either: it
  * is accepted only when it is the number of the standard the picture follows
  * for that type, because a different number names a different part.
@@ -607,7 +607,7 @@ function newDrawing(input: PartInput): PictureDrawing | null {
 }
 
 /**
- * The picture a part gets, or null when Bindex cannot tell what it is.
+ * The picture a part gets, or null when bindex cannot tell what it is.
  * Never throws and never guesses: see the notes at the top of this file.
  *
  * Today's decision runs first and is final wherever it draws; the rules for the

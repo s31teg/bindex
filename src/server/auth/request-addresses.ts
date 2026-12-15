@@ -7,10 +7,10 @@ import { z } from "zod";
  * header readers the sign-in-off feature needs (src/server/auth/sign-in.ts).
  *
  * A request names its address in its `Host` header, and anything that can
- * reach Bindex's port can write any name there. So these names say which
+ * reach bindex's port can write any name there. So these names say which
  * address a browser used, not who it is: the list of open addresses chooses
  * the names the owner uses and stops a website that points a name of its own
- * at Bindex; it does not keep out a device that can reach the port.
+ * at bindex; it does not keep out a device that can reach the port.
  */
 
 type HeaderReader = { get(name: string): string | null };
@@ -163,7 +163,7 @@ export const openAddressSchema: z.ZodType<string, string> = z
   .string()
   .max(300)
   .refine((value) => normaliseAddress(value) === value, {
-    message: "That is not an address Bindex can open at.",
+    message: "That is not an address bindex can open at.",
   });
 
 /** Cf-Ray present (any value): the request came through Cloudflare. */
@@ -209,7 +209,7 @@ function readablePath(pathname: string): string | null {
 }
 
 /**
- * A click on a page of this Bindex: `Sec-Fetch-Site` is same-origin or
+ * A click on a page of this bindex: `Sec-Fetch-Site` is same-origin or
  * absent, and `Referer` (which the app's own `Referrer-Policy: same-origin`
  * makes the browser send, and no other site can forge) is a page at this
  * request's address other than /login, /enter and /setup, the only pages that

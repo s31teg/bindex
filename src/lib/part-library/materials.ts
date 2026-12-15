@@ -3,16 +3,16 @@ import { normaliseLine } from "./text";
 
 /**
  * The materials a part of the library may name, each with the
- * finish Bindex draws it in. A name outside this list is refused (check 6), so
+ * finish bindex draws it in. A name outside this list is refused (check 6), so
  * the list and the engine cannot disagree: materials.test.ts asks `partDrawing`
- * for every entry. A material is added here, in Bindex, and the site copies it.
+ * for every entry. A material is added here, in bindex, and the site copies it.
  *
  * "Aluminium" reads as steel and "Neodymium" draws nothing for a screw (it is
- * what makes Bindex draw a magnet from its name), so neither is on the list.
+ * what makes bindex draw a magnet from its name), so neither is on the list.
  */
 export type MaterialEntry = {
   name: string;
-  /** The finish Bindex draws it in, or null when Bindex draws no picture in it. */
+  /** The finish bindex draws it in, or null when bindex draws no picture in it. */
   finish: PartMaterial | null;
   /** The note shown beside the name in the form's list. */
   note: string;
@@ -41,7 +41,7 @@ export const MATERIALS: readonly MaterialEntry[] = [
   {
     name: "Nylon",
     finish: null,
-    note: "Nylon (polyamide). Bindex draws no picture in nylon.",
+    note: "Nylon (polyamide). bindex draws no picture in nylon.",
   },
 ];
 

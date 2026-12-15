@@ -32,7 +32,7 @@ export type ItemHeroProps = {
   kind: ItemKind;
   spec: string | null;
   material: string | null;
-  /** The owner's chosen picture, or null: Bindex decides. */
+  /** The owner's chosen picture, or null: bindex decides. */
   pictureChoice: PictureChoice | null;
   category: string | null;
   /**
@@ -71,7 +71,7 @@ const HERO_PICTURE = {
 
 /**
  * The picture, the name, the spec large in the mono face, and the material and
- * category chips. A part that shows a picture (Bindex draws it, or the owner
+ * category chips. A part that shows a picture (bindex draws it, or the owner
  * chose one) leads with its picture; the packaging
  * photo then follows as a 48 px thumbnail under the chips (still a link to the
  * full photo) and the empty photo placeholder is left out, since the picture

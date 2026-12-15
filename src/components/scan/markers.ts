@@ -56,7 +56,7 @@ export type Marker = {
   key: string;
   /** The text of the code, as read. */
   value: string;
-  /** The short code of a Bindex label, else null. */
+  /** The short code of a bindex label, else null. */
   label: string | null;
   /** What the scanner decided about it; drawn and caption both follow it. */
   role: MarkerRole;
@@ -427,7 +427,7 @@ export function markerAt(
 
 /** The accessible name of a marker button. */
 export function markerName(marker: Pick<Marker, "label" | "value">): string {
-  if (marker.label) return `Bindex label ${marker.label}`;
+  if (marker.label) return `bindex label ${marker.label}`;
   const text = marker.value.trim();
   return `Barcode ${text.length > 24 ? `${text.slice(0, 24)}…` : text}`;
 }
@@ -529,18 +529,18 @@ export function captionFor(
   }
   if (state.waiting) return waitCaption(state.waiting);
   return mode === "put"
-    ? "Point at a packet's barcode or a Bindex label"
-    : "Point at a Bindex label";
+    ? "Point at a packet's barcode or a bindex label"
+    : "Point at a bindex label";
 }
 
-/** What Put away waits for after "Scan where it goes" (a place's label) or "Scan its Bindex label". */
+/** What Put away waits for after "Scan where it goes" (a place's label) or "Scan its bindex label". */
 export type PutWait = { kind: "place"; itemName: string } | { kind: "label" };
 
 /** The caption while Put away waits (design-spec amendment 45). */
 export function waitCaption(wait: PutWait): string {
   return wait.kind === "place"
     ? `Scan the label of the place where ${wait.itemName} goes.`
-    : "Scan the Bindex label of the item, or of the place it lives in.";
+    : "Scan the bindex label of the item, or of the place it lives in.";
 }
 
 /**

@@ -11,9 +11,9 @@ export const CHECK_TIMEOUT_MS = 10_000;
 /**
  * One GET of /api/health, never cached and never followed when it redirects.
  *
- * - An opaque redirect (or a 3xx) means something in front of Bindex answers
+ * - An opaque redirect (or a 3xx) means something in front of bindex answers
  *   instead of it, most likely a sign-in page: "signed-out". /api/health is
- *   public and Bindex itself never redirects it.
+ *   public and bindex itself never redirects it.
  * - A build id that differs from this page's: "updated". The same: "current".
  * - Everything else, including an error, a reply that is not the expected
  *   JSON, a missing id on either side, and no answer within `timeoutMs`

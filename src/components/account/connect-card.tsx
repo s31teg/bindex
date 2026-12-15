@@ -37,7 +37,7 @@ export function ConnectCard({ baseUrl }: ConnectCardProps) {
       <CodeBlock code={connectCommand(address)} title="Terminal" wrap />
       {baseUrl === null && (
         <p className="type-caption m-0 text-muted">
-          No public address is set, so this uses the address you opened Bindex
+          No public address is set, so this uses the address you opened bindex
           at.
         </p>
       )}

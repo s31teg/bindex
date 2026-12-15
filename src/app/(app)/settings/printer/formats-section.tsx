@@ -72,15 +72,15 @@ export function FormatsSection({
           busyLabel="Removing…"
           onClick={() => setConfirming(true)}
         >
-          Remove Bindex formats
+          Remove bindex formats
         </Button>
       </div>
       <ResultNote note={note} />
       <ConfirmDialog
         open={confirming}
         onClose={() => setConfirming(false)}
-        title="Remove Bindex formats?"
-        description="This deletes the Bindex label formats from the printer's memory. Files that Bindex did not install are left alone. Prints then send the whole label until you install the formats again."
+        title="Remove bindex formats?"
+        description="This deletes the bindex label formats from the printer's memory. Files that bindex did not install are left alone. Prints then send the whole label until you install the formats again."
         confirmLabel="Remove formats"
         tone="danger"
         onConfirm={() => {

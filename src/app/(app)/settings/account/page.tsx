@@ -79,13 +79,13 @@ async function AccountContent() {
       <Card eyebrow="Change password">
         <ChangePasswordForm passwordMin={PASSWORD_MIN} />
       </Card>
-      <Card eyebrow={off ? "Browsers with Bindex open" : "Signed-in devices"}>
+      <Card eyebrow={off ? "Browsers with bindex open" : "Signed-in devices"}>
         <DeviceList
           devices={devices}
           browsers={off}
           intro={
             off
-              ? "With sign-in off, every browser that opens Bindex gets a session of its own and is listed here. Signing one out ends its session, but it gets a new one the next time it opens Bindex at an open address."
+              ? "With sign-in off, every browser that opens bindex gets a session of its own and is listed here. Signing one out ends its session, but it gets a new one the next time it opens bindex at an open address."
               : undefined
           }
         />

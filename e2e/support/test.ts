@@ -169,7 +169,7 @@ function createApp(
       const password = e2eEnv("E2E_OWNER_PASSWORD");
       // While no account exists /login sends the visitor on to /setup.
       await page
-        .getByRole("heading", { name: /^(Sign in|Set up Bindex)$/ })
+        .getByRole("heading", { name: /^(Sign in|Set up bindex)$/ })
         .waitFor();
       if (new URL(page.url()).pathname === "/setup") {
         // A spec run on its own, before the first-run spec has made the account.

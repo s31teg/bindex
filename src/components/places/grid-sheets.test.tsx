@@ -172,7 +172,7 @@ describe("the split sheet", () => {
     );
     expect(html).toContain("Split B1-B2?");
     expect(html).toContain(
-      "Each part goes to one cell. Bindex has chosen where it was before the merge.",
+      "Each part goes to one cell. bindex has chosen where it was before the merge.",
     );
     expect(html.match(/Goes to/g)).toHaveLength(2);
     // The page lists the M2 insert first, so the sheet does.

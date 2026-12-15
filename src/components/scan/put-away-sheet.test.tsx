@@ -89,7 +89,7 @@ describe("a chosen picture in the put-away item row (amendment 48)", () => {
     material: null,
   };
 
-  it("a chosen drawing replaces the photo frame, on a name Bindex does not read", () => {
+  it("a chosen drawing replaces the photo frame, on a name bindex does not read", () => {
     const html = frame({
       view: putView({
         item: {
@@ -111,7 +111,7 @@ describe("a chosen picture in the put-away item row (amendment 48)", () => {
     expect(html).toContain("type=nut&amp;thread=M4");
   });
 
-  it("with no choice the same name has no picture, and a chosen none shows the photo frame for a part Bindex draws", () => {
+  it("with no choice the same name has no picture, and a chosen none shows the photo frame for a part bindex draws", () => {
     expect(frame({ view: putView({ item: coupling }) })).not.toContain(
       "<picture",
     );
@@ -394,7 +394,7 @@ describe("M31 of a tool", () => {
     expect(html).toContain('aria-label="One fewer"');
     expect(html).toContain('aria-label="One more"');
     expect(words(html)).not.toContain("A pack is");
-    expect(words(html)).toContain("Bindex has no record of a label for it.");
+    expect(words(html)).toContain("bindex has no record of a label for it.");
     expect(words(html)).toContain("Print label");
     expect(words(html)).toContain("Add 1 to Box 01 / B2");
   });
@@ -455,11 +455,11 @@ describe("while an Add has no known answer", () => {
       unknown: true,
       status: {
         kind: "alert",
-        text: "No answer from Bindex. It may or may not have been added. Press Add again: within two minutes it is not added twice.",
+        text: "No answer from bindex. It may or may not have been added. Press Add again: within two minutes it is not added twice.",
       },
     });
     expect(words(html)).toContain(
-      "Kept as it was until Bindex answers, so it is not added twice.",
+      "Kept as it was until bindex answers, so it is not added twice.",
     );
     // The stepper's three controls are disabled, with nothing focused in them; the chips are static.
     expect(
@@ -849,7 +849,7 @@ describe("the green note (the status line when something has just succeeded)", (
 
   it.each([
     ["Remembered 5012345678900 for this item.", noop],
-    ["Bindex no longer pairs 5012345678900 with this item.", undefined],
+    ["bindex no longer pairs 5012345678900 with this item.", undefined],
     ["Added 20 to Box 01 / B2. 152 there now.", noop],
     ["Undone. 132 in B2 now.", undefined],
     ["Undone.", undefined],
@@ -892,7 +892,7 @@ describe("the green note (the status line when something has just succeeded)", (
     const html = frame({
       status: {
         kind: "status",
-        text: "Bindex already pairs 5012345678900 with this item.",
+        text: "bindex already pairs 5012345678900 with this item.",
       },
     });
     const tagged = region(html);

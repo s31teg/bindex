@@ -20,7 +20,7 @@ import {
 /**
  * Saves a new item, then opens its page, replacing the form's entry so the
  * browser's back never shows the blank form again. A failure comes back as the
- * form's state. Added from Put away's "Add it to Bindex" it goes back to the
+ * form's state. Added from Put away's "Add it to bindex" it goes back to the
  * scanner instead: the form posts `after=back` when the scanner is the entry
  * before this one (the action answers `saved` and the form goes back to it),
  * else the action redirects there, replacing.
@@ -35,7 +35,7 @@ export async function createItemAction(
     createItemHandler(data, context, looseLine ? { looseLine } : {}),
   );
   if (!result.ok) return errorState(result.error, values);
-  // Added from Put away's "Add it to Bindex": back to the scanner, to put the next packet away.
+  // Added from Put away's "Add it to bindex": back to the scanner, to put the next packet away.
   if (formData.get("back") === "scan") {
     if (formData.get("after") === "back") {
       refresh();

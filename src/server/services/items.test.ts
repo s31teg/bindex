@@ -1331,7 +1331,7 @@ describe("categoryFacts", () => {
 
   it("search does not find a read category", async () => {
     await seed("Socket cap screw", { spec: "M3×10" });
-    // "Machine screws" is the category Bindex reads for it; search never sees it.
+    // "Machine screws" is the category bindex reads for it; search never sees it.
     const found = await searchItems(t.db, { query: "machine screws" });
     expect(found.items.map((i) => i.name)).not.toContain("Socket cap screw");
     expect(found.total).toBe(0);
@@ -1472,7 +1472,7 @@ describe("chosen pictures", () => {
     ).toBe('{"source": "none"}');
   });
 
-  it("refuses a choice Bindex cannot draw, naming the field", async () => {
+  it("refuses a choice bindex cannot draw, naming the field", async () => {
     await expect(
       createItem(
         t.db,
@@ -1617,7 +1617,7 @@ describe("chosen pictures", () => {
       ],
     ];
 
-    it.each(unreadable)("reads %s as Bindex decides", async (_label, json) => {
+    it.each(unreadable)("reads %s as bindex decides", async (_label, json) => {
       const item = await seed("Heat-set insert", {});
       await setRaw(item.id, json);
       expect(await readers(item.id)).toEqual({

@@ -11,7 +11,7 @@ import {
 export interface RenderOptions {
   /** Dots per millimetre of the printer the preview stands for. */
   dpmm: number;
-  /** Draw the Bindex mark (default true). */
+  /** Draw the bindex mark (default true). */
   showMark?: boolean;
   /** Average glyph advance over ^A0N width, used for each line's width (default 0.60). */
   glyphWidthRatio?: number;

@@ -40,7 +40,7 @@ import { useSettled } from "./use-settled";
 
 /**
  * The Picture field of the add and edit forms (design-spec amendment 48, 7.40):
- * what Bindex draws for what is typed, or why it draws none; a corrected spec
+ * what bindex draws for what is typed, or why it draws none; a corrected spec
  * to tap; and the buttons that choose a picture, or none.
  *
  * `PictureFieldView` draws a `PictureFieldState` and nothing else, so the
@@ -233,7 +233,7 @@ export type PictureFieldProps = {
   /** What the form holds now, as typed. */
   typed: { name: string; spec: string; material: string };
   kind: ItemKind;
-  /** The picture the form carries now: null lets Bindex decide. */
+  /** The picture the form carries now: null lets bindex decide. */
   choice: PictureChoice | null;
   /** Changes whenever the text must be read at once (a field left, Find, a tap, Undo). */
   flushKey: number;

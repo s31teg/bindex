@@ -92,7 +92,7 @@ describe("sizeLabel", () => {
     expect(sizeLabel(type, size)).toBe(label);
   });
 
-  it("follows the forms Bindex teaches (SPEC_HINT), for every picture", () => {
+  it("follows the forms bindex teaches (SPEC_HINT), for every picture", () => {
     const shape = (text: string) => text.replace(/\d+(?:\.\d+)?/g, "#");
     for (const type of PICTURE_TYPES) {
       expect(shape(sizeLabel(type, sizeOfSample(type))), type).toBe(
@@ -245,7 +245,7 @@ describe("sheetValuesOf: what readSheet reads for a size and a finish", () => {
 });
 
 describe("sizeStepProblem", () => {
-  it("finds an insert length of 5.7, which Bindex would draw as 5.5", () => {
+  it("finds an insert length of 5.7, which bindex would draw as 5.5", () => {
     expect(
       sizeStepProblem("insert", {
         thread: "M3",

@@ -8,7 +8,7 @@ import { PASSWORD_MIN } from "@/server/auth/credentials";
 import { ensureSetupCode, isSetupRequired } from "@/server/auth/setup";
 import { getDb } from "@/server/db/client";
 
-export const metadata: Metadata = { title: "Set up Bindex" };
+export const metadata: Metadata = { title: "Set up bindex" };
 
 export default function Page() {
   return (
@@ -46,7 +46,7 @@ async function SetupContent() {
 
   return (
     <Card className="gap-4 p-6">
-      <h1 className="type-h2 m-0">Set up Bindex</h1>
+      <h1 className="type-h2 m-0">Set up bindex</h1>
       <p className="type-body m-0 text-muted">
         The one-time setup code is printed in the app&apos;s log. Run{" "}
         <code className="type-code text-ink">docker compose logs app</code> to

@@ -16,7 +16,7 @@ import { mapCells, startsWith } from "./support/ui";
  * not be and the targets stay 44 px.
  *
  * Every spec finds its own items by a tag, not by a word in the name: a name
- * with a word Bindex does not know would get no picture.
+ * with a word bindex does not know would get no picture.
  */
 
 const DRAWN = [

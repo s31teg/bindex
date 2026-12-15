@@ -5,7 +5,7 @@ import type { Database } from "@/server/db/types";
 
 /**
  * What the print queue records of an item's labels (design-spec amendment 45).
- * Bindex knows only what it recorded: `sent` means the bytes were written to a
+ * bindex knows only what it recorded: `sent` means the bytes were written to a
  * printer, `browser` that Print was pressed on the browser print page. Neither
  * proves a label came out. A different question from `labelStates` for places
  * (the newest job that is not cancelled): the owner's rule for items is "was a

@@ -70,7 +70,7 @@ export async function createItem(
     name: string;
     spec?: string;
     material?: string;
-    /** A typed category: it replaces what Bindex would read from the name and size. */
+    /** A typed category: it replaces what bindex would read from the name and size. */
     category?: string;
     /** Tags are searched, so a spec can find its own items without a word in their names. */
     tags?: string[];
@@ -112,7 +112,7 @@ export async function ensurePrinter(api: Api, port: number): Promise<void> {
 /**
  * Made-up barcodes with a correct check digit, new for every call and never the
  * contract's own numbers (test/helpers/barcodes.ts holds the rule, and
- * test/barcode-maker.test.ts holds it to Bindex's own reading of a retail number).
+ * test/barcode-maker.test.ts holds it to bindex's own reading of a retail number).
  */
 const barcodes = createBarcodeMaker();
 

@@ -610,7 +610,7 @@ describe("Loose in the bins (the place rows of a drawer's bins)", () => {
 });
 
 describe("a chosen picture on the drawer's screen", () => {
-  // A name Bindex does not read, with the Hex nut picture chosen for it.
+  // A name bindex does not read, with the Hex nut picture chosen for it.
   const coupling = {
     ...tool("Coupling nut"),
     kind: "part" as const,

@@ -31,7 +31,7 @@ describe("the material list", () => {
     ]);
   });
 
-  it("agrees with the engine: Bindex draws a socket head cap screw in exactly the finish the list says", () => {
+  it("agrees with the engine: bindex draws a socket head cap screw in exactly the finish the list says", () => {
     for (const entry of MATERIALS) {
       const drawing = partDrawing({
         name: "Socket head cap screw",
@@ -52,7 +52,7 @@ describe("the material list", () => {
     }
   });
 
-  it("leaves out Aluminium and Neodymium: Bindex reads the first as steel and draws nothing for a screw in the second", () => {
+  it("leaves out Aluminium and Neodymium: bindex reads the first as steel and draws nothing for a screw in the second", () => {
     expect(materialByName("Aluminium")).toBeUndefined();
     expect(materialByName("Neodymium")).toBeUndefined();
     expect(

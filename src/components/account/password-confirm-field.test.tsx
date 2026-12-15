@@ -24,7 +24,7 @@ describe("PasswordConfirmField", () => {
     expect(PASSWORD_HINTS).toEqual({
       token: "Sign-in is off, so making a token needs your password.",
       printer:
-        "Sign-in is off, so changing where Bindex connects needs your password.",
+        "Sign-in is off, so changing where bindex connects needs your password.",
       raw: "Sign-in is off, so sending raw commands to the printer needs your password.",
       label:
         "Sign-in is off, so changing the label address needs your password.",

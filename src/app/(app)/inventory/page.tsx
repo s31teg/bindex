@@ -417,7 +417,7 @@ function CategoryBody({
         <div className="flex flex-col gap-1">
           <h3 className="type-h3 m-0">{alsoIn}</h3>
           <p className="type-small m-0 text-muted">
-            Not in a table: Bindex could not read their size or type, or there
+            Not in a table: bindex could not read their size or type, or there
             is only one of their kind.
           </p>
         </div>

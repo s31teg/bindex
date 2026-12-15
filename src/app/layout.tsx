@@ -5,17 +5,17 @@ import { archivo, martianMono } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Bindex", template: "%s · Bindex" },
+  title: { default: "bindex", template: "%s · bindex" },
   description:
     "Self-hosted workshop inventory: parts in organiser boxes, tools in cabinets, and QR labels.",
-  applicationName: "Bindex",
-  // Add to Home Screen on iOS: standalone and named "Bindex". The status bar
+  applicationName: "bindex",
+  // Add to Home Screen on iOS: standalone and named "bindex". The status bar
   // is "default" (opaque, text colour follows the system theme). Not
   // "black-translucent": that paints white clock and battery over the light
   // page background (#EDEDED) and lets scrolled content pass under the inset.
   appleWebApp: {
     capable: true,
-    title: "Bindex",
+    title: "bindex",
     statusBarStyle: "default",
   },
   formatDetection: { telephone: false, email: false, address: false },

@@ -47,14 +47,14 @@ describe("runSignInStartup", () => {
     const home = lines();
     await runSignInStartup(t.db, { source: NONE, write: home.write });
     expect(home.out).toEqual([
-      `[bindex] Sign-in is off for a home network: anything that can reach Bindex and names ${OPEN_HOST}, 192.0.2.10 can see and change everything in it without a password. Turn it on in Settings > Account, or run: docker compose exec app node dist/cli.cjs sign-in on`,
+      `[bindex] Sign-in is off for a home network: anything that can reach bindex and names ${OPEN_HOST}, 192.0.2.10 can see and change everything in it without a password. Turn it on in Settings > Account, or run: docker compose exec app node dist/cli.cjs sign-in on`,
     ]);
 
     await writeSignInRow(t.db, accessRow(user.id));
     const access = lines();
     await runSignInStartup(t.db, { source: ACCESS_ENV, write: access.write });
     expect(access.out).toEqual([
-      `[bindex] Sign-in is off behind Cloudflare Access (${TEAM}): a browser with a valid Access token at ${OPEN_HOST} can see and change everything in Bindex without a password. Turn it on in Settings > Account, or run: docker compose exec app node dist/cli.cjs sign-in on`,
+      `[bindex] Sign-in is off behind Cloudflare Access (${TEAM}): a browser with a valid Access token at ${OPEN_HOST} can see and change everything in bindex without a password. Turn it on in Settings > Account, or run: docker compose exec app node dist/cli.cjs sign-in on`,
     ]);
     expect(await getSetting(t.db, "signInOff")).toBeDefined();
   });

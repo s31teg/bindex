@@ -31,7 +31,7 @@ describe("M25, the photo sheet", () => {
   it("is titled 'Photo of Bin 4' and says who can see it", () => {
     expect(html).toMatch(/<h2[^>]*>Photo of Bin 4<\/h2>/);
     expect(html).toContain(
-      "Added 3 Nov 2026. Only people signed in to Bindex, or holding an API token, can see it.",
+      "Added 3 Nov 2026. Only people signed in to bindex, or holding an API token, can see it.",
     );
   });
 

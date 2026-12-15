@@ -848,7 +848,7 @@ describe("a cell with a picture", () => {
     expect(low).toContain('aria-label="Low stock"');
   });
 
-  it("is left out for a cell with several items, a part with no size, and a part Bindex cannot draw", () => {
+  it("is left out for a cell with several items, a part with no size, and a part bindex cannot draw", () => {
     expect(one({ ...nut, itemCount: 2 })).not.toContain("<picture");
     expect(
       one({ ...nut, words: { size: null, name: "Hex Nut" } }),
@@ -894,7 +894,7 @@ describe("a cell with a chosen picture (amendment 48)", () => {
     itemCount: 1,
   };
 
-  it("draws the strip at the chosen drawing's address for a name Bindex does not read", () => {
+  it("draws the strip at the chosen drawing's address for a name bindex does not read", () => {
     const html = one({
       ...base,
       words: {
@@ -930,7 +930,7 @@ describe("a cell with a chosen picture (amendment 48)", () => {
     }
   });
 
-  it("a chosen none on a part Bindex would draw shows the name line, not the strip", () => {
+  it("a chosen none on a part bindex would draw shows the name line, not the strip", () => {
     const html = one({
       ...base,
       itemName: "Hex Nut M3",

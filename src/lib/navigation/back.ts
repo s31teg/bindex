@@ -193,4 +193,4 @@ export function navigationMissing(navigation: unknown): boolean {
  * visitor came from. Not an alert, with no button.
  */
 export const NO_NAVIGATION_WORDS =
-  "This browser cannot tell Bindex where you came from, so Back opens the page above instead. On an iPhone, iOS 26.2 or later fixes this.";
+  "This browser cannot tell bindex where you came from, so Back opens the page above instead. On an iPhone, iOS 26.2 or later fixes this.";

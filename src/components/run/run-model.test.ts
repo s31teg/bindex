@@ -242,7 +242,7 @@ describe("names", () => {
       ),
     ).toBe("Made from your BHCS Machine Screw items.");
     expect(sourceLine({ name: "x", source: "default" }, false)).toBe(
-      "Bindex's usual name for these.",
+      "bindex's usual name for these.",
     );
     expect(sourceLine({ name: "x", source: "default" }, true)).toBeNull();
   });
@@ -455,7 +455,7 @@ describe("what the server refused", () => {
         2: "The name is not accepted: it needs 1 to 200 characters. Change it on step 2.",
         0: "The material is not accepted: it can have at most 200 characters. Change it on step 2.",
         1: "This line is in the run twice.",
-        3: "Bindex did not accept this line. Change it on step 2.",
+        3: "bindex did not accept this line. Change it on step 2.",
       },
       other: ["Invalid input"],
     });

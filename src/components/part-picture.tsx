@@ -22,7 +22,7 @@ export function partPictureFor(
 
 /**
  * Whether this part shows a picture: the owner's choice when there is one,
- * otherwise what Bindex can draw from the name, spec, material and kind.
+ * otherwise what bindex can draw from the name, spec, material and kind.
  */
 export function hasPartPicture(input: ItemPictureInput): boolean {
   return itemDrawing(input) !== null;
@@ -81,7 +81,7 @@ export type PartPictureProps = ItemPictureInput & {
 };
 
 /**
- * A part's picture, drawn by Bindex from the dimensions of its standard (see
+ * A part's picture, drawn by bindex from the dimensions of its standard (see
  * docs/architecture.md, "Pictures of parts"). It is decided from the name, the
  * spec, the material and the kind, or chosen by the owner (`itemDrawing`), and
  * it renders nothing when there is no picture to show: no picture, no space and

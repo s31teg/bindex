@@ -21,17 +21,17 @@ describe("Mark", () => {
   });
 
   it("can carry a name", () => {
-    expect(render(<Mark label="Bindex" size={48} />)).toContain(
-      'aria-label="Bindex"',
+    expect(render(<Mark label="bindex" size={48} />)).toContain(
+      'aria-label="bindex"',
     );
   });
 });
 
 describe("Lockup", () => {
-  it("has the accessible name Bindex", () => {
+  it("has the accessible name bindex", () => {
     const html = render(<Lockup />);
     expect(html).toContain('role="img"');
-    expect(html).toContain('aria-label="Bindex"');
+    expect(html).toContain('aria-label="bindex"');
   });
 
   it("keeps the blue module and the blue i-dot, drawn with tokens", () => {

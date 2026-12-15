@@ -28,7 +28,7 @@ describe("deviceWords", () => {
     expect(deviceWords(true).others(1)).toBe("Signed out 1 other browser.");
     expect(deviceWords(true).one).toBe("Signed out that browser.");
     expect(deviceWords(false).one).toBe("Signed out that device.");
-    expect(deviceWords(true).none).toBe("No other browsers have Bindex open.");
+    expect(deviceWords(true).none).toBe("No other browsers have bindex open.");
   });
 });
 

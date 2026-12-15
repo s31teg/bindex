@@ -128,7 +128,7 @@ describe("POST /items/{idOrCode}/barcodes", () => {
     const answer = await remember(insert.id, { text: "7K2Q9X" });
     expect(answer.status).toBe(400);
     expect(answer.body.error.message).toBe(
-      "That reads as a Bindex code, so a scan would take it for a label. Bindex cannot remember it as a barcode.",
+      "That reads as a bindex code, so a scan would take it for a label. bindex cannot remember it as a barcode.",
     );
     expect(answer.body.error.details).toMatchObject({
       field: "text",

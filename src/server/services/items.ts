@@ -98,7 +98,7 @@ const itemFields = {
   brand: text(200),
   serialNo: text(200),
   notes: text(5000),
-  /** The owner's chosen picture: null lets Bindex decide (design-spec amendment 48). */
+  /** The owner's chosen picture: null lets bindex decide (design-spec amendment 48). */
   pictureChoice: pictureChoiceSchema,
 };
 
@@ -199,7 +199,7 @@ export type ItemDetail = {
    */
   minQtyInForce: number | null;
   labelQty: number | null;
-  /** The owner's chosen picture; null lets Bindex decide (design-spec amendment 48). Always null for a tool. */
+  /** The owner's chosen picture; null lets bindex decide (design-spec amendment 48). Always null for a tool. */
   pictureChoice: PictureChoice | null;
   brand: string | null;
   serialNo: string | null;
@@ -302,7 +302,7 @@ export async function findItem(
       >`${minQtyInForceSql(items.kind, items.minQty)}`,
       // The column as the driver hands it back: the jsonb column's own mapping
       // would parse a JSON string a second time, and a double-encoded value must
-      // read as "Bindex decides", as it does in the searches.
+      // read as "bindex decides", as it does in the searches.
       pictureChoice: sql<unknown>`${items.pictureChoice}`,
     })
     .from(items)
@@ -664,7 +664,7 @@ export type ItemSummary = {
   /** The minimum `state` is judged on (see ItemDetail). */
   minQtyInForce: number | null;
   labelQty: number | null;
-  /** The owner's chosen picture; null lets Bindex decide (design-spec amendment 48). Always null for a tool. */
+  /** The owner's chosen picture; null lets bindex decide (design-spec amendment 48). Always null for a tool. */
   pictureChoice: PictureChoice | null;
   brand: string | null;
   archived: boolean;

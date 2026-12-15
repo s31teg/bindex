@@ -151,7 +151,7 @@ describe("POST, GET and PATCH /intakes", () => {
     expect(range.status).toBe(400);
   });
 
-  it("keeps a chosen picture with the draft, and refuses one Bindex cannot draw", async () => {
+  it("keeps a chosen picture with the draft, and refuses one bindex cannot draw", async () => {
     const draft = await create();
     expect(draft.draft.pictureChoice).toBeNull();
     const choice = {
@@ -783,7 +783,7 @@ describe("barcodes in a draft (design-spec amendment 45)", () => {
     const carried = await patch(draft.id, { barcodes: ["7K2Q9X"] });
     expect(carried.status).toBe(400);
     expect(JSON.stringify(carried.body.error.details)).toContain(
-      "That reads as a Bindex code",
+      "That reads as a bindex code",
     );
     const choice = await patch(draft.id, {
       barcodeChoices: { "heat insert": true },

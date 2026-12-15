@@ -150,7 +150,7 @@ describe("ScanResultPanel: Reorder wiring", () => {
   });
 
   it("shows the photo frame only when asked", () => {
-    // A part Bindex cannot draw keeps the photo frame.
+    // A part bindex cannot draw keeps the photo frame.
     const undrawn = { ...ok, name: "Compression spring", spec: "8×20" };
     expect(render(<ScanResultPanel {...undrawn} />)).not.toContain("size-12");
     expect(
@@ -169,7 +169,7 @@ describe("ScanResultPanel: Reorder wiring", () => {
     );
   });
 
-  it("a chosen drawing replaces the photo frame, even for a name Bindex does not read", () => {
+  it("a chosen drawing replaces the photo frame, even for a name bindex does not read", () => {
     const html = render(
       <ScanResultPanel
         {...ok}
@@ -195,7 +195,7 @@ describe("ScanResultPanel: Reorder wiring", () => {
     expect(html).not.toContain("size-12");
   });
 
-  it("a chosen none shows the photo frame, though Bindex would draw the part", () => {
+  it("a chosen none shows the photo frame, though bindex would draw the part", () => {
     const html = render(
       <ScanResultPanel
         {...ok}

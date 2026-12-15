@@ -24,7 +24,7 @@ test("an unknown address shows the branded not-found screen, with a way back", a
   await app.signIn("/inventory");
   app.allowConsoleError(/404/);
   await app.visit("/nope", { status: 404 });
-  await expect(page.getByRole("img", { name: "Bindex" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "bindex" })).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Page not found", level: 1 }),
   ).toBeVisible();

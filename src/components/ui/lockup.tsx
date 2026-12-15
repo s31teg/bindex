@@ -7,7 +7,7 @@ export type LockupProps = {
 };
 
 /**
- * The Bindex lockup: mark plus the word "bindex", outlined from the brand
+ * The bindex lockup: mark plus the word "bindex", outlined from the brand
  * artwork (design/brand/lockup.svg). Ink and accent tokens make it adapt to
  * the theme; the i-dot and the mark's module stay Index Blue.
  */
@@ -19,7 +19,7 @@ export function Lockup({ height = 32, className }: LockupProps) {
       width={(height * 336) / 64}
       height={height}
       role="img"
-      aria-label="Bindex"
+      aria-label="bindex"
       className={cx("block flex-none", className)}
     >
       <path className="fill-ink" d="M0 0H16V48H48V24H64V64H0Z" />

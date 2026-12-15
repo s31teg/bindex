@@ -58,7 +58,7 @@ describe("Sign-in card, sign-in needed (5.1)", () => {
       "Every browser and phone signs in with your password.",
     );
     expect(words).toContain(
-      "You can turn it off behind Cloudflare Access, where Bindex checks Access's sign-in itself, or on a home network where you trust every device. A sign-in page in front of Bindex keeps asking on its own schedule.",
+      "You can turn it off behind Cloudflare Access, where bindex checks Access's sign-in itself, or on a home network where you trust every device. A sign-in page in front of bindex keeps asking on its own schedule.",
     );
     expect(buttons(html)).toEqual(["Turn off sign-in"]);
     // A secondary button: Index Blue is for the screen's one primary action.
@@ -69,7 +69,7 @@ describe("Sign-in card, sign-in needed (5.1)", () => {
   it("behind Access names the team and offers the switch", () => {
     const html = card({ offer: { offer: "access", teamDomain: TEAM } });
     expect(text(html)).toContain(
-      `Cloudflare Access is set up for this Bindex (${TEAM}).`,
+      `Cloudflare Access is set up for this bindex (${TEAM}).`,
     );
     expect(buttons(html)).toEqual(["Turn off sign-in"]);
   });
@@ -79,7 +79,7 @@ describe("Sign-in card, sign-in needed (5.1)", () => {
       offer: { offer: "none", why: "through-cloudflare" },
     });
     expect(text(html)).toContain(
-      "This page came through Cloudflare. To turn sign-in off behind Cloudflare Access, set BINDEX_ACCESS_TEAM_DOMAIN and BINDEX_ACCESS_AUD for Bindex and restart it (see Sign-in off in docs/deployment.md). For a home network, turn it off from a device at home instead.",
+      "This page came through Cloudflare. To turn sign-in off behind Cloudflare Access, set BINDEX_ACCESS_TEAM_DOMAIN and BINDEX_ACCESS_AUD for bindex and restart it (see Sign-in off in docs/deployment.md). For a home network, turn it off from a device at home instead.",
     );
     expect(buttons(html)).toEqual([]);
   });
@@ -89,7 +89,7 @@ describe("Sign-in card, sign-in needed (5.1)", () => {
       offer: { offer: "none", why: "access-needs-tunnel" },
     });
     expect(text(html)).toContain(
-      "Cloudflare Access is set up for this Bindex, so sign-in can only be turned off from a page that came through Access. Open Bindex at its Cloudflare address.",
+      "Cloudflare Access is set up for this bindex, so sign-in can only be turned off from a page that came through Access. Open bindex at its Cloudflare address.",
     );
     expect(buttons(html)).toEqual([]);
   });
@@ -118,15 +118,15 @@ describe("Sign-in card, sign-in off (5.3)", () => {
     expect(html).toContain("lucide-shield-off");
     expect(words).toContain("Sign-in off");
     expect(words).toContain(
-      "Since 29 Nov 2026, for a home network. Anything that can reach Bindex, such as any device on your network, can see and change everything in it without a password. Browsers get in at these addresses:",
+      "Since 29 Nov 2026, for a home network. Anything that can reach bindex, such as any device on your network, can see and change everything in it without a password. Browsers get in at these addresses:",
     );
     expect(words).toContain("bindex.example.com Label address");
     expect(words).toContain("192.0.2.10 This page's address");
     expect(words).toContain(
-      "Forgetting an address stops new browsers there. Browsers already open keep working until you sign them out under Browsers with Bindex open, or turn sign-in on.",
+      "Forgetting an address stops new browsers there. Browsers already open keep working until you sign them out under Browsers with bindex open, or turn sign-in on.",
     );
     expect(words).toContain(
-      "Other addresses show the sign-in page. A sign-in page in front of Bindex, such as Cloudflare Access, keeps asking on its own schedule.",
+      "Other addresses show the sign-in page. A sign-in page in front of bindex, such as Cloudflare Access, keeps asking on its own schedule.",
     );
   });
 
@@ -140,7 +140,7 @@ describe("Sign-in card, sign-in off (5.3)", () => {
       }),
     );
     expect(words).toContain(
-      `Since 29 Nov 2026, behind Cloudflare Access (${TEAM}). Anyone who passes Access and opens Bindex at these addresses can see and change everything in it without Bindex's password:`,
+      `Since 29 Nov 2026, behind Cloudflare Access (${TEAM}). Anyone who passes Access and opens bindex at these addresses can see and change everything in it without bindex's password:`,
     );
   });
 
@@ -189,7 +189,7 @@ describe("Sign-in card, sign-in off (5.3)", () => {
     expect(buttons(html)).toContain("Open here without a password");
   });
 
-  it("an address Bindex could not read is not offered for adding", () => {
+  it("an address bindex could not read is not offered for adding", () => {
     const html = card({
       ...off,
       thisPageView: {
@@ -239,14 +239,14 @@ describe("Sign-in card, the other states", () => {
     expect(html).toContain("lucide-shield-off");
     expect(words).toContain("Sign-in off, but closed");
     expect(words).toContain(
-      "Sign-in was turned off for a home network, but Cloudflare Access is set up for Bindex now, so no browser gets in without a password. Browsers already open keep working. Turn sign-in on, then off again if you want it.",
+      "Sign-in was turned off for a home network, but Cloudflare Access is set up for bindex now, so no browser gets in without a password. Browsers already open keep working. Turn sign-in on, then off again if you want it.",
     );
     expect(buttons(html)).toEqual(["Turn on sign-in"]);
   });
 
   it("mismatch after an Access row and changed settings", () => {
     expect(text(card({ state: "mismatch", mode: "access" }))).toContain(
-      "Sign-in was turned off behind Cloudflare Access, but Bindex's Cloudflare Access settings have changed since, so no browser gets in without a password. Browsers already open keep working. Turn sign-in on, then off again if you want it.",
+      "Sign-in was turned off behind Cloudflare Access, but bindex's Cloudflare Access settings have changed since, so no browser gets in without a password. Browsers already open keep working. Turn sign-in on, then off again if you want it.",
     );
   });
 
@@ -263,7 +263,7 @@ describe("Sign-in card, the other states", () => {
     const html = card({ state: "unknown" });
     expect(text(html)).toContain("Sign-in setting unavailable");
     expect(text(html)).toContain(
-      "Bindex could not read this setting just now, so every new browser is asked for the password. Reload the page to try again.",
+      "bindex could not read this setting just now, so every new browser is asked for the password. Reload the page to try again.",
     );
     expect(buttons(html)).toEqual([]);
   });
@@ -319,37 +319,37 @@ describe("Turn off sign-in? (5.2)", () => {
     />,
   );
 
-  it("on a home network says every device that can reach Bindex gets in, in a callout with its icon", () => {
+  it("on a home network says every device that can reach bindex gets in, in a callout with its icon", () => {
     const words = text(home);
     expect(words).toContain("Turn off sign-in?");
     expect(words).toContain(
-      "Anyone who can reach Bindex at the addresses you choose below will be able to see and change everything in it without a password: parts, places, stock, photos, labels and the printer queue, and have photos read with your Anthropic key. Their changes will be recorded as yours.",
+      "Anyone who can reach bindex at the addresses you choose below will be able to see and change everything in it without a password: parts, places, stock, photos, labels and the printer queue, and have photos read with your Anthropic key. Their changes will be recorded as yours.",
     );
     expect(words).toContain(
-      "This is for a home network where you trust every device. The addresses below do not keep anyone out: any phone, computer or smart device on your network, and any program on this computer, can name them and get in without a password. They only stop a website that points a name of its own at Bindex. Requests that come through Cloudflare keep asking for the password. Never use this when Bindex can be reached from the internet through a forwarded port, a public IP address or a proxy other than Cloudflare.",
+      "This is for a home network where you trust every device. The addresses below do not keep anyone out: any phone, computer or smart device on your network, and any program on this computer, can name them and get in without a password. They only stop a website that points a name of its own at bindex. Requests that come through Cloudflare keep asking for the password. Never use this when bindex can be reached from the internet through a forwarded port, a public IP address or a proxy other than Cloudflare.",
     );
     expect(home).toContain('role="note"');
     expect(home).toContain("lucide-triangle-alert");
     expect(words).toContain(
-      "A script that can reach Bindex can do the same through the parts of the API the screens use, including the full export. Claude (MCP), and the API's settings, printer and token endpoints, keep needing an API token.",
+      "A script that can reach bindex can do the same through the parts of the API the screens use, including the full export. Claude (MCP), and the API's settings, printer and token endpoints, keep needing an API token.",
     );
     expect(words).not.toContain("Cloudflare Access's token");
-    expect(words).not.toContain("Bindex checks this page's");
+    expect(words).not.toContain("bindex checks this page's");
   });
 
   it("behind Access says only a browser Access has signed in, with no home-network callout", () => {
     const words = text(access);
     expect(words).toContain(
-      "Anyone who passes Cloudflare Access and opens Bindex at the addresses you choose below will be able to see and change everything in it without Bindex's password: parts, places, stock, photos, labels and the printer queue, and have photos read with your Anthropic key. Their changes will be recorded as yours.",
+      "Anyone who passes Cloudflare Access and opens bindex at the addresses you choose below will be able to see and change everything in it without bindex's password: parts, places, stock, photos, labels and the printer queue, and have photos read with your Anthropic key. Their changes will be recorded as yours.",
     );
     expect(words).toContain(
-      "Bindex checks Cloudflare Access's token itself before it lets a browser in, so a device on your network that reaches Bindex directly, without Access, still gets the sign-in page.",
+      "bindex checks Cloudflare Access's token itself before it lets a browser in, so a device on your network that reaches bindex directly, without Access, still gets the sign-in page.",
     );
     expect(words).toContain(
       "A script that passes Access (with a service token, for example) can use the parts of the API the screens use, including the full export. Claude (MCP), and the API's settings, printer and token endpoints, keep needing an API token.",
     );
     expect(words).toContain(
-      "Bindex checks this page's Cloudflare Access token when you press Turn off sign-in.",
+      "bindex checks this page's Cloudflare Access token when you press Turn off sign-in.",
     );
     expect(access).not.toContain('role="note"');
     expect(words).not.toContain("home network where you trust every device");
@@ -393,7 +393,7 @@ describe("Turn off sign-in? (5.2)", () => {
     const occurrences = words.split(LOCAL_ADDRESS_WARNING).length - 1;
     expect(occurrences).toBe(1);
     expect(words).toContain(
-      "A reverse proxy on this computer may send this name on every request, and ticking it would open Bindex to every request through that proxy. Tick it only if you open Bindex at this name yourself.",
+      "A reverse proxy on this computer may send this name on every request, and ticking it would open bindex to every request through that proxy. Tick it only if you open bindex at this name yourself.",
     );
   });
 });
@@ -456,7 +456,7 @@ describe("Turn on sign-in? (5.4)", () => {
   it("says every other browser is signed out, with the iPhone note", () => {
     expect(text(html)).toContain("Turn on sign-in?");
     expect(text(html)).toContain(
-      "Every browser and phone will need your password again. All of them except this one are signed out now. (On an iPhone, Safari and Bindex on the Home Screen count as two.)",
+      "Every browser and phone will need your password again. All of them except this one are signed out now. (On an iPhone, Safari and bindex on the Home Screen count as two.)",
     );
   });
 
@@ -482,13 +482,13 @@ describe("Open here without a password? (5.3)", () => {
 
   it("behind Access names the address and what Access passes", () => {
     expect(text(render("access"))).toContain(
-      "Anyone who passes Cloudflare Access and opens Bindex at bindex.local will be able to see and change everything in it without Bindex's password.",
+      "Anyone who passes Cloudflare Access and opens bindex at bindex.local will be able to see and change everything in it without bindex's password.",
     );
   });
 
   it("on a home network says the address can already be named", () => {
     expect(text(render("network"))).toContain(
-      "Anything that can reach Bindex can already name this address. Opening it here lets browsers at bindex.local in without a password.",
+      "Anything that can reach bindex can already name this address. Opening it here lets browsers at bindex.local in without a password.",
     );
   });
 
@@ -500,7 +500,7 @@ describe("Open here without a password? (5.3)", () => {
     expect(text(render("network", true))).not.toContain("ticking");
     expect(text(render("network", true))).not.toContain("Tick it");
     expect(LOCAL_ADDRESS_ADD_WARNING).toBe(
-      "A reverse proxy on this computer may send this name on every request, and opening it here would open Bindex to every request through that proxy. Open it only if you open Bindex at this name yourself.",
+      "A reverse proxy on this computer may send this name on every request, and opening it here would open bindex to every request through that proxy. Open it only if you open bindex at this name yourself.",
     );
   });
 

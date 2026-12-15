@@ -124,7 +124,7 @@ describe("the Barcodes card", () => {
     const html = render({ open: true, text: "50123" });
     expect(html).toContain(">Barcode</label>");
     expect(html).toContain(
-      "Type the digits under the bars, or scan them with a hand-held reader. Bindex never looks a barcode up anywhere.",
+      "Type the digits under the bars, or scan them with a hand-held reader. bindex never looks a barcode up anywhere.",
     );
     expect(html).toContain('maxLength="200"');
     expect(html).toContain('autoComplete="off"');
@@ -245,10 +245,10 @@ describe("adding a barcode", () => {
     const cases: [string, string][] = [
       ["   ", "Type or scan the barcode."],
       ["123", "A barcode has at least 4 characters."],
-      ["1".repeat(65), "Bindex keeps barcodes of up to 64 characters."],
+      ["1".repeat(65), "bindex keeps barcodes of up to 64 characters."],
       [
         "7K2Q9X",
-        "That reads as a Bindex code, so a scan would take it for a label. Bindex cannot remember it as a barcode.",
+        "That reads as a bindex code, so a scan would take it for a label. bindex cannot remember it as a barcode.",
       ],
       ["https://shop.example.net/p/1", "That is a web address, not a barcode."],
       [

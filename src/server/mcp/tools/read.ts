@@ -517,7 +517,7 @@ export function registerReadTools(server: McpServer, env: ToolEnv): void {
       barcodes: z
         .array(z.string())
         .describe(
-          "Barcodes from the item's packets that the owner paired with it; a scan of one finds it. Bindex never looks a barcode up anywhere.",
+          "Barcodes from the item's packets that the owner paired with it; a scan of one finds it. bindex never looks a barcode up anywhere.",
         ),
     }),
     annotations: READ_ONLY,

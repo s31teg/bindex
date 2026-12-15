@@ -27,7 +27,7 @@ describe("More", () => {
       expect(html).toContain(`href="${href}"`);
     }
     expect(html).toContain("Sign out");
-    expect(html).toMatch(/Bindex \d+\.\d+\.\d+/);
+    expect(html).toMatch(/bindex \d+\.\d+\.\d+/);
     expect(html).toContain(">More</h1>");
   });
 

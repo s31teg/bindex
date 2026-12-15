@@ -281,7 +281,7 @@ test("cells that both hold parts are merged after a sheet that lists them, undon
   await expect(split).toBeVisible();
   await expect(
     split.getByText(
-      "Each part goes to one cell. Bindex has chosen where it was before the merge.",
+      "Each part goes to one cell. bindex has chosen where it was before the merge.",
     ),
   ).toBeVisible();
   const goesTo = split.getByLabel("Goes to");

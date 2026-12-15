@@ -79,7 +79,7 @@ export const putStockSchema = z.object({
 /** The owner chose an item for a barcode. */
 export const pairSchema = z.object({ itemId: z.uuid(), text: scanText });
 
-/** `text` is the barcode; `label` is what was scanned: an item's Bindex label, or a place's. */
+/** `text` is the barcode; `label` is what was scanned: an item's bindex label, or a place's. */
 export const pairByLabelSchema = z.object({ text: scanText, label: scanText });
 
 export const forgetPairingSchema = z.object({

@@ -194,7 +194,7 @@ test("3. the photo sheet shows the whole picture with its alt text and a link to
   await expect(sheet).toBeVisible();
   await expect(
     sheet.getByText(
-      /^Added \d{1,2} \w+ \d{4}\. Only people signed in to Bindex, or holding an API token, can see it\.$/,
+      /^Added \d{1,2} \w+ \d{4}\. Only people signed in to bindex, or holding an API token, can see it\.$/,
     ),
   ).toBeVisible();
   await expect(

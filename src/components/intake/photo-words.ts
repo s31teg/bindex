@@ -12,7 +12,7 @@
 /** The first paragraph of /add. */
 export function addFromPhotoIntro(visionEnabled: boolean): string {
   return visionEnabled
-    ? "Photograph the bag or box. Bindex reads the packaging, you check it, choose where it lives and the label prints."
+    ? "Photograph the bag or box. bindex reads the packaging, you check it, choose where it lives and the label prints."
     : "Photograph the bag or box. Photos are not read on this server: the photo is kept with the item and you type the details in. Find the product in the store by the name printed on it, choose where it lives and the label prints.";
 }
 

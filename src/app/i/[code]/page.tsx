@@ -36,7 +36,7 @@ import {
   summariseMovements,
 } from "./item-data";
 
-/** The tab and the history say which item this is: "Heat-set insert M3×5×4 · Bindex". */
+/** The tab and the history say which item this is: "Heat-set insert M3×5×4 · bindex". */
 export async function generateMetadata({
   params,
 }: PageProps<"/i/[code]">): Promise<Metadata> {

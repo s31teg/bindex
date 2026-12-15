@@ -390,7 +390,7 @@ test.describe("a browser without the Navigation API", () => {
   });
 
   const WORDS =
-    "This browser cannot tell Bindex where you came from, so Back opens the page above instead. On an iPhone, iOS 26.2 or later fixes this.";
+    "This browser cannot tell bindex where you came from, so Back opens the page above instead. On an iPhone, iOS 26.2 or later fixes this.";
 
   test("More and Account say so, quietly, after the script has run", async ({
     app,
@@ -399,7 +399,7 @@ test.describe("a browser without the Navigation API", () => {
     await app.signIn("/more");
     const line = page.locator("[data-no-navigation]");
     await expect(line).toHaveText(WORDS);
-    await expect(page.getByText("Bindex 0.")).toBeVisible();
+    await expect(page.getByText("bindex 0.")).toBeVisible();
     // Under the version line, one muted line: not an alert, no button.
     expect(await line.getAttribute("role")).toBeNull();
     expect(await line.locator("button, a").count()).toBe(0);
@@ -428,7 +428,7 @@ test("where the browser has the Navigation API, no line says otherwise", async (
   page,
 }) => {
   await app.signIn("/more");
-  await expect(page.getByText("Bindex 0.")).toBeVisible();
+  await expect(page.getByText("bindex 0.")).toBeVisible();
   expect(
     await page.evaluate(
       () => typeof (window as unknown as { navigation?: unknown }).navigation,

@@ -62,7 +62,7 @@ describe("ItemHero", () => {
     ).not.toContain("read from its name and size");
   });
 
-  // A part Bindex cannot draw: it keeps the photo frame, empty or not.
+  // A part bindex cannot draw: it keeps the photo frame, empty or not.
   const undrawn = { ...base, name: "Compression spring", spec: "8×20" };
 
   it("has a placeholder when there is no photo and no picture", () => {
@@ -96,7 +96,7 @@ describe("ItemHero", () => {
     },
   } as const;
 
-  it("a chosen none on a part Bindex would draw shows the photo frame, 96 px, and no picture", () => {
+  it("a chosen none on a part bindex would draw shows the photo frame, 96 px, and no picture", () => {
     const html = render(
       <ItemHero {...base} pictureChoice={{ source: "none" }} />,
     );
@@ -113,7 +113,7 @@ describe("ItemHero", () => {
     expect(html).toContain("size-[72px]");
   });
 
-  it("a chosen drawing on a name Bindex does not read leads with the 120 px picture and shrinks a photo to 48 px", () => {
+  it("a chosen drawing on a name bindex does not read leads with the 120 px picture and shrinks a photo to 48 px", () => {
     const coupling = {
       ...base,
       name: "Coupling nut",

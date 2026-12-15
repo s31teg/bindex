@@ -67,7 +67,7 @@ describe("Choose picture, step 1: the list", () => {
   it("is titled Choose picture and described by what the part is called", () => {
     expect(nearest).toContain(">Choose picture</h2>");
     expect(nearest).toContain(
-      "Pick what Heat-Insert Nut looks like. Bindex draws it with the sizes you give. Nearest to the name: Heat-set insert.",
+      "Pick what Heat-Insert Nut looks like. bindex draws it with the sizes you give. Nearest to the name: Heat-set insert.",
     );
   });
 
@@ -118,12 +118,12 @@ describe("Choose picture, step 1: the list", () => {
       'aria-label="Heat-set insert, Thread, outside diameter and length, shown now" aria-current="true"',
     );
     expect(shown).toContain(
-      "Pick what Heat-set insert looks like. Bindex draws it with the sizes you give.</span></p>",
+      "Pick what Heat-set insert looks like. bindex draws it with the sizes you give.</span></p>",
     );
     expect(shown).not.toContain("Nearest to the name:");
   });
 
-  it("marks the chosen picture's row as shown now, for a name Bindex does not read", () => {
+  it("marks the chosen picture's row as shown now, for a name bindex does not read", () => {
     const html = sheet(
       { name: "Coupling nut", spec: "M4", material: "Steel" },
       hexNut,
@@ -134,18 +134,18 @@ describe("Choose picture, step 1: the list", () => {
     expect(html.match(/aria-current="true"/g)).toHaveLength(1);
   });
 
-  it("marks no row for a name Bindex does not read, and the description has two sentences", () => {
+  it("marks no row for a name bindex does not read, and the description has two sentences", () => {
     const html = sheet({ name: "Coupling nut", spec: "M3", material: "Steel" });
     expect(html).not.toContain("aria-current");
     expect(html).not.toContain("nearest to the name");
     expect(html).toContain(
-      "Pick what Coupling nut looks like. Bindex draws it with the sizes you give.</span></p>",
+      "Pick what Coupling nut looks like. bindex draws it with the sizes you give.</span></p>",
     );
   });
 
   it("says this part when Name is empty", () => {
     expect(sheet({ name: "", spec: "", material: "" })).toContain(
-      "Pick what this part looks like. Bindex draws it with the sizes you give.</span></p>",
+      "Pick what this part looks like. bindex draws it with the sizes you give.</span></p>",
     );
   });
 

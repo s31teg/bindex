@@ -151,7 +151,7 @@ async function insertInTwoPlaces(quantity = 40) {
 
 describe("Take out's lookup opens the sheet and takes nothing", () => {
   it.each([
-    ["a Bindex code", (code: string) => code],
+    ["a bindex code", (code: string) => code],
     ["a label link", (code: string) => `${BASE}/I/${code}`],
     [
       "a label link on another host",

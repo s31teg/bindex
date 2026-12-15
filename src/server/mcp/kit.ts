@@ -72,7 +72,7 @@ export function describeError(error: unknown, toolName: string): string {
   if (error instanceof ToolFailure) return error.message;
   if (!isAppError(error)) {
     console.error(`[mcp] ${toolName} failed:`, error);
-    return "Something went wrong inside Bindex. Nothing was changed by this call that you can rely on; check with get_item before trying again.";
+    return "Something went wrong inside bindex. Nothing was changed by this call that you can rely on; check with get_item before trying again.";
   }
   const details = error.details ?? {};
   switch (error.code) {

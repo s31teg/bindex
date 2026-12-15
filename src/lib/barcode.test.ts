@@ -190,7 +190,7 @@ describe("barcodeKey: refusals", () => {
     expect(refusal("]C1")).toBe("empty");
   });
 
-  it("refuses a Bindex label link and any text that reads as a Bindex code", () => {
+  it("refuses a bindex label link and any text that reads as a bindex code", () => {
     expect(refusal("https://bindex.example.com/I/7K2Q9X")).toBe("label");
     expect(refusal("7K2Q9X")).toBe("label");
     expect(refusal("123456")).toBe("label");
@@ -240,10 +240,10 @@ describe("barcodeKey: refusals", () => {
       "A barcode has at least 4 characters.",
     );
     expect(barcodeRefusalText("long")).toBe(
-      "Bindex keeps barcodes of up to 64 characters.",
+      "bindex keeps barcodes of up to 64 characters.",
     );
     expect(barcodeRefusalText("label")).toBe(
-      "That reads as a Bindex code, so a scan would take it for a label. Bindex cannot remember it as a barcode.",
+      "That reads as a bindex code, so a scan would take it for a label. bindex cannot remember it as a barcode.",
     );
     expect(barcodeRefusalText("web")).toBe(
       "That is a web address, not a barcode.",
@@ -314,7 +314,7 @@ describe("photoBarcodeChoices", () => {
     ]);
   });
 
-  it("drops a QR code with a web address and a Bindex label", () => {
+  it("drops a QR code with a web address and a bindex label", () => {
     expect(
       photoBarcodeChoices([
         { format: "QRCode", text: "https://shop.example.com/p/55" },

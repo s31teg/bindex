@@ -4,7 +4,7 @@ import { type Namer, shapeProblems } from "./issues";
 /**
  * A barcode claim: "this barcode is a pack of this part". Reserved: the format
  * is fixed early and nothing uses it yet. The key is a
- * barcode as Bindex keys it (14 digits, `barcodeKey`).
+ * barcode as bindex keys it (14 digits, `barcodeKey`).
  */
 export const CLAIM_FORMAT = 1;
 

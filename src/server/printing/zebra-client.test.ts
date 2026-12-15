@@ -357,7 +357,7 @@ describe("loopback addresses", () => {
       send(at(printer), "^XA^XZ", quick),
     )) as UnavailableError;
     expect(error.message).toBe(
-      `Printer at 127.0.0.1:${printer.port} refused the connection. 127.0.0.1 is this machine itself. When Bindex runs in Docker that is the Bindex container, not the printer or your computer. Enter the printer's own network address`,
+      `Printer at 127.0.0.1:${printer.port} refused the connection. 127.0.0.1 is this machine itself. When bindex runs in Docker that is the bindex container, not the printer or your computer. Enter the printer's own network address`,
     );
     expect(error.message).not.toContain("switched on");
   });
@@ -370,7 +370,7 @@ describe("loopback addresses", () => {
     expect(error.message).toContain(
       `Printer at localhost:${printer.port} refused the connection. localhost is this machine itself.`,
     );
-    expect(error.message).toContain("Bindex container");
+    expect(error.message).toContain("bindex container");
   });
 
   it("a refused connection to ::1 says the same, in brackets", async () => {
@@ -409,7 +409,7 @@ describe("loopback addresses", () => {
         }),
       )) as UnavailableError;
       expect(error.message).toBe(
-        "Printer at 127.0.0.1:9100 did not answer. 127.0.0.1 is this machine itself. When Bindex runs in Docker that is the Bindex container, not the printer or your computer. Enter the printer's own network address",
+        "Printer at 127.0.0.1:9100 did not answer. 127.0.0.1 is this machine itself. When bindex runs in Docker that is the bindex container, not the printer or your computer. Enter the printer's own network address",
       );
     } finally {
       spy.mockRestore();

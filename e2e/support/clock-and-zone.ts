@@ -309,7 +309,7 @@ export function clockAndZone(size: "phone" | "desktop"): void {
       expect(
         await page.evaluate(() => Intl.DateTimeFormat().resolvedOptions()),
       ).toMatchObject({ timeZone: "Europe/Copenhagen", locale: "da-DK" });
-      // Danish collation: "Aa" sorts after "Z" here, never in the lists Bindex writes.
+      // Danish collation: "Aa" sorts after "Z" here, never in the lists bindex writes.
       expect(await page.evaluate(() => "Aa".localeCompare("Z") > 0)).toBe(true);
       expect(await openAll(app, screens)).toEqual([]);
     });

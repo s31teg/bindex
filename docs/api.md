@@ -1,6 +1,6 @@
 # REST API v1
 
-Everything Bindex can do is available over a small JSON API under `/api/v1`. The web app, scripts and Claude (through the MCP endpoint, which calls the same services) all use the same rules, so a quantity that cannot go below zero in the app cannot go below zero here either.
+Everything bindex can do is available over a small JSON API under `/api/v1`. The web app, scripts and Claude (through the MCP endpoint, which calls the same services) all use the same rules, so a quantity that cannot go below zero in the app cannot go below zero here either.
 
 All examples use the placeholder host `bindex.example.com` and fake tokens that start with `bdx_`. Replace both with your own. Responses are trimmed to the interesting fields; an ellipsis (`...`) marks fields left out.
 
@@ -80,7 +80,7 @@ Printers are `admin` only because a printer's address decides where the server o
 
 A signed-in browser session (the cookie the web app uses) holds every scope. Requests that change something (anything but `GET`, `HEAD` and `OPTIONS`) must also be same-origin: the `Origin` header must match the host, or be absent with `Sec-Fetch-Site: same-origin`. Otherwise the answer is `403`. This is what stops another website from using your session.
 
-**While sign-in is off** (Settings > Account, see [SECURITY.md](../SECURITY.md#when-sign-in-is-off)), every browser that opens Bindex at a chosen address holds a session, so a browser session is refused the endpoints that need the `admin` scope or a session alone (settings, printers, tokens and raw ZPL): the answer is `403` with `"details": {"signInOff": true}` and the message "Sign-in is off, so a browser session cannot use this endpoint. Use an API token.". It is the same `403` when the setting was turned off and the Cloudflare Access settings have changed since (sessions from the off period may still be alive), and `503` (`unavailable`, "Could not check the sign-in setting. Try again.") when the setting cannot be read. A browser session still holds `read`, `write` and `print`, the export included. API tokens are not affected in any state.
+**While sign-in is off** (Settings > Account, see [SECURITY.md](../SECURITY.md#when-sign-in-is-off)), every browser that opens bindex at a chosen address holds a session, so a browser session is refused the endpoints that need the `admin` scope or a session alone (settings, printers, tokens and raw ZPL): the answer is `403` with `"details": {"signInOff": true}` and the message "Sign-in is off, so a browser session cannot use this endpoint. Use an API token.". It is the same `403` when the setting was turned off and the Cloudflare Access settings have changed since (sessions from the off period may still be alive), and `503` (`unavailable`, "Could not check the sign-in setting. Try again.") when the setting cannot be read. A browser session still holds `read`, `write` and `print`, the export included. API tokens are not affected in any state.
 
 ### Session-only endpoints
 
@@ -139,7 +139,7 @@ Every failure has the same body and the status says what kind:
 | 415 | `validation_error` | The body is not sent as JSON. |
 | 429 | `rate_limited` | Too many attempts. The `Retry-After` header and `details.retryAfterSeconds` say how many seconds to wait. |
 | 500 | `internal_error` | Something unexpected. The message is generic on purpose; the detail is in the server log. |
-| 503 | `unavailable` | Something outside Bindex is not usable right now: the printer, the supplier's site, the vision model, or, for a browser session on an admin or session-only endpoint, the sign-in setting that could not be read. |
+| 503 | `unavailable` | Something outside bindex is not usable right now: the printer, the supplier's site, the vision model, or, for a browser session on an admin or session-only endpoint, the sign-in setting that could not be read. |
 
 A `409` with `"details": {"retryable": true}` means two changes collided and nothing was written. Send it again.
 
@@ -151,7 +151,7 @@ A list endpoint answers:
 { "items": [ ... ], "nextCursor": "eyJ0aWVyIjow..." }
 ```
 
-`nextCursor` is `null` on the last page. Pass it back unchanged as `?cursor=` to get the next page, with the same other parameters. `?limit=` sets the page size; each endpoint has its own default and maximum, below. Cursors are opaque: do not build or edit them, and do not keep one across an upgrade of Bindex (an old one is refused with `400`; start again without it).
+`nextCursor` is `null` on the last page. Pass it back unchanged as `?cursor=` to get the next page, with the same other parameters. `?limit=` sets the page size; each endpoint has its own default and maximum, below. Cursors are opaque: do not build or edit them, and do not keep one across an upgrade of bindex (an old one is refused with `400`; start again without it).
 
 Endpoints that return everything at once (the place tree, the printer list) use the same shape with `"nextCursor": null`.
 
@@ -230,7 +230,7 @@ curl "https://bindex.example.com/api/v1/items?q=m3%20screw&state=low" \
 
 `locationId` and `locationPath` are the place holding the most of it. `match` says which ranking rule found it (`code`, `product_code`, `barcode`, `spec`, `text`, `similar`), or `null` without a query. `barcode` ranks with `product_code`.
 
-`pictureChoice` is the owner's chosen picture: `null` when Bindex decides from the name, spec, material and kind (every item until one is chosen), `{"source":"none"}` for a part that shows no picture, or `{"source":"drawing","drawing":{"type":"insert","thread":"M2","length":3,"outerDiameter":4,"material":"brass"}}`. The drawing has the fields and limits of [Part pictures](#part-pictures). An answer never says what Bindex itself would draw.
+`pictureChoice` is the owner's chosen picture: `null` when bindex decides from the name, spec, material and kind (every item until one is chosen), `{"source":"none"}` for a part that shows no picture, or `{"source":"drawing","drawing":{"type":"insert","thread":"M2","length":3,"outerDiameter":4,"material":"brass"}}`. The drawing has the fields and limits of [Part pictures](#part-pictures). An answer never says what bindex itself would draw.
 
 ### `POST /items` (write)
 
@@ -245,7 +245,7 @@ Creates an item, gives it a short code and, if `placement` is given, puts it in 
 | `unit` | Default `pcs`. |
 | `minQty` | The item's own minimum. At or below it the item is `low`. `null`: a part follows the default minimum when the owner has set one in Settings > Reorder settings; a tool is then never low. `0`: never low. |
 | `labelQty` | Pieces in the bag, printed on the label. Parts only. |
-| `pictureChoice` | Optional. `null` (Bindex decides), `{"source":"none"}` or `{"source":"drawing","drawing":{…}}` with `type`, `thread`, `length`, `outerDiameter` and `material`, `null` where the type has none, each exactly as an address of [Part pictures](#part-pictures) would draw it (a length on its 0.5 mm grid and inside its limits, a finish the type is drawn in). Anything else is `400` naming the field (`pictureChoice.drawing.length`) and the nearest value Bindex draws. Parts only: a tool with a chosen picture is `400`. |
+| `pictureChoice` | Optional. `null` (bindex decides), `{"source":"none"}` or `{"source":"drawing","drawing":{…}}` with `type`, `thread`, `length`, `outerDiameter` and `material`, `null` where the type has none, each exactly as an address of [Part pictures](#part-pictures) would draw it (a length on its 0.5 mm grid and inside its limits, a finish the type is drawn in). Anything else is `400` naming the field (`pictureChoice.drawing.length`) and the nearest value bindex draws. Parts only: a tool with a chosen picture is `400`. |
 | `placement` | `{"locationId": id or code, "quantity": n}`. A quantity above 0 writes an `initial` movement. |
 | `supplier` | A supplier link, same fields as [`POST /items/{idOrCode}/supplier-links`](#post-itemsidorcodesupplier-links-write). |
 
@@ -298,7 +298,7 @@ Answers as in the create example.
 
 ### `PATCH /items/{idOrCode}` (write)
 
-Changes the given fields; those left out stay. `null` clears an optional field. `pictureChoice: null` lets Bindex decide again. Making a part a tool (`kind: "tool"`) clears its chosen picture, and making a tool a part again starts it with none unless the same request gives one. Takes the same fields as create except `placement` and `supplier`. Use the stock endpoints to change quantities.
+Changes the given fields; those left out stay. `null` clears an optional field. `pictureChoice: null` lets bindex decide again. Making a part a tool (`kind: "tool"`) clears its chosen picture, and making a tool a part again starts it with none unless the same request gives one. Takes the same fields as create except `placement` and `supplier`. Use the stock endpoints to change quantities.
 
 ```sh
 curl -X PATCH https://bindex.example.com/api/v1/items/Y2SFJW \
@@ -411,9 +411,9 @@ curl -X PATCH https://bindex.example.com/api/v1/supplier-links/3c20fdd2-89a3-4ed
 
 ### Barcodes
 
-An item can carry barcodes: the codes printed on its packets (EAN-13, UPC-A, EAN-8, a GS1 code that carries one of those numbers, or another printed code with at least one digit). Bindex never looks a barcode up anywhere else: it only remembers which of your items a barcode belongs to, so that a scan finds the item. Bindex never copies a barcode into a supplier link's `productCode`, or a `productCode` into an item's barcodes; one text may still be one item's `productCode` and another item's barcode, and then both items carry it.
+An item can carry barcodes: the codes printed on its packets (EAN-13, UPC-A, EAN-8, a GS1 code that carries one of those numbers, or another printed code with at least one digit). bindex never looks a barcode up anywhere else: it only remembers which of your items a barcode belongs to, so that a scan finds the item. bindex never copies a barcode into a supplier link's `productCode`, or a `productCode` into an item's barcodes; one text may still be one item's `productCode` and another item's barcode, and then both items carry it.
 
-Two readings are the same barcode when their `key`s are equal. A number of 8, 12, 13 or 14 digits with a correct check digit is a retail number, and its key is the number padded with zeros to 14 digits: `012345678905`, `0012345678905` and `00012345678905` are one barcode. The number after `(01)` in a GS1 code, or after `/01/` in a GS1 Digital Link address, is the same retail number, whatever batch or date follows it. Any other code's key is its text in capitals with its spaces removed: `bx-4417-m3` and `BX-4417-M3` are one barcode, `BX4417M3` is another. Refused: a Bindex label link, a text that reads as a six-character Bindex code, a web address that carries no retail number, words (letters with spaces between them, or no digit at all), and a key under 4 or over 64 characters. One item keeps at most 20 barcodes. One barcode may be on several items; a scan of it then names none of them.
+Two readings are the same barcode when their `key`s are equal. A number of 8, 12, 13 or 14 digits with a correct check digit is a retail number, and its key is the number padded with zeros to 14 digits: `012345678905`, `0012345678905` and `00012345678905` are one barcode. The number after `(01)` in a GS1 code, or after `/01/` in a GS1 Digital Link address, is the same retail number, whatever batch or date follows it. Any other code's key is its text in capitals with its spaces removed: `bx-4417-m3` and `BX-4417-M3` are one barcode, `BX4417M3` is another. Refused: a bindex label link, a text that reads as a six-character bindex code, a web address that carries no retail number, words (letters with spaces between them, or no digit at all), and a key under 4 or over 64 characters. One item keeps at most 20 barcodes. One barcode may be on several items; a scan of it then names none of them.
 
 A remembered barcode is an identity, like a supplier product code that one item carries: `GET /items?q=` returns it with `match: "barcode"`, and the scanner's Take out opens its sheet for it.
 
@@ -1303,7 +1303,7 @@ Closes an open check without changing stock. Answers with the check header (`sta
 
 ## Intake from a packaging photo
 
-An intake is a draft item built from photos of its packaging. The flow: create a draft, upload photos to it, ask Bindex to read them, fix up the fields, commit. Everything works without a vision key: barcodes are decoded and a store lookup is tried, and anything not found is left for you to type. The name the draft is given is the bag's own words without the size, the pack count and the product code ("M4x10 BHCS Machine Screw (10PCS) - AA175" gives "BHCS Machine Screw" and the spec `M4x10`), or the reading's own short name when the printed line leaves none; it fills only fields that are still empty. Text in another script after the English line (a Chinese line, say) is left out, because the label cannot print it. Without a key the photos are kept with the draft and are not read. You can type the printed product line (or its name, or the code with a name to search by), and [`POST /intakes/{id}/lookup`](#post-intakesidlookup-write) finds the store product and, when the draft's name or spec is empty, fills it from the variant's wording.
+An intake is a draft item built from photos of its packaging. The flow: create a draft, upload photos to it, ask bindex to read them, fix up the fields, commit. Everything works without a vision key: barcodes are decoded and a store lookup is tried, and anything not found is left for you to type. The name the draft is given is the bag's own words without the size, the pack count and the product code ("M4x10 BHCS Machine Screw (10PCS) - AA175" gives "BHCS Machine Screw" and the spec `M4x10`), or the reading's own short name when the printed line leaves none; it fills only fields that are still empty. Text in another script after the English line (a Chinese line, say) is left out, because the label cannot print it. Without a key the photos are kept with the draft and are not read. You can type the printed product line (or its name, or the code with a name to search by), and [`POST /intakes/{id}/lookup`](#post-intakesidlookup-write) finds the store product and, when the draft's name or spec is empty, fills it from the variant's wording.
 
 ### `POST /intakes` (write)
 
@@ -1381,7 +1381,7 @@ A `400` when neither is sent (`Send a url or a query`).
 
 **What a match fills.** A `matched` answer replaces the draft's supplier details wholesale, and it also fills the draft's `name` and `spec` when they are empty, from the matched variant's name in the same way a reading does: `M4x10 BHCS Machine Screw (10PCS) - AA175` gives the name `BHCS Machine Screw` and the spec `M4x10` (a name the label cannot print whole is shortened as described above). A name or spec that is already there, typed or read, is never replaced; one that an earlier match filled (it still equals what that match's product line gives) is replaced by the new match's. The draft is read again under a lock after the store answers, so a name or spec set while the lookup ran is kept. A `choose` or `none` answer changes nothing; the owner's pick from a `choose` list is applied the same way in the app (the REST API has no separate call for it: `PATCH` the draft's `supplier` with the chosen variant, and set `name` and `spec` yourself).
 
-**How typed text is read.** The text is read against the draft's name, spec and pack size (`supplier.packQty`), as the hints. A code on its own takes its name from the draft, with the spec added. A printed line or a plain name is the name itself: a code inside it is picked out, and a size or pack size in the text beats the draft's. The text itself is never sent to the store: it is matched against Bindex's own index of the store's product handles, taken from its sitemap, and only the pages of the best-ranked products are then fetched (up to three, or up to six when a code is known and none of the first three carries it). On a page with several variants, the one to propose is chosen in this order: the variant id in a pasted address; the variant that carries a code (compared in canonical form); with no code, the one variant whose title names the part's size (narrowed by the pack size), or whose title holds a designation such as a bearing's `6202ZZ` whole; a page with a single variant. The store's "Add All To Cart" bundle variant is never offered. When nothing picks one variant, the owner chooses.
+**How typed text is read.** The text is read against the draft's name, spec and pack size (`supplier.packQty`), as the hints. A code on its own takes its name from the draft, with the spec added. A printed line or a plain name is the name itself: a code inside it is picked out, and a size or pack size in the text beats the draft's. The text itself is never sent to the store: it is matched against bindex's own index of the store's product handles, taken from its sitemap, and only the pages of the best-ranked products are then fetched (up to three, or up to six when a code is known and none of the first three carries it). On a page with several variants, the one to propose is chosen in this order: the variant id in a pasted address; the variant that carries a code (compared in canonical form); with no code, the one variant whose title names the part's size (narrowed by the pack size), or whose title holds a designation such as a bearing's `6202ZZ` whole; a page with a single variant. The store's "Add All To Cart" bundle variant is never offered. When nothing picks one variant, the owner chooses.
 
 ```sh
 curl -X POST https://bindex.example.com/api/v1/intakes/2088ae42-a69c-4875-a997-30cce7840af1/lookup \
@@ -1466,7 +1466,7 @@ The image bytes. A session cookie or a bearer token with the `read` scope is req
 
 ## Part pictures
 
-Bindex draws a picture of each standard part it can recognise: a screw, nut, washer or heat-set insert, a dowel pin, a round magnet, a smooth ball spring plunger or a self-tapping screw whose head is named (see [architecture.md](architecture.md#pictures-of-parts)). The picture comes from the server, which draws it from the published dimensions of the standard or, where none exists (a magnet, a plunger, a self-tapping screw), from catalogue tables or the size in the name, so the dimensions are for drawing and not for engineering.
+bindex draws a picture of each standard part it can recognise: a screw, nut, washer or heat-set insert, a dowel pin, a round magnet, a smooth ball spring plunger or a self-tapping screw whose head is named (see [architecture.md](architecture.md#pictures-of-parts)). The picture comes from the server, which draws it from the published dimensions of the standard or, where none exists (a magnet, a plunger, a self-tapping screw), from catalogue tables or the size in the name, so the dimensions are for drawing and not for engineering.
 
 ### `GET /part-pictures` (read)
 
@@ -1519,7 +1519,7 @@ curl "https://bindex.example.com/api/v1/labels/preview?itemId=Y2SFJW" -H "Author
 
 ### `POST /labels/print` (print)
 
-Prints labels, one job per target. `targets` holds 1 to 200 entries, each an item or a place (id or code) with `copies` (1 to 100, default 1). `printerId` picks a printer; otherwise the default. `size` is `35x15` (the default) or `50x40`, one size for every target of the call. A `50x40` label needs **Print 50 × 40 mm labels too** turned on in Settings, Labels; with it off the answer is a `400` ("50 × 40 mm labels are turned off. Turn them on in Settings, Labels."). A label is only sent to a printer whose roll, as the owner said it in Printer settings, is that size: when none is, or the given `printerId` holds the other roll, the answer is a `409` ("ZD420-203dpi has the 35 × 15 mm roll in, not the 50 × 40 mm roll." with one printer, "No printer has the 50 × 40 mm roll in." otherwise) and nothing is recorded or sent. Bindex never reads the roll from the printer, so on an instance with the setting on, a printer holding the 50 × 40 mm roll refuses its 35 × 15 mm labels with the same `409`. Every job in the answer, in `GET /print-jobs` and in the retry answers has `template` (`part`, `place` or `tool`) and `size`.
+Prints labels, one job per target. `targets` holds 1 to 200 entries, each an item or a place (id or code) with `copies` (1 to 100, default 1). `printerId` picks a printer; otherwise the default. `size` is `35x15` (the default) or `50x40`, one size for every target of the call. A `50x40` label needs **Print 50 × 40 mm labels too** turned on in Settings, Labels; with it off the answer is a `400` ("50 × 40 mm labels are turned off. Turn them on in Settings, Labels."). A label is only sent to a printer whose roll, as the owner said it in Printer settings, is that size: when none is, or the given `printerId` holds the other roll, the answer is a `409` ("ZD420-203dpi has the 35 × 15 mm roll in, not the 50 × 40 mm roll." with one printer, "No printer has the 50 × 40 mm roll in." otherwise) and nothing is recorded or sent. bindex never reads the roll from the printer, so on an instance with the setting on, a printer holding the 50 × 40 mm roll refuses its 35 × 15 mm labels with the same `409`. Every job in the answer, in `GET /print-jobs` and in the retry answers has `template` (`part`, `place` or `tool`) and `size`.
 
 ```sh
 curl -X POST https://bindex.example.com/api/v1/labels/print \
@@ -1650,7 +1650,7 @@ Stores the label formats in the printer's flash so a print job is only the text 
 
 ### `POST /printers/{id}/verify-formats` (admin)
 
-Compares what the printer holds with what Bindex would install now.
+Compares what the printer holds with what bindex would install now.
 
 ```json
 { "ok": ["BXP1A"], "missing": [], "stale": [], "extra": [], "bytesFree": 52428800 }
@@ -1658,7 +1658,7 @@ Compares what the printer holds with what Bindex would install now.
 
 ### `POST /printers/{id}/remove-formats` (admin)
 
-Deletes Bindex's stored formats from the printer, by exact name, never with a wildcard. Other files on the printer are left alone and listed as `extra`.
+Deletes bindex's stored formats from the printer, by exact name, never with a wildcard. Other files on the printer are left alone and listed as `extra`.
 
 ```json
 { "removed": ["BXP1A"], "extra": [], "directoryAnswered": true }
@@ -1706,7 +1706,7 @@ The non-secret settings.
 |---|---|
 | `publicBaseUrl` | The address encoded into label QR codes: an http(s) origin with no path, for example `https://bindex.example.com`. The stored setting wins over the `PUBLIC_BASE_URL` environment variable. Settle it before printing labels in bulk, because it is printed on paper. |
 | `publicBaseUrlSource` | `setting`, `environment` or `null`. Read only. |
-| `storeHost` | The supplier store Bindex may fetch product pages from (default `store.bambulab.com`). Regional hosts of the same store are allowed too. It must be a host name under a registered domain, with at least three parts (`store.example.com`); a bare domain or a public suffix such as `co.uk` is refused (`400`), because every `*.` sibling of the host is allowed. |
+| `storeHost` | The supplier store bindex may fetch product pages from (default `store.bambulab.com`). Regional hosts of the same store are allowed too. It must be a host name under a registered domain, with at least three parts (`store.example.com`); a bare domain or a public suffix such as `co.uk` is refused (`400`), because every `*.` sibling of the host is allowed. |
 | `visionEnabled` | Whether packaging photos are read with a vision model (an Anthropic API key is configured). Read only. |
 
 ```sh

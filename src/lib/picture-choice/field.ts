@@ -38,7 +38,7 @@ export type PictureFieldState = {
   drawing: PictureDrawing | null;
   line: string;
   caption: string;
-  /** Corrected specs, 0 to 2; only when nothing is chosen and Bindex draws none. */
+  /** Corrected specs, 0 to 2; only when nothing is chosen and bindex draws none. */
   suggestions: string[];
   buttons: PictureFieldButton[];
 };
@@ -128,7 +128,7 @@ export function pictureFieldState(
 
 /** The hidden field `picture` posts "" when the owner has not changed the picture in this visit. */
 export const FORM_PICTURE_UNTOUCHED = "";
-/** … "automatic" for Bindex decides. Otherwise the choice as JSON. */
+/** … "automatic" for bindex decides. Otherwise the choice as JSON. */
 export const FORM_PICTURE_AUTOMATIC = "automatic";
 
 /** What the hidden field holds: undefined (untouched) is "", null is "automatic", a choice is its JSON. */
@@ -148,7 +148,7 @@ export type DecodedFormPicture =
 
 /**
  * The hidden field read back: undefined (leave the stored picture as it is),
- * null (Bindex decides), a checked choice, or a refusal for anything else.
+ * null (bindex decides), a checked choice, or a refusal for anything else.
  */
 export function decodeFormPicture(text: unknown): DecodedFormPicture {
   if (typeof text !== "string") return { ok: false };

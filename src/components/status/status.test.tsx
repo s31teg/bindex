@@ -8,7 +8,7 @@ const render = (node: React.ReactElement) => renderToStaticMarkup(node);
 describe("the not-found page", () => {
   const html = render(<NotFound />);
   it("shows the lockup, one sentence and a link to Inventory", () => {
-    expect(html).toContain('aria-label="Bindex"');
+    expect(html).toContain('aria-label="bindex"');
     expect(html).toContain("<h1");
     expect(html).toContain("Page not found");
     expect(html).toMatch(/<a [^>]*href="\/inventory"[^>]*>Go to Inventory/);

@@ -19,7 +19,7 @@ export type ErrorScreenProps = {
 
 export const ERROR_TITLE = "Something went wrong";
 export const ERROR_TEXT =
-  "Bindex could not show this page. Try again; if it keeps happening, check that the app and its database are running, and read the app's log (docker compose logs app).";
+  "bindex could not show this page. Try again; if it keeps happening, check that the app and its database are running, and read the app's log (docker compose logs app).";
 
 /**
  * What a crash looks like: what went wrong in plain words, Try again, and a way

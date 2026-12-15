@@ -126,11 +126,11 @@ export function candidateHint(input: {
 }
 
 export const LOCAL_ADDRESS_WARNING =
-  "A reverse proxy on this computer may send this name on every request, and ticking it would open Bindex to every request through that proxy. Tick it only if you open Bindex at this name yourself.";
+  "A reverse proxy on this computer may send this name on every request, and ticking it would open bindex to every request through that proxy. Tick it only if you open bindex at this name yourself.";
 
 /** The same warning for the "Open here without a password?" dialog, which has no box to tick. */
 export const LOCAL_ADDRESS_ADD_WARNING =
-  "A reverse proxy on this computer may send this name on every request, and opening it here would open Bindex to every request through that proxy. Open it only if you open Bindex at this name yourself.";
+  "A reverse proxy on this computer may send this name on every request, and opening it here would open bindex to every request through that proxy. Open it only if you open bindex at this name yourself.";
 
 export const PASSWORD_SENTENCE =
   "Your password is still needed to turn sign-in back on, to change the password, to make an API token, to add an address, to change a printer's address or the label address, and to send raw ZPL to a printer.";
@@ -139,7 +139,7 @@ export const SCRIPT_SENTENCE_ACCESS =
   "A script that passes Access (with a service token, for example) can use the parts of the API the screens use, including the full export. Claude (MCP), and the API's settings, printer and token endpoints, keep needing an API token.";
 
 export const SCRIPT_SENTENCE_NETWORK =
-  "A script that can reach Bindex can do the same through the parts of the API the screens use, including the full export. Claude (MCP), and the API's settings, printer and token endpoints, keep needing an API token.";
+  "A script that can reach bindex can do the same through the parts of the API the screens use, including the full export. Claude (MCP), and the API's settings, printer and token endpoints, keep needing an API token.";
 
 export const NETWORK_CALLOUT =
-  "This is for a home network where you trust every device. The addresses below do not keep anyone out: any phone, computer or smart device on your network, and any program on this computer, can name them and get in without a password. They only stop a website that points a name of its own at Bindex. Requests that come through Cloudflare keep asking for the password. Never use this when Bindex can be reached from the internet through a forwarded port, a public IP address or a proxy other than Cloudflare.";
+  "This is for a home network where you trust every device. The addresses below do not keep anyone out: any phone, computer or smart device on your network, and any program on this computer, can name them and get in without a password. They only stop a website that points a name of its own at bindex. Requests that come through Cloudflare keep asking for the password. Never use this when bindex can be reached from the internet through a forwarded port, a public IP address or a proxy other than Cloudflare.";

@@ -1,5 +1,5 @@
 /**
- * The Bindex mark: a bin seen from the side with one part in it, built on an
+ * The bindex mark: a bin seen from the side with one part in it, built on an
  * 8 x 8 grid of units. It is the one source for the SVG preview and the ZPL
  * graphic, so they cannot drift apart.
  *

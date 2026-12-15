@@ -41,7 +41,7 @@ const NONE_MESSAGES: Record<NoneReason, string> = {
   no_data:
     "That page has no product details. Try the code or name, or paste the product link.",
   name_needed:
-    "Type the product's name as well, or fill in the Name above, so Bindex knows where to look.",
+    "Type the product's name as well, or fill in the Name above, so bindex knows where to look.",
   no_candidates:
     "No store product looks like that. Try the name as printed on the bag, or paste the product link.",
   index_empty:

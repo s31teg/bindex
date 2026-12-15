@@ -5,9 +5,9 @@ import { describe, expect, it } from "vitest";
 
 /**
  * engine-files.json is the one list of what the library site copies from
- * Bindex: the engine that draws a picture, the design system's
+ * bindex: the engine that draws a picture, the design system's
  * components it shares, and this folder. The site's sync script reads it and
- * copies exactly these files. The list is checked here, in Bindex, so that a
+ * copies exactly these files. The list is checked here, in bindex, so that a
  * change that pulls app code into the engine fails here first:
  *
  *  - `files` must be the import closure of `roots`, sorted;

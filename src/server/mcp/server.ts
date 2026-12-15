@@ -7,7 +7,7 @@ import { registerReadTools } from "./tools/read";
 import { registerWriteTools } from "./tools/write";
 
 export const MCP_INSTRUCTIONS =
-  "Bindex is the owner's workshop inventory: small parts in organiser boxes, tools in cabinets. " +
+  "bindex is the owner's workshop inventory: small parts in organiser boxes, tools in cabinets. " +
   "Use search_parts or check_availability to answer 'what do I have?' and 'is there enough for this design?'. " +
   "Change stock (adjust_stock, move_stock), add items or print labels only when the owner asks. " +
   "Every write needs an idempotencyKey you invent; reuse it when retrying. " +

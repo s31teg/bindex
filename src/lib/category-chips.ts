@@ -229,7 +229,7 @@ export function countLine(
   n: number,
 ): string {
   if (key === NO_CATEGORY) {
-    return `${n} ${n === 1 ? "item" : "items"} with no category. Bindex cannot group these by their names. Type a category on an item to group it.`;
+    return `${n} ${n === 1 ? "item" : "items"} with no category. bindex cannot group these by their names. Type a category on an item to group it.`;
   }
   if (n === 1) {
     return sources.typed > 0

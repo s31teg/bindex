@@ -155,7 +155,7 @@ test("when the decoder cannot be loaded the screen says so, leads with the typed
   await page.waitForTimeout(3000);
   expect(requests.length).toBe(asked);
   // It no longer claims to be pointing at a label.
-  await expect(page.getByText("Point at a Bindex label")).toHaveCount(0);
+  await expect(page.getByText("Point at a bindex label")).toHaveCount(0);
 });
 
 /** One part with five in stock that carries the code the clip shows, and the page open in Take out. */
@@ -268,7 +268,7 @@ test("when the lookup's answer is lost, nothing is retried by itself and nothing
 
   await expect(
     page.getByRole("alert").filter({
-      hasText: "Could not reach Bindex. Check the connection and try again.",
+      hasText: "Could not reach bindex. Check the connection and try again.",
     }),
   ).toBeVisible({ timeout: 30_000 });
   expect(await quantityOf(app, item)).toBe(5);

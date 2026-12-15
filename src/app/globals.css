@@ -2,7 +2,7 @@
 
 /* tokens:start */
 /*
- * Bindex "Dot Matrix" design tokens. Source of truth: design/tokens.json.
+ * bindex "Dot Matrix" design tokens. Source of truth: design/tokens.json.
  * Order: 1. colour variables (light, then dark)  2. @theme mapping for
  * Tailwind  3. base layer  4. type-role utilities.
  * The app follows the system colour scheme; there is no theme toggle.

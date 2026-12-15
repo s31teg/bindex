@@ -173,7 +173,7 @@ describe("a reading in Take out opens the sheet only on an identity, and takes n
     expect(await removed(insert.id)).toBe(0);
   });
 
-  it("a Bindex label opens the sheet and removes nothing", async () => {
+  it("a bindex label opens the sheet and removes nothing", async () => {
     const { cutters } = await world();
     const result = await reading(
       `https://bindex.example.com/I/${cutters.code}`,
@@ -184,7 +184,7 @@ describe("a reading in Take out opens the sheet only on an identity, and takes n
     expect(await removed(cutters.id)).toBe(0);
   });
 
-  it("an address on any host that ends /I/ and one of your codes is a Bindex label link, so labels printed under an older address keep working (N5)", async () => {
+  it("an address on any host that ends /I/ and one of your codes is a bindex label link, so labels printed under an older address keep working (N5)", async () => {
     const { cutters } = await world();
     const result = await reading(
       `https://old-address.example.net/I/${cutters.code}`,

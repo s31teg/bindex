@@ -206,7 +206,7 @@ describe("checkPictureChoice: what it refuses", () => {
   const SHAPE = {
     path: [],
     message:
-      'A chosen picture is {"source":"none"} or {"source":"drawing","drawing":{…}}; null lets Bindex decide.',
+      'A chosen picture is {"source":"none"} or {"source":"drawing","drawing":{…}}; null lets bindex decide.',
   };
 
   it.each([
@@ -347,7 +347,7 @@ describe("checkPictureChoice: what it refuses", () => {
     ).toEqual(["drawing", "outerDiameter"]);
     expect(refusal(drawingOf({ thread: null }))).toEqual({
       path: ["drawing", "thread"],
-      message: "The thread is not one that Bindex draws.",
+      message: "The thread is not one that bindex draws.",
     });
     expect(refusal(drawingOf({ outerDiameter: null })).path).toEqual([
       "drawing",
@@ -359,17 +359,17 @@ describe("checkPictureChoice: what it refuses", () => {
     expect(refusal(drawingOf({ length: 3.2 }))).toEqual({
       path: ["drawing", "length"],
       message:
-        "3.2 is not a length Bindex draws for this picture; the nearest it draws is 3.",
+        "3.2 is not a length bindex draws for this picture; the nearest it draws is 3.",
     });
     expect(refusal(drawingOf({ length: 30 }))).toEqual({
       path: ["drawing", "length"],
       message:
-        "30 is not a length Bindex draws for this picture; the nearest it draws is 25.",
+        "30 is not a length bindex draws for this picture; the nearest it draws is 25.",
     });
     expect(refusal(drawingOf({ outerDiameter: 50 }))).toEqual({
       path: ["drawing", "outerDiameter"],
       message:
-        "50 is not a outerDiameter Bindex draws for this picture; the nearest it draws is 6.",
+        "50 is not a outerDiameter bindex draws for this picture; the nearest it draws is 6.",
     });
   });
 
@@ -406,7 +406,7 @@ describe("readPictureChoice", () => {
     expect(readPictureChoice({ source: "none" })).toEqual({ source: "none" });
   });
 
-  it("does not parse strings: a double-encoded value is Bindex decides", () => {
+  it("does not parse strings: a double-encoded value is bindex decides", () => {
     expect(readPictureChoice(JSON.stringify(valid))).toBeNull();
     expect(readPictureChoice('{"source":"none"}')).toBeNull();
   });
@@ -500,7 +500,7 @@ describe("itemDrawing and pictureShown", () => {
     );
   });
 
-  it("shows the chosen drawing, even on a name Bindex does not read", () => {
+  it("shows the chosen drawing, even on a name bindex does not read", () => {
     expect(itemDrawing({ ...coupling, pictureChoice: chosen })).toEqual(
       SAMPLES[3],
     );

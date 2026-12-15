@@ -9,7 +9,7 @@ import {
 /**
  * The end-to-end specs (through e2e/support/data.ts) make every barcode they remember for the test that
  * remembers it (section 21, L5 of the Put away contract): a valid EAN-13 or
- * UPC-A with a correct check digit, never one another test has. Bindex's own
+ * UPC-A with a correct check digit, never one another test has. bindex's own
  * rule is the judge: a number the helper makes must read as a retail number.
  */
 const { ean13, upcA } = createBarcodeMaker();
@@ -21,7 +21,7 @@ describe("the end-to-end barcode helper", () => {
     expect(gtinCheckDigit("501234567891")).toBe("7");
   });
 
-  it("makes EAN-13 numbers Bindex reads as retail numbers, and no two alike", () => {
+  it("makes EAN-13 numbers bindex reads as retail numbers, and no two alike", () => {
     const seen = new Set<string>();
     for (let i = 0; i < 300; i += 1) {
       const text = ean13();

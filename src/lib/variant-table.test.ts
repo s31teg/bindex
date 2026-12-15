@@ -361,7 +361,7 @@ describe("the tables", () => {
     expect(table?.picture).toEqual([null]);
   });
 
-  it("a member with a chosen drawing can head the column, though Bindex would draw nothing for it", () => {
+  it("a member with a chosen drawing can head the column, though bindex would draw nothing for it", () => {
     const chosen: PictureChoice = {
       source: "drawing",
       drawing: {

@@ -113,7 +113,7 @@ describe("the sign-in page while sign-in is off", () => {
     ]) {
       mocks.decideOpen.mockResolvedValue(decision);
       const html = await render();
-      expect(html).not.toContain("Sign-in is off for this Bindex");
+      expect(html).not.toContain("Sign-in is off for this bindex");
       expect(html).not.toContain("lucide-shield-off");
       expect(html).toContain("Username");
     }

@@ -22,11 +22,11 @@ describe.each(Object.entries(pages))("the error page of %s", (_name, Page) => {
       <Page error={error as { digest?: string }} retry={() => {}} />,
     );
 
-  it("says Bindex was updated, with Reload, for an unrecognised server action", () => {
+  it("says bindex was updated, with Reload, for an unrecognised server action", () => {
     const html = render(
       new UnrecognizedActionError('Server Action "x" was not found'),
     );
-    expect(html).toContain("Bindex was updated");
+    expect(html).toContain("bindex was updated");
     expect(html).toContain("Reload");
     expect(html).not.toContain("Something went wrong");
     expect(html).not.toContain("was not found");
@@ -37,6 +37,6 @@ describe.each(Object.entries(pages))("the error page of %s", (_name, Page) => {
     expect(html).toContain("Something went wrong");
     expect(html).toContain("Try again");
     expect(html).toContain("99887");
-    expect(html).not.toContain("Bindex was updated");
+    expect(html).not.toContain("bindex was updated");
   });
 });

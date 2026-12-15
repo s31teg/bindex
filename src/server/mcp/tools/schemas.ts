@@ -55,7 +55,7 @@ export const pictureField = z
   .enum(["bindex", "chosen", "none-chosen", "none"])
   .nullable()
   .describe(
-    "The part's picture: bindex = Bindex draws one from the name, spec, material and kind; chosen = the owner chose one; none-chosen = the owner chose to show none; none = no picture, because Bindex cannot tell what the part is from its words and none was chosen. Null for a tool, which never has one.",
+    "The part's picture: bindex = bindex draws one from the name, spec, material and kind; chosen = the owner chose one; none-chosen = the owner chose to show none; none = no picture, because bindex cannot tell what the part is from its words and none was chosen. Null for a tool, which never has one.",
   );
 
 export const itemSummarySchema = z.object({

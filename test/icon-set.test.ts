@@ -114,7 +114,7 @@ describe("the icon set of design/icons", () => {
 
   it.each(
     names,
-  )("%s is Lucide's outline with the Bindex treatment", async (name) => {
+  )("%s is Lucide's outline with the bindex treatment", async (name) => {
     const text = readFileSync(join(iconsDir, `${name}.svg`), "utf8");
     const lines = text.split("\n");
     expect(lines[0]).toMatch(

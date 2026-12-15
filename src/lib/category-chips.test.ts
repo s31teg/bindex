@@ -329,12 +329,12 @@ describe("countLine", () => {
     expect(
       countLine("No category", NO_CATEGORY, { typed: 0, read: 0 }, 40),
     ).toBe(
-      "40 items with no category. Bindex cannot group these by their names. Type a category on an item to group it.",
+      "40 items with no category. bindex cannot group these by their names. Type a category on an item to group it.",
     );
     expect(
       countLine("No category", NO_CATEGORY, { typed: 0, read: 0 }, 1),
     ).toBe(
-      "1 item with no category. Bindex cannot group these by their names. Type a category on an item to group it.",
+      "1 item with no category. bindex cannot group these by their names. Type a category on an item to group it.",
     );
   });
 

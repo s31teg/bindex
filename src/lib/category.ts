@@ -3,7 +3,7 @@ import { readPartMemo } from "@/lib/part-kind/read";
 
 /**
  * An item's category is the one typed in its Category field. When the field
- * is empty, Bindex reads one from the item's name and size each time it shows
+ * is empty, bindex reads one from the item's name and size each time it shows
  * the item, and saves nothing. So renaming an item re-reads it, typing a
  * category replaces the reading, and clearing the field brings the reading
  * back.

@@ -28,7 +28,7 @@ const EXAMPLE: PartDescription = {
   materials: ["Stainless A2", "Black oxide"],
   packs: [100],
   sources:
-    "Lengths read from my own packets; head sizes are the standard's, which Bindex already draws.",
+    "Lengths read from my own packets; head sizes are the standard's, which bindex already draws.",
 };
 
 const accepts = (value: unknown) =>

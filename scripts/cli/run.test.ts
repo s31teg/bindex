@@ -764,7 +764,7 @@ describe("sign-in", () => {
       networkRow(user.id, ["192.0.2.10", "bindex.local"]),
     );
     expect(await status()).toBe(
-      "Sign-in off since 2026-11-29, for a home network. Anything that can reach Bindex gets in without a password at: 192.0.2.10, bindex.local.\n",
+      "Sign-in off since 2026-11-29, for a home network. Anything that can reach bindex gets in without a password at: 192.0.2.10, bindex.local.\n",
     );
 
     await writeSignInRow(t.db, accessRow(user.id, ["bindex.example.com"]));
@@ -776,7 +776,7 @@ describe("sign-in", () => {
 
     await writeSignInRow(t.db, networkRow(user.id, []));
     expect(await status()).toBe(
-      "Sign-in off since 2026-11-29, for a home network. Anything that can reach Bindex gets in without a password at: no address.\n",
+      "Sign-in off since 2026-11-29, for a home network. Anything that can reach bindex gets in without a password at: no address.\n",
     );
 
     expect(await status({ BINDEX_SIGN_IN: "always" })).toBe(

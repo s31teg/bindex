@@ -9,7 +9,7 @@ export type MarkProps = {
 };
 
 /**
- * The Bindex mark: an open bin with one module. The bin takes the ink token
+ * The bindex mark: an open bin with one module. The bin takes the ink token
  * and the module Index Blue (the accent token), so it adapts to the theme.
  * The module is always blue: the one sanctioned non-functional use of the
  * accent. Geometry is frozen (design/brand/mark.svg).

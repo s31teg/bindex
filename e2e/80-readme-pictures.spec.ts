@@ -1352,7 +1352,7 @@ body{width:1600px;height:800px;display:flex;align-items:center;justify-content:c
           );
           await addPage.waitForTimeout(2500);
           await addPage.evaluate(() => window.scrollTo(0, 0));
-          // The Picture field's one picture (Bindex draws the insert it types).
+          // The Picture field's one picture (bindex draws the insert it types).
           await settle(addPage, 1);
           await save("add-phone.png", await shoot(addPage), {
             width: 780,

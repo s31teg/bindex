@@ -297,8 +297,8 @@ for (const profile of PROFILES) {
       );
       page.on("request", (r) => requests.push(r.url()));
       await page.goto(`${origin}${BASE_PATH}`);
-      await expect(page.locator("h1")).toHaveText("Bindex");
-      const repository = page.getByRole("link", { name: /Bindex on GitHub/ });
+      await expect(page.locator("h1")).toHaveText("bindex");
+      const repository = page.getByRole("link", { name: /bindex on GitHub/ });
       await expect(repository).toHaveAttribute(
         "href",
         /^https:\/\/github\.com\/[^/]+\/Bindex$/,

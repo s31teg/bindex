@@ -300,7 +300,7 @@ export const items = pgTable(
      */
     labelQty: integer("label_qty"),
     /**
-     * The owner's chosen picture (design-spec amendment 48): null lets Bindex
+     * The owner's chosen picture (design-spec amendment 48): null lets bindex
      * decide from the name, spec, material and kind; {"source":"none"} shows
      * none; {"source":"drawing","drawing":{…}} shows that drawing. Written and
      * read only through checkPictureChoice / readPictureChoice in

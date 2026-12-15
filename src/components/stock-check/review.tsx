@@ -63,7 +63,7 @@ export function Review({ view }: { view: CheckView }) {
       setConfirmOpen(false);
       router.replace(`/check/${view.id}` as Route);
     } catch {
-      setError("Could not reach Bindex. Check the connection and try again.");
+      setError("Could not reach bindex. Check the connection and try again.");
     } finally {
       setBusy(false);
     }

@@ -700,7 +700,7 @@ export function nameGroupOf(
   return colKey;
 }
 
-/** Bindex's usual name for a name group (the table of 4.10). */
+/** bindex's usual name for a name group (the table of 4.10). */
 export function defaultName(
   kind: RunKindId,
   split: RunSplit,
@@ -871,7 +871,7 @@ function commonName(names: readonly string[]): string | null {
  * The name each group of ticked cells gets (4.10), the first rule that
  * applies: the most common name of a sibling in the same column and split,
  * then in the same column of any split, then (machine screws only) a sibling
- * of another column with its head word swapped, then Bindex's usual name. A
+ * of another column with its head word swapped, then bindex's usual name. A
  * name is used only when every ticked line of the group reads back with it.
  */
 export function proposeNames(
@@ -967,7 +967,7 @@ function rowLabelOf(kind: RunKindId, split: RunSplit, rowKey: string): string {
 /**
  * The lines for the ticked keys, in queue order (column by column, each
  * smallest first). `names` maps a name group to the name to write (a group
- * with none gets Bindex's usual name). `material`, when it has text, is
+ * with none gets bindex's usual name). `material`, when it has text, is
  * written on every line in place of the finish's word, with its runs of
  * whitespace made one space (so what is stored is clean, and the same request
  * sent again finds it).

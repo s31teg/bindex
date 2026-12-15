@@ -11,14 +11,14 @@ import {
  * What one reading of the camera shows. The rules, in order:
  *
  *  1. Only a code whose centre is inside the square counts.
- *  2. A Bindex label in the square comes before any other kind of code; a
+ *  2. A bindex label in the square comes before any other kind of code; a
  *     product barcode is a candidate only when no label is in the square.
  *
  * Which candidate is taken, and when, is decided over several readings (see
  * decide.ts): one reading alone never takes anything.
  */
 
-/** The identity of a code: a Bindex label by its short code, anything else by its text. */
+/** The identity of a code: a bindex label by its short code, anything else by its text. */
 export function codeKey(value: string): string {
   return extractCode(value) ?? value.trim();
 }
@@ -32,7 +32,7 @@ export type ReadCode = {
 
 export type Placed<T extends ReadCode = ReadCode> = T & {
   key: string;
-  /** The short code of a Bindex label, else null. */
+  /** The short code of a bindex label, else null. */
   label: string | null;
   centre: Point;
   /** The edge of the square with the outline's area, in view pixels. */

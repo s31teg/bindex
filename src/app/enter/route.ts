@@ -17,7 +17,7 @@ import { getDb } from "@/server/db/client";
 /**
  * GET /enter?next=<path>: starts an ordinary session without the password
  * while sign-in is off, at an address the owner chose and, behind Cloudflare
- * Access, with an Access token Bindex has verified itself
+ * Access, with an Access token bindex has verified itself
  * (src/server/auth/sign-in.ts). Everything else, and every failure, goes to
  * /login: sign-in is needed unless this route is sure. It never caches, never
  * sets a bindex_device cookie (only a correct password earns one), and only a
@@ -81,7 +81,7 @@ export async function GET(request: Request): Promise<Response> {
     if (!decision.open) return toLogin(next);
 
     if (!mayStartSession(request.headers)) {
-      return new NextResponse("Bindex opens only as a page of its own.", {
+      return new NextResponse("bindex opens only as a page of its own.", {
         status: 403,
         headers: {
           "Content-Type": "text/plain; charset=utf-8",

@@ -29,13 +29,13 @@ describe("FreshnessNotice, as the server renders it", () => {
 
 describe("the words of the notice", () => {
   it("are the two forms the design asks for", () => {
-    expect(NOTICE_COPY.updated.title).toBe("Bindex was updated");
+    expect(NOTICE_COPY.updated.title).toBe("bindex was updated");
     expect(NOTICE_COPY.updated.text).toBe(
       "This page is from before the update, so its buttons no longer work. Reload to carry on. Anything typed here and not yet saved is lost when you reload.",
     );
     expect(NOTICE_COPY["signed-out"].title).toBe("Sign in again");
     expect(NOTICE_COPY["signed-out"].text).toBe(
-      "The sign-in page in front of Bindex has signed you out, so nothing on this page reaches Bindex. Reload to sign in.",
+      "The sign-in page in front of bindex has signed you out, so nothing on this page reaches bindex. Reload to sign in.",
     );
   });
 });
@@ -44,9 +44,9 @@ describe("UpdateScreen", () => {
   it.each([
     true,
     false,
-  ])("says Bindex was updated and offers Reload (framed: %s)", (framed) => {
+  ])("says bindex was updated and offers Reload (framed: %s)", (framed) => {
     const html = renderToStaticMarkup(<UpdateScreen framed={framed} />);
-    expect(html).toContain("Bindex was updated");
+    expect(html).toContain("bindex was updated");
     expect(html).toContain("Reload");
     expect(html).not.toContain("Something went wrong");
   });

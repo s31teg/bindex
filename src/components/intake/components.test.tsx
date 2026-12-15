@@ -237,12 +237,12 @@ describe("CodesList with ticks (Remember for this item)", () => {
   it("says in one sentence that a shop's own code is offered unticked, and that nothing is looked up", () => {
     const html = render();
     expect(html).toContain(
-      "Ticked barcodes are remembered for the new item, so a scan of its packet finds it. A shop&#x27;s own code, such as a Code 128, is offered unticked because it often changes with each delivery: tick it to remember it. Bindex never looks a barcode up anywhere.",
+      "Ticked barcodes are remembered for the new item, so a scan of its packet finds it. A shop&#x27;s own code, such as a Code 128, is offered unticked because it often changes with each delivery: tick it to remember it. bindex never looks a barcode up anywhere.",
     );
-    expect(TICKS_NOTE).toContain("Bindex never looks a barcode up anywhere.");
+    expect(TICKS_NOTE).toContain("bindex never looks a barcode up anywhere.");
   });
 
-  it("gives a web address and a Bindex label their line and no tick", () => {
+  it("gives a web address and a bindex label their line and no tick", () => {
     const html = render({ codes: [QR, LABEL] });
     expect(html).toContain("Found a QR code:");
     expect(html).not.toContain("checkbox");

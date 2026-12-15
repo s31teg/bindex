@@ -95,7 +95,7 @@ test("scan without a camera: type the code, get the quick amounts", async ({
   await page.context().setOffline(true);
   await amounts.getByRole("button", { name: "−1", exact: true }).click();
   await expect(said).toHaveAttribute("role", "alert");
-  await expect(said).toContainText("Could not reach Bindex.");
+  await expect(said).toContainText("Could not reach bindex.");
   await expectNotGreen(said);
   await page.context().setOffline(false);
   // And −5 again leaves the stock the next lines expect.

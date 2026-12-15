@@ -41,7 +41,7 @@ export type DraftSnapshot = {
   locationId: string | null;
   /**
    * The picture the owner chose for the part (design-spec amendment 48); null
-   * lets Bindex decide. Optional so that a view that does not carry it reads as null.
+   * lets bindex decide. Optional so that a view that does not carry it reads as null.
    */
   pictureChoice?: PictureChoice | null;
   supplier: SupplierSnapshot | null;

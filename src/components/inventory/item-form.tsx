@@ -62,7 +62,7 @@ export type ItemFormProps = {
   defaultMinQty: number | null;
   mode: "create" | "edit";
   /**
-   * The picture stored with the item (edit); null lets Bindex decide, which is
+   * The picture stored with the item (edit); null lets bindex decide, which is
    * also what a new item starts with. The form posts nothing for a picture the
    * owner has not touched, so what is stored stays as it is.
    */
@@ -87,7 +87,7 @@ export type ItemFormProps = {
    */
   placesNote?: string;
   /**
-   * "scan" when the form was opened from Put away's "Add it to Bindex": the
+   * "scan" when the form was opened from Put away's "Add it to bindex": the
    * save then goes back to the scanner. The packet's barcode is in the
    * `barcode` field of `defaults`, and the form says so above its fields.
    */
@@ -96,7 +96,7 @@ export type ItemFormProps = {
 
 /**
  * One form to add an item and to edit one: kind, name, spec, material, the
- * picture (a part's, which Bindex draws or the owner chooses), category, minimum, notes, where it lives, the starting quantity (new items
+ * picture (a part's, which bindex draws or the owner chooses), category, minimum, notes, where it lives, the starting quantity (new items
  * only), the bag toggle with its label quantity, and the optional store link.
  */
 export function ItemForm({

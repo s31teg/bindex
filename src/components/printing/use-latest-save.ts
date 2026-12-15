@@ -87,7 +87,7 @@ export function saveWhenHidden(
   };
 }
 
-/** A failure note that says what was not saved: "The quantity was not saved. Could not reach Bindex." */
+/** A failure note that says what was not saved: "The quantity was not saved. Could not reach bindex." */
 export function unsaved(what: string, note: Note): Note {
   const reason = note.text.replace(/^Not saved\.?\s*/, "");
   return {

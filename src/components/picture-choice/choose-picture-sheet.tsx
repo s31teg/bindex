@@ -295,7 +295,7 @@ export type ChoosePictureSheetProps = {
   onClose: () => void;
   /** What the form holds now, as typed. */
   typed: PartInput;
-  /** The picture the form carries now: null lets Bindex decide. */
+  /** The picture the form carries now: null lets bindex decide. */
   choice: PictureChoice | null;
   /** "Use this picture". Nothing is saved here. */
   onChoose: (choice: PictureChoice) => void;

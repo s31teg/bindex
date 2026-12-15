@@ -429,7 +429,7 @@ describe("the key store", () => {
     expect(await store.keys(config, "k1")).toBeNull();
     expect(lines).toHaveLength(1);
     expect(lines[0]).toBe(
-      `[bindex] Could not fetch Cloudflare Access's signing keys from ${TEAM}, so Bindex asks for the password: the answer was status 503`,
+      `[bindex] Could not fetch Cloudflare Access's signing keys from ${TEAM}, so bindex asks for the password: the answer was status 503`,
     );
 
     // Within the minute: no new fetch (throttled), no new line.

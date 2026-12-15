@@ -103,7 +103,7 @@ const PUBLIC_PREFIXES = [
   // Next's own header for a file from public/ stands and the browser keeps
   // the file and revalidates it.
   "/wasm/",
-  // Discovery files (OAuth metadata and the like). Bindex has none, and a
+  // Discovery files (OAuth metadata and the like). bindex has none, and a
   // client that probes for them after a 401 from /mcp must get the app's own
   // 404, not a redirect to the HTML sign-in page. Nothing private lives here.
   "/.well-known/",

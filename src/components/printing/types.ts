@@ -32,7 +32,7 @@ export type PrinterView = {
 
 export type FormatState = "installed" | "outdated" | "missing";
 
-/** One stored format this printer should hold, and what Bindex last recorded about it. */
+/** One stored format this printer should hold, and what bindex last recorded about it. */
 export type FormatRow = {
   name: string;
   kind: "part" | "place" | "tool";

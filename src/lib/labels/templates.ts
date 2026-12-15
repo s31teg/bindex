@@ -13,7 +13,7 @@ export type TemplateKind = (typeof TEMPLATE_KINDS)[number];
 export const TIER_LETTERS = ["A", "B", "C"] as const;
 export type TierLetter = (typeof TIER_LETTERS)[number];
 
-/** Dots per millimetre of the printers Bindex supports (203 and 300 dpi). */
+/** Dots per millimetre of the printers bindex supports (203 and 300 dpi). */
 export const SUPPORTED_DPMM = [8, 12] as const;
 export type Dpmm = (typeof SUPPORTED_DPMM)[number];
 

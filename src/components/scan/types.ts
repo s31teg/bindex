@@ -9,7 +9,7 @@ export type ScanItem = {
   spec: string | null;
   /** With the name, spec and kind, decides whether the sheet shows the part's picture. */
   material: string | null;
-  /** The owner's chosen picture, or null: Bindex decides. */
+  /** The owner's chosen picture, or null: bindex decides. */
   pictureChoice: PictureChoice | null;
   kind: "part" | "tool";
   unit: string;
@@ -51,9 +51,9 @@ export type ScanLookup = ExistingScanLookup | PutScanLookup | TakeScanLookup;
 export type ExistingScanLookup =
   | { kind: "item"; item: ScanItem }
   | { kind: "place"; place: ScanPlace }
-  /** Not a Bindex label: the inventory searched for it. `items` is empty when nothing matched. */
+  /** Not a bindex label: the inventory searched for it. `items` is empty when nothing matched. */
   | { kind: "matches"; query: string; items: ScanItem[]; total: number }
-  /** A Bindex label link whose code nothing carries. */
+  /** A bindex label link whose code nothing carries. */
   | { kind: "unknown-label"; code: string }
   /** Count mode: the line of the open check to go to. */
   | { kind: "count-line"; href: string; label: string }
@@ -77,7 +77,7 @@ export type PutScanLookup =
       total: number;
     }
   /**
-   * Put away: a barcode nothing carries. `rememberable` is false for a bare text that reads as a Bindex code
+   * Put away: a barcode nothing carries. `rememberable` is false for a bare text that reads as a bindex code
    * (`unknown-label` without a label link): the sheet then offers its search only, and `inPhotos` and `mightBe`
    * are empty.
    */
@@ -226,7 +226,7 @@ export type Paired = {
   remembered: { id: string; text: string; added: boolean };
 };
 
-/** What scanning a Bindex label while Bindex waits for an item's label came to. */
+/** What scanning a bindex label while bindex waits for an item's label came to. */
 export type PairedByLabel =
   | ({ kind: "paired" } & Paired)
   /** A place's label: the items kept there, for the owner to choose from. Nothing is remembered. */

@@ -3,7 +3,7 @@ import { barcodeKey } from "@/lib/barcode";
 /**
  * The addresses of the add-from-photo screens when they were opened from a
  * place ("Put something here", a place's page) or from the scanner's Put away
- * ("Add it to Bindex", with the barcode that nothing knows). The place travels
+ * ("Add it to bindex", with the barcode that nothing knows). The place travels
  * as its short code, which is what a place's own page lives at; a place that
  * has none yet travels as its id. Pure, so the sheet, the add screens and
  * their tests agree.

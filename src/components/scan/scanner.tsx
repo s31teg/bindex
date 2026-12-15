@@ -109,7 +109,7 @@ type PutOpen =
   | { kind: "which-item"; id: number; state: WhichItemState }
   | { kind: "which-one"; id: number; state: WhichOneState };
 
-/** What Put away waits for: the label of the place where an item goes, or the Bindex label of an item for a barcode. */
+/** What Put away waits for: the label of the place where an item goes, or the bindex label of an item for a barcode. */
 type WaitState =
   | { kind: "place"; view: PutAwayView; amount: number }
   | { kind: "label"; text: string };
@@ -126,7 +126,7 @@ const DECODER_FAILURES = 3;
  * is read and taken is decided in decide.ts, which has no browser in it; this
  * component feeds it the camera's readings, taps and sheets and runs what it
  * says. Without a camera it says why in a sentence and offers a photo of the
- * label or the typed code. A Bindex label link is read whatever its host and
+ * label or the typed code. A bindex label link is read whatever its host and
  * letter case; the server decides what the text is (see handlers.ts).
  */
 export function Scanner({ mode: modeParam }: { mode?: string } = {}) {
@@ -315,7 +315,7 @@ export function Scanner({ mode: modeParam }: { mode?: string } = {}) {
     setWait(null);
   }, []);
 
-  // Leaving the screen (a link of M31, or M32's "Add it to Bindex" that opens Add item, and a save comes back here)
+  // Leaving the screen (a link of M31, or M32's "Add it to bindex" that opens Add item, and a save comes back here)
   // hides the page and keeps its state. What "Which item is this?" and "Which one came in?" said may be out of date
   // when the owner returns (the barcode may be remembered by then), and a wait is over: they close. M31 stays, and is
   // drawn again from the server when the page is shown again (`shown`), since the stock, the places and the label
@@ -503,7 +503,7 @@ export function Scanner({ mode: modeParam }: { mode?: string } = {}) {
         case "not-a-label":
           toast.show({
             message:
-              "That is not a Bindex label. Scan the item's label or its place's, or Cancel.",
+              "That is not a bindex label. Scan the item's label or its place's, or Cancel.",
           });
           return "ok";
       }
@@ -536,7 +536,7 @@ export function Scanner({ mode: modeParam }: { mode?: string } = {}) {
         }
         const state = open.state;
         if (state.variant === "unknown" && !state.rememberable) {
-          // A text that reads as a Bindex code cannot be remembered: found by name, nothing paired.
+          // A text that reads as a bindex code cannot be remembered: found by name, nothing paired.
           const answer = await withDeadline(
             putAwayViewAction({ itemId: item.id, foundBy: { by: "name" } }),
           );
@@ -555,8 +555,8 @@ export function Scanner({ mode: modeParam }: { mode?: string } = {}) {
       } catch (error) {
         const message =
           error instanceof NoAnswerError
-            ? "No answer from Bindex. Try again."
-            : "Could not reach Bindex. Check the connection and try again.";
+            ? "No answer from bindex. Try again."
+            : "Could not reach bindex. Check the connection and try again.";
         if (open.kind === "which-one") {
           toast.show({ message, kind: "error" });
         } else {
@@ -700,7 +700,7 @@ export function Scanner({ mode: modeParam }: { mode?: string } = {}) {
       } catch {
         toast.show({
           message:
-            "Could not reach Bindex. Check the connection and try again.",
+            "Could not reach bindex. Check the connection and try again.",
           kind: "error",
         });
       } finally {
@@ -779,7 +779,7 @@ export function Scanner({ mode: modeParam }: { mode?: string } = {}) {
     } catch {
       setStatus({
         kind: "error",
-        message: "Could not reach Bindex. Check the connection.",
+        message: "Could not reach bindex. Check the connection.",
       });
     }
   }, []);

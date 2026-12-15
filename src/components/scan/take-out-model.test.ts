@@ -58,7 +58,7 @@ const v132 = oneView;
 const s = openTake(v132);
 const two = openTake(twoView);
 const LOST =
-  "Could not reach Bindex. It may or may not have been taken. Press Take out again: within two minutes it is not taken twice.";
+  "Could not reach bindex. It may or may not have been taken. Press Take out again: within two minutes it is not taken twice.";
 const place = (locationId: string): TakeEvent => ({
   type: "place",
   locationId,
@@ -770,10 +770,10 @@ describe("the pop-ups' words", () => {
       message: undoFailureText("silent"),
     });
     expect(undoToast({ thrown: "thrown" }, 41, 3, null).message).toBe(
-      "Could not reach Bindex. It may or may not have been put back. Scan the label again to see how many are left.",
+      "Could not reach bindex. It may or may not have been put back. Scan the label again to see how many are left.",
     );
     expect(undoFailureText("silent")).toBe(
-      "No answer from Bindex. It may or may not have been put back. Scan the label again to see how many are left.",
+      "No answer from bindex. It may or may not have been put back. Scan the label again to see how many are left.",
     );
   });
 
@@ -802,7 +802,7 @@ describe("the pop-ups' words", () => {
 describe("the words and keys of a press", () => {
   it("takeFailureText says the three kinds, each with the way to try again", () => {
     expect(takeFailureText("silent")).toBe(
-      "No answer from Bindex. It may or may not have been taken. Press Take out again: within two minutes it is not taken twice.",
+      "No answer from bindex. It may or may not have been taken. Press Take out again: within two minutes it is not taken twice.",
     );
     expect(takeFailureText("thrown")).toBe(LOST);
     expect(takeFailureText("unknown", "Something failed.")).toBe(
@@ -812,7 +812,7 @@ describe("the words and keys of a press", () => {
 
   it("the locked line says why nothing moves", () => {
     expect(LOCKED_TAKE_LINE).toBe(
-      "Kept as it was until Bindex answers, so it is not taken twice.",
+      "Kept as it was until bindex answers, so it is not taken twice.",
     );
   });
 

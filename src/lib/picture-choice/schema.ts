@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { checkPictureChoice, type PictureChoice } from "./choice";
 
-/** A chosen picture on the way in: null (Bindex decides), or a value checkPictureChoice accepts. */
+/** A chosen picture on the way in: null (bindex decides), or a value checkPictureChoice accepts. */
 export const pictureChoiceSchema = z
   .unknown()
   .transform((value, ctx): PictureChoice | null => {

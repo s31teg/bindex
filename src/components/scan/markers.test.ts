@@ -478,9 +478,9 @@ describe("bracketPath", () => {
 });
 
 describe("markerName", () => {
-  it("is the short code for a Bindex label", () => {
+  it("is the short code for a bindex label", () => {
     expect(markerName({ label: "7K2Q9X", value: "https://x/I/7K2Q9X" })).toBe(
-      "Bindex label 7K2Q9X",
+      "bindex label 7K2Q9X",
     );
   });
 
@@ -502,15 +502,15 @@ describe("captionFor: what the camera sees, in words", () => {
   ) => ({ role, label, candidate });
 
   it("says nothing is there yet", () => {
-    expect(captionFor([])).toBe("Point at a Bindex label");
+    expect(captionFor([])).toBe("Point at a bindex label");
   });
 
   it("has its own idle caption in Put away, and the other modes keep theirs", () => {
     expect(captionFor([], { mode: "put" })).toBe(
-      "Point at a packet's barcode or a Bindex label",
+      "Point at a packet's barcode or a bindex label",
     );
     for (const mode of ["look", "take", "count"] as const) {
-      expect(captionFor([], { mode })).toBe("Point at a Bindex label");
+      expect(captionFor([], { mode })).toBe("Point at a bindex label");
     }
   });
 
@@ -522,7 +522,7 @@ describe("captionFor: what the camera sees, in words", () => {
       }),
     ).toBe("Scan the label of the place where Wing nut M6 goes.");
     expect(captionFor([], { mode: "put", waiting: { kind: "label" } })).toBe(
-      "Scan the Bindex label of the item, or of the place it lives in.",
+      "Scan the bindex label of the item, or of the place it lives in.",
     );
     expect(
       captionFor([m("found", "7K2Q9X")], {
@@ -530,7 +530,7 @@ describe("captionFor: what the camera sees, in words", () => {
         waiting: { kind: "label" },
       }),
     ).toBe("Found label 7K2Q9X.");
-    expect(waitCaption({ kind: "label" })).toContain("Bindex label");
+    expect(waitCaption({ kind: "label" })).toContain("bindex label");
   });
 
   it("keeps the wait's sentence while only the packet's barcode is in view, since 'tap it to look again' would send it as the label", () => {
@@ -548,7 +548,7 @@ describe("captionFor: what the camera sees, in words", () => {
         expect(caption).not.toContain("tap it");
       }
     }
-    // A Bindex label in view still leads, and the other modes and an idle Put away are unchanged.
+    // A bindex label in view still leads, and the other modes and an idle Put away are unchanged.
     expect(
       captionFor(
         [{ ...m("found", null), after: "ok" }, m("square", "7K2Q9X")],

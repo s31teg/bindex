@@ -91,7 +91,7 @@ export function AdvancedSection({
         <div className="flex flex-col gap-3 border-line border-t pt-4">
           <h3 className="type-body-strong">Delete this printer</h3>
           <p className="type-small text-muted">
-            Removes {printer.name} from Bindex. Its print history is kept. The
+            Removes {printer.name} from bindex. Its print history is kept. The
             printer itself is not touched.
           </p>
           <div>

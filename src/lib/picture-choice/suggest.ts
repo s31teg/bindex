@@ -8,7 +8,7 @@ import {
 import { formatSpec, specAsStored } from "@/lib/spec";
 
 /**
- * The suggestion (design-spec amendment 48): when Bindex draws nothing for a
+ * The suggestion (design-spec amendment 48): when bindex draws nothing for a
  * typed spec, a small repair of the text may make it draw. The only place the
  * form proposes a change to typed text, and only ever as a button the owner
  * taps. Pure; shared by the server and the browser.
@@ -250,8 +250,8 @@ function keep(
 }
 
 /**
- * Zero, one or two corrected specs for a part Bindex draws nothing for. `[]`
- * for a tool, a blank name, a blank spec, a spec Bindex already draws, a spec
+ * Zero, one or two corrected specs for a part bindex draws nothing for. `[]`
+ * for a tool, a blank name, a blank spec, a spec bindex already draws, a spec
  * no repair makes draw, and a spec three or more repairs make draw.
  */
 export function suggestSpecs(input: PartInput): SpecSuggestion[] {
@@ -293,9 +293,9 @@ export const PROBE_SPECS = [
 export const PROBE_MATERIALS = ["Steel", "Neodymium"] as const;
 
 /**
- * What stops Bindex drawing this part, found by asking `partDrawing` with
+ * What stops bindex drawing this part, found by asking `partDrawing` with
  * probe sizes and materials (at most 24 calls). Null for a tool, a blank
- * name, or a part Bindex draws. Its `type` is the type the sheet marks as the
+ * name, or a part bindex draws. Its `type` is the type the sheet marks as the
  * nearest.
  */
 export function noPictureReason(input: PartInput): NoPictureReason | null {

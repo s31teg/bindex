@@ -9,7 +9,7 @@ import { expect, test } from "./support/test";
  * No case here reaches the real store. Before anything is typed the store host
  * is set to a name under the reserved `.invalid` top level, which can never
  * resolve (RFC 6761), so every look-up that would go to the network fails
- * inside Bindex, at once, with "store unreachable". The cases that need no
+ * inside bindex, at once, with "store unreachable". The cases that need no
  * request at all (a code with no name to search by) say so below. The host is
  * put back at the end of each case.
  *
@@ -23,7 +23,7 @@ import { expect, test } from "./support/test";
 const NEVER = "store.never.invalid";
 
 const NAME_NEEDED =
-  "Type the product's name as well, or fill in the Name above, so Bindex knows where to look.";
+  "Type the product's name as well, or fill in the Name above, so bindex knows where to look.";
 const UNREACHABLE =
   "The store could not be reached. Check the connection and try again, or paste the product link.";
 

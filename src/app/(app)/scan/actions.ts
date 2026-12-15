@@ -80,7 +80,7 @@ export async function pairBarcode(input: unknown) {
   return runAction(pairSchema, input, pairHandler);
 }
 
-/** The owner scanned a Bindex label for a barcode: the item's own pairs it, a place's lists its items. */
+/** The owner scanned a bindex label for a barcode: the item's own pairs it, a place's lists its items. */
 export async function pairBarcodeByLabel(input: unknown) {
   return runAction(pairByLabelSchema, input, pairByLabelHandler);
 }

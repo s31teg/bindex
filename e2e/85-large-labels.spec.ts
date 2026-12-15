@@ -15,7 +15,7 @@ import { expect, test } from "./support/test";
  * Flow 85: the second label size. With "Print 50 × 40 mm labels too" on, a label
  * popup has a button for each size; a size goes only to a printer whose roll
  * is that size, and the roll is what the owner said. The fake printer has no
- * media, so what it proves is what Bindex sends and when.
+ * media, so what it proves is what bindex sends and when.
  */
 
 test("two sizes: the wrong roll sends nothing, the roll is said, the large label goes out, the small one is refused, and with the setting off nothing changes", async ({
@@ -334,7 +334,7 @@ test("two sizes: the wrong roll sends nothing, the roll is said, the large label
     // The Media card points to the switch, and the test label is today's again.
     await expect(
       page.getByText(
-        "Bindex prints only 35 × 15 mm labels. The switch for 50 × 40 mm labels is in Label settings, under Label sizes.",
+        "bindex prints only 35 × 15 mm labels. The switch for 50 × 40 mm labels is in Label settings, under Label sizes.",
         { exact: true },
       ),
     ).toBeVisible();
@@ -353,7 +353,7 @@ test("two sizes: the wrong roll sends nothing, the roll is said, the large label
     expect(offLabel).toContain("^PW280");
     expect(offLabel).toContain("^LL120");
     // Remove the stored formats (the large ones too), then a fresh printer gets exactly seven.
-    await page.getByRole("button", { name: "Remove Bindex formats" }).click();
+    await page.getByRole("button", { name: "Remove bindex formats" }).click();
     await page.getByRole("button", { name: "Remove formats" }).click();
     await expect(
       page.getByRole("status").filter({ hasText: /Removed/ }),

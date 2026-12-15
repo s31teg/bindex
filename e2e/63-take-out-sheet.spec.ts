@@ -427,14 +427,14 @@ test("the answer of a press is lost: the sheet says it may or may not have been 
   await takeConfirm(sheet).click();
 
   const words =
-    "Could not reach Bindex. It may or may not have been taken. Press Take out again: within two minutes it is not taken twice.";
+    "Could not reach bindex. It may or may not have been taken. Press Take out again: within two minutes it is not taken twice.";
   await expect(alertIn(sheet, words)).toBeVisible();
   await expect(
     sheet.getByRole("spinbutton", { name: "How many to take out" }),
   ).toBeDisabled();
   await expect(
     sheet.getByText(
-      "Kept as it was until Bindex answers, so it is not taken twice.",
+      "Kept as it was until bindex answers, so it is not taken twice.",
     ),
   ).toBeVisible();
   expect(await totalOf(app, world.insert), "it was already taken").toBe(131);
@@ -1126,7 +1126,7 @@ test("Undo after the movement was undone elsewhere says it was put back, with th
   expect(await totalOf(app, world.insert)).toBe(132);
 });
 
-test("every other pop-up stays ink: a lookup that cannot reach Bindex says so in the error pop-up, not in green", async ({
+test("every other pop-up stays ink: a lookup that cannot reach bindex says so in the error pop-up, not in green", async ({
   app,
   page,
 }) => {
@@ -1149,7 +1149,7 @@ test("every other pop-up stays ink: a lookup that cannot reach Bindex says so in
   const bar = page
     .getByRole("alert")
     .filter({
-      hasText: "Could not reach Bindex. Check the connection and try again.",
+      hasText: "Could not reach bindex. Check the connection and try again.",
     })
     .locator("> div");
   await expect(bar).toBeVisible();
@@ -1251,7 +1251,7 @@ test("an Undo whose answer is lost says so in the ink error pop-up, which a newe
   await expectNotGreen(error.locator("> div"));
   await expect(
     error.getByText(
-      "Could not reach Bindex. It may or may not have been put back. Scan the label again to see how many are left.",
+      "Could not reach bindex. It may or may not have been put back. Scan the label again to see how many are left.",
     ),
   ).toBeVisible();
   expect(await totalOf(app, world.insert)).toBe(131);

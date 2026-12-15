@@ -246,7 +246,7 @@ describe("the Sec-Fetch rule (E11 to E14)", () => {
       "sec-fetch-mode": "no-cors",
     });
     expect(result.status).toBe(403);
-    expect(result.body).toBe("Bindex opens only as a page of its own.");
+    expect(result.body).toBe("bindex opens only as a page of its own.");
     expect(result.headers.get("content-type")).toBe(
       "text/plain; charset=utf-8",
     );
@@ -745,7 +745,7 @@ describe("EA: off behind Cloudflare Access", () => {
     await expectOpened(await viaAccess(token()));
   });
 
-  it("EA2: the listed Host and no Cf-Access-Jwt-Assertion (a device at Bindex's port): sends to /login, no row, no fetch", async () => {
+  it("EA2: the listed Host and no Cf-Access-Jwt-Assertion (a device at bindex's port): sends to /login, no row, no fetch", async () => {
     await expectSignInNeeded(await enter());
     await expectSignInNeeded(await enter({ "cf-ray": "abc" }));
     expect(certsCalls).toBe(0);

@@ -65,31 +65,31 @@ describe("pictureFieldState", () => {
     );
   });
 
-  it("a chosen none where Bindex would draw one", () => {
+  it("a chosen none where bindex would draw one", () => {
     expect(
       pictureFieldState(typed("Heat-set insert", "M2×4×3.2", "Brass"), NONE),
     ).toEqual({
       drawing: null,
       line: "No picture: your choice.",
       caption:
-        "Bindex would draw a heat-set insert, M2, 4 mm across, 3 mm long, brass.",
+        "bindex would draw a heat-set insert, M2, 4 mm across, 3 mm long, brass.",
       suggestions: [],
       buttons: A_CHOICE,
     });
   });
 
-  it("a chosen none where Bindex draws none: Bindex would not draw one either, and no suggestion", () => {
+  it("a chosen none where bindex draws none: bindex would not draw one either, and no suggestion", () => {
     expect(
       pictureFieldState(typed("Heat-set insert", "M2×4.3.2", "Brass"), NONE),
     ).toEqual({
       drawing: null,
       line: "No picture: your choice.",
-      caption: "Bindex would not draw one either.",
+      caption: "bindex would not draw one either.",
       suggestions: [],
       buttons: A_CHOICE,
     });
     expect(pictureFieldState(typed("", ""), NONE)?.caption).toBe(
-      "Bindex would not draw one either.",
+      "bindex would not draw one either.",
     );
   });
 
@@ -99,14 +99,14 @@ describe("pictureFieldState", () => {
         drawing: null,
         line: "No picture yet.",
         caption:
-          "Type the name and spec, and the picture Bindex draws shows here.",
+          "Type the name and spec, and the picture bindex draws shows here.",
         suggestions: [],
         buttons: NO_CHOICE,
       });
     }
   });
 
-  it("Bindex draws: Drawn as, with the sentence that says how it is decided", () => {
+  it("bindex draws: Drawn as, with the sentence that says how it is decided", () => {
     const state = pictureFieldState(
       typed("Heat-Insert Nut", "M2×4×3.2", "Brass"),
       null,
@@ -120,7 +120,7 @@ describe("pictureFieldState", () => {
         material: "brass",
       },
       line: "Drawn as: heat-set insert, M2, 4 mm across, 3 mm long, brass.",
-      caption: "Bindex decides it from the name, spec and material.",
+      caption: "bindex decides it from the name, spec and material.",
       suggestions: [],
       buttons: NO_CHOICE,
     });
@@ -133,7 +133,7 @@ describe("pictureFieldState", () => {
       drawing: null,
       line: "No picture.",
       caption:
-        "Bindex cannot read this spec as the size of a heat-set insert. It reads sizes like M3×5×4 (thread × outside diameter × length) or M3.",
+        "bindex cannot read this spec as the size of a heat-set insert. It reads sizes like M3×5×4 (thread × outside diameter × length) or M3.",
       suggestions: ["M2×4×3.2", "M2×4.3×2"],
       buttons: NO_CHOICE,
     });
@@ -170,7 +170,7 @@ describe("pictureFieldState", () => {
       pictureFieldState(typed("Hex Nut", "M3", " Nylon "), null),
     ).toMatchObject({
       line: "No picture.",
-      caption: "Bindex does not draw this part in Nylon.",
+      caption: "bindex does not draw this part in Nylon.",
     });
   });
 
@@ -178,7 +178,7 @@ describe("pictureFieldState", () => {
     expect(pictureFieldState(typed("Hex Nut", "M12"), null)).toMatchObject({
       line: "No picture.",
       caption:
-        "Bindex cannot read this spec as the size of a hex nut. It reads sizes like M3.",
+        "bindex cannot read this spec as the size of a hex nut. It reads sizes like M3.",
       suggestions: [],
     });
   });
@@ -189,13 +189,13 @@ describe("pictureFieldState", () => {
     ).toEqual({
       drawing: null,
       line: "No picture.",
-      caption: "Bindex does not recognise this name as a part it draws.",
+      caption: "bindex does not recognise this name as a part it draws.",
       suggestions: [],
       buttons: NO_CHOICE,
     });
   });
 
-  it("suggestions come only when nothing is chosen and Bindex draws none", () => {
+  it("suggestions come only when nothing is chosen and bindex draws none", () => {
     const text = typed("Heat-set insert", "M2×4.3.2", "Brass");
     expect(pictureFieldState(text, null)?.suggestions).toHaveLength(2);
     expect(pictureFieldState(text, NONE)?.suggestions).toEqual([]);
@@ -287,7 +287,7 @@ describe("the form's encoding of the choice", () => {
     expect(FORM_PICTURE_AUTOMATIC).toBe("automatic");
   });
 
-  it("encodes untouched, Bindex decides and a choice", () => {
+  it("encodes untouched, bindex decides and a choice", () => {
     expect(encodeFormPicture(undefined)).toBe("");
     expect(encodeFormPicture(null)).toBe("automatic");
     expect(encodeFormPicture(NONE)).toBe('{"source":"none"}');

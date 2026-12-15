@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for looking. Bindex is a small, self-hosted project with one maintainer, and bug reports, fixes and ideas are welcome. This page says how to set it up, what must pass before a change is ready, and what a good change looks like.
+Thanks for looking. bindex is a small, self-hosted project with one maintainer, and bug reports, fixes and ideas are welcome. This page says how to set it up, what must pass before a change is ready, and what a good change looks like.
 
 For anything bigger than a small fix, open an issue first and say what you want to do, so that we do not both build it.
 
@@ -12,12 +12,12 @@ You need Node.js 26 or newer, npm, and (to run the app, not to run most tests) a
 
 ```sh
 git clone https://github.com/s31teg/Bindex.git
-cd Bindex
+cd bindex
 npm ci
 cp .env.example .env.local
 ```
 
-At the time of writing, `npm ci` reports four moderate advisories. All four come through `drizzle-kit`, the development tool that generates migrations, and the old esbuild inside it ([GHSA-67mh-4wv8-2f99](https://github.com/advisories/GHSA-67mh-4wv8-2f99), about esbuild's development server, which Bindex never starts). `npm audit --omit=dev` reports none, and the Docker image holds only the production output.
+At the time of writing, `npm ci` reports four moderate advisories. All four come through `drizzle-kit`, the development tool that generates migrations, and the old esbuild inside it ([GHSA-67mh-4wv8-2f99](https://github.com/advisories/GHSA-67mh-4wv8-2f99), about esbuild's development server, which bindex never starts). `npm audit --omit=dev` reports none, and the Docker image holds only the production output.
 
 Edit `.env.local`:
 

@@ -1,5 +1,5 @@
 /**
- * The kinds of part Bindex reads, and the words and numbers each one is
+ * The kinds of part bindex reads, and the words and numbers each one is
  * described with. Pure and browser-safe. `read.ts` gives a part its kind and
  * attributes; `@/lib/category` and `@/lib/variant-table` use them.
  */
@@ -75,7 +75,7 @@ export const FERRULE_MM2 = [
 export type Finish = string;
 
 /**
- * The part numbers of the lever connectors Bindex knows, by line and number of
+ * The part numbers of the lever connectors bindex knows, by line and number of
  * conductors. Only these nine are confirmed by two sources (research-parts
  * 3.1 to 3.3).
  */

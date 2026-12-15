@@ -66,29 +66,29 @@ function NeededBody({ offer }: Pick<SignInCardProps, "offer">) {
       <Strong>Sign-in needed</Strong>
       <Body>Every browser and phone signs in with your password.</Body>
       <Muted>
-        You can turn it off behind Cloudflare Access, where Bindex checks
+        You can turn it off behind Cloudflare Access, where bindex checks
         Access's sign-in itself, or on a home network where you trust every
-        device. A sign-in page in front of Bindex keeps asking on its own
+        device. A sign-in page in front of bindex keeps asking on its own
         schedule.
       </Muted>
       {offer.offer === "none" && offer.why === "through-cloudflare" && (
         <Body>
           This page came through Cloudflare. To turn sign-in off behind
           Cloudflare Access, set BINDEX_ACCESS_TEAM_DOMAIN and BINDEX_ACCESS_AUD
-          for Bindex and restart it (see Sign-in off in docs/deployment.md). For
+          for bindex and restart it (see Sign-in off in docs/deployment.md). For
           a home network, turn it off from a device at home instead.
         </Body>
       )}
       {offer.offer === "none" && offer.why === "access-needs-tunnel" && (
         <Body>
-          Cloudflare Access is set up for this Bindex, so sign-in can only be
-          turned off from a page that came through Access. Open Bindex at its
+          Cloudflare Access is set up for this bindex, so sign-in can only be
+          turned off from a page that came through Access. Open bindex at its
           Cloudflare address.
         </Body>
       )}
       {offer.offer === "access" && (
         <Body>
-          Cloudflare Access is set up for this Bindex ({offer.teamDomain}).
+          Cloudflare Access is set up for this bindex ({offer.teamDomain}).
         </Body>
       )}
     </>
@@ -166,13 +166,13 @@ function OffBody({
       {mode === "access" ? (
         <Body>
           Since {date}, {modeWords(mode, teamDomain)}. Anyone who passes Access
-          and opens Bindex at these addresses can see and change everything in
-          it without Bindex's password:
+          and opens bindex at these addresses can see and change everything in
+          it without bindex's password:
         </Body>
       ) : (
         <Body>
           Since {date}, {modeWords(mode, teamDomain)}. Anything that can reach
-          Bindex, such as any device on your network, can see and change
+          bindex, such as any device on your network, can see and change
           everything in it without a password. Browsers get in at these
           addresses:
         </Body>
@@ -217,7 +217,7 @@ function OffBody({
           </ul>
           <Muted>
             Forgetting an address stops new browsers there. Browsers already
-            open keep working until you sign them out under Browsers with Bindex
+            open keep working until you sign them out under Browsers with bindex
             open, or turn sign-in on.
           </Muted>
         </>
@@ -225,7 +225,7 @@ function OffBody({
       <ThisPageLines view={props.thisPageView} onAdd={onAdd} />
       <Muted>
         Other addresses show the sign-in page. A sign-in page in front of
-        Bindex, such as Cloudflare Access, keeps asking on its own schedule.
+        bindex, such as Cloudflare Access, keeps asking on its own schedule.
       </Muted>
     </>
   );
@@ -269,8 +269,8 @@ export function SignInCardView({
           <OffStrong>Sign-in off, but closed</OffStrong>
           <Body>
             {props.mode === "access"
-              ? "Sign-in was turned off behind Cloudflare Access, but Bindex's Cloudflare Access settings have changed since, so no browser gets in without a password."
-              : "Sign-in was turned off for a home network, but Cloudflare Access is set up for Bindex now, so no browser gets in without a password."}{" "}
+              ? "Sign-in was turned off behind Cloudflare Access, but bindex's Cloudflare Access settings have changed since, so no browser gets in without a password."
+              : "Sign-in was turned off for a home network, but Cloudflare Access is set up for bindex now, so no browser gets in without a password."}{" "}
             Browsers already open keep working. Turn sign-in on, then off again
             if you want it.
           </Body>
@@ -296,7 +296,7 @@ export function SignInCardView({
         <>
           <Strong>Sign-in setting unavailable</Strong>
           <Body>
-            Bindex could not read this setting just now, so every new browser is
+            bindex could not read this setting just now, so every new browser is
             asked for the password. Reload the page to try again.
           </Body>
         </>

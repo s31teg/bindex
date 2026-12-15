@@ -99,7 +99,7 @@ Says whether sign-in is needed, off or kept on by the server's settings. It read
 | State | Line |
 |---|---|
 | Needed (the default) | `Sign-in needed.` |
-| Off on a home network | `Sign-in off since 2026-11-29, for a home network. Anything that can reach Bindex gets in without a password at: 192.0.2.10, bindex.example.com.` |
+| Off on a home network | `Sign-in off since 2026-11-29, for a home network. Anything that can reach bindex gets in without a password at: 192.0.2.10, bindex.example.com.` |
 | Off behind Cloudflare Access | `Sign-in off since 2026-11-29, behind Cloudflare Access (example-team.cloudflareaccess.com). A valid Access token gets in without a password at: bindex.example.com.` |
 | Off, with no address left | The same line, ending `at: no address.` |
 | Turned off, but the Access settings changed since | `Sign-in was turned off, but the Cloudflare Access settings have changed since, so it is needed. Run "sign-in on" to clear it.` |
@@ -149,7 +149,7 @@ Everything is created in one transaction: if anything fails, nothing is left beh
 |---|---|
 | (none) | Refuses to run when the database already has items |
 | `--force` | Seeds anyway. Place names must still be unique, so on a database that already has an "Office" the run fails and changes nothing |
-| `--with-user <name>` | Also creates an owner account with that name. The password is read from standard input (see above). Refused when any account already exists (as `setup-code` is): Bindex has one owner, so use `reset-password` to regain access to it. **For local demonstrations only**: never use it on a database holding real data, and never with a password you use elsewhere |
+| `--with-user <name>` | Also creates an owner account with that name. The password is read from standard input (see above). Refused when any account already exists (as `setup-code` is): bindex has one owner, so use `reset-password` to regain access to it. **For local demonstrations only**: never use it on a database holding real data, and never with a password you use elsewhere |
 
 An unknown option is reported without repeating it, because it may be a password typed by mistake.
 

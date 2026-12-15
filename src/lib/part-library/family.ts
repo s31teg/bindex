@@ -13,7 +13,7 @@ import { normaliseLine, normaliseLines, sentenceCase } from "./text";
  * The description format of the parts library (format 1): what
  * one part is, as a document. The library site stores, checks and shows
  * nothing else, and the site draws every picture from it with a copy of
- * Bindex's own engine, so no picture is ever uploaded.
+ * bindex's own engine, so no picture is ever uploaded.
  *
  * The schema checks shapes, types and caps only, and is strict at every depth:
  * a field it does not know is refused. Everything with words of its own (the
@@ -24,7 +24,7 @@ import { normaliseLine, normaliseLines, sentenceCase } from "./text";
 export const PART_FORMAT = 1;
 
 /**
- * The ten categories a library part may have: the built-in kinds Bindex
+ * The ten categories a library part may have: the built-in kinds bindex
  * reads, in `KIND_IDS` order, without "Lever connectors", which the library
  * does not list (check 8). family.test.ts pins this list against `KIND_IDS`
  * and `KIND_LABELS`.
@@ -111,7 +111,7 @@ export function categoryOfType(type: PictureType): CategoryLabel {
   return (group ? KIND_LABELS[group.kind] : "") as CategoryLabel;
 }
 
-/** The ten categories again, derived from Bindex's own tables (family.test.ts compares them with the list above). */
+/** The ten categories again, derived from bindex's own tables (family.test.ts compares them with the list above). */
 export function categoryLabelsFromKinds(): string[] {
   return KIND_IDS.filter((id) => id !== "lever-connector").map(
     (id) => KIND_LABELS[id],

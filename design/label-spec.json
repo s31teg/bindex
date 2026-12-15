@@ -1,5 +1,5 @@
 {
-  "note": "Bindex label layouts in printer dots at 8 dots/mm (203 dpi). Multiply every dot value by 1.5 for 12 dots/mm (300 dpi); QR magnification becomes 4 (a 25-module symbol is 100 dots, leaving a four-module quiet zone on both sides) and the mark becomes 32 dots. Text sizes are ZPL ^A0N,h,w (cell height, cell width). Character budgets assume an average glyph advance of 0.60 x w, which is deliberately conservative until calibrated on the real printer.",
+  "note": "bindex label layouts in printer dots at 8 dots/mm (203 dpi). Multiply every dot value by 1.5 for 12 dots/mm (300 dpi); QR magnification becomes 4 (a 25-module symbol is 100 dots, leaving a four-module quiet zone on both sides) and the mark becomes 32 dots. Text sizes are ZPL ^A0N,h,w (cell height, cell width). Character budgets assume an average glyph advance of 0.60 x w, which is deliberately conservative until calibrated on the real printer.",
   "dpmm": 8,
   "width": 280,
   "height": 120,

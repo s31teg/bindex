@@ -89,7 +89,7 @@ export function registerPrintTools(server: McpServer, env: ToolEnv): void {
       if (!job) throw new ToolFailure("No label job was created.");
       if (job.status === "failed") {
         throw new ToolFailure(
-          `The label was not printed: ${job.error ?? "the printer did not accept it"}. The job is waiting in the print tray in the Bindex app, where the owner can retry it once the printer is ready. Do not call print_label again.`,
+          `The label was not printed: ${job.error ?? "the printer did not accept it"}. The job is waiting in the print tray in the bindex app, where the owner can retry it once the printer is ready. Do not call print_label again.`,
         );
       }
       const status =
@@ -107,7 +107,7 @@ export function registerPrintTools(server: McpServer, env: ToolEnv): void {
         text:
           (status === "sent"
             ? `Sent ${copies} label${copies === 1 ? "" : "s"}${size === "50x40" ? " (50 × 40 mm)" : ""} to the printer.`
-            : `The label job is queued (status ${job.status}); check the print tray in the Bindex app.`) +
+            : `The label job is queued (status ${job.status}); check the print tray in the bindex app.`) +
           (result.warnings.length > 0
             ? ` Note: ${result.warnings.join(" ")}`
             : ""),

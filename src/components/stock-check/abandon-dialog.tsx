@@ -35,7 +35,7 @@ export function AbandonDialog({
       }
       router.replace("/check");
     } catch {
-      setError("Could not reach Bindex. Check the connection and try again.");
+      setError("Could not reach bindex. Check the connection and try again.");
     } finally {
       setBusy(false);
     }

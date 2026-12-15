@@ -146,15 +146,15 @@ export function TurnOffDialog({
         {offer.offer === "access" ? (
           <>
             <p className="type-body m-0">
-              Anyone who passes Cloudflare Access and opens Bindex at the
+              Anyone who passes Cloudflare Access and opens bindex at the
               addresses you choose below will be able to see and change
-              everything in it without Bindex's password: parts, places, stock,
+              everything in it without bindex's password: parts, places, stock,
               photos, labels and the printer queue, and have photos read with
               your Anthropic key. Their changes will be recorded as yours.
             </p>
             <p className="type-body m-0">
-              Bindex checks Cloudflare Access's token itself before it lets a
-              browser in, so a device on your network that reaches Bindex
+              bindex checks Cloudflare Access's token itself before it lets a
+              browser in, so a device on your network that reaches bindex
               directly, without Access, still gets the sign-in page.
             </p>
             <p className="type-body m-0">{SCRIPT_SENTENCE_ACCESS}</p>
@@ -162,7 +162,7 @@ export function TurnOffDialog({
         ) : (
           <>
             <p className="type-body m-0">
-              Anyone who can reach Bindex at the addresses you choose below will
+              Anyone who can reach bindex at the addresses you choose below will
               be able to see and change everything in it without a password:
               parts, places, stock, photos, labels and the printer queue, and
               have photos read with your Anthropic key. Their changes will be
@@ -175,7 +175,7 @@ export function TurnOffDialog({
         <p className="type-body m-0">{PASSWORD_SENTENCE}</p>
         {offer.offer === "access" && (
           <p className="type-body m-0">
-            Bindex checks this page's Cloudflare Access token when you press
+            bindex checks this page's Cloudflare Access token when you press
             Turn off sign-in.
           </p>
         )}
@@ -288,7 +288,7 @@ export function TurnOnDialog({ open, onClose, onDone }: TurnOnDialogProps) {
       >
         <p className="type-body m-0">
           Every browser and phone will need your password again. All of them
-          except this one are signed out now. (On an iPhone, Safari and Bindex
+          except this one are signed out now. (On an iPhone, Safari and bindex
           on the Home Screen count as two.)
         </p>
         <PasswordField
@@ -334,7 +334,7 @@ export function AddAddressDialog({
       const result = await addAddressAction({ password: form.password });
       if (result.ok) {
         form.close();
-        onDone("Bindex now opens here without a password.");
+        onDone("bindex now opens here without a password.");
       } else {
         form.setPassword("");
         form.setError(errorState(result, {}));
@@ -373,13 +373,13 @@ export function AddAddressDialog({
       >
         {mode === "access" ? (
           <p className="type-body m-0">
-            Anyone who passes Cloudflare Access and opens Bindex at {address}{" "}
-            will be able to see and change everything in it without Bindex's
+            Anyone who passes Cloudflare Access and opens bindex at {address}{" "}
+            will be able to see and change everything in it without bindex's
             password.
           </p>
         ) : (
           <p className="type-body m-0">
-            Anything that can reach Bindex can already name this address.
+            Anything that can reach bindex can already name this address.
             Opening it here lets browsers at {address} in without a password.
           </p>
         )}

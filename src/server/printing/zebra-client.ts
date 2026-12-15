@@ -128,7 +128,7 @@ export function isLoopbackHost(host: string): boolean {
 }
 
 const loopbackAdvice = (host: string): string =>
-  `${host} is this machine itself. When Bindex runs in Docker that is the Bindex container, not the printer or your computer. Enter the printer's own network address`;
+  `${host} is this machine itself. When bindex runs in Docker that is the bindex container, not the printer or your computer. Enter the printer's own network address`;
 
 function describeCode(code: string | undefined, host: string): string {
   switch (code) {

@@ -24,7 +24,7 @@ export type ScanResultProps = {
   /** With the name, spec and kind, decides whether a picture of the part shows. */
   material?: string | null;
   kind?: "part" | "tool";
-  /** The owner's chosen picture, or null: Bindex decides. Always given. */
+  /** The owner's chosen picture, or null: bindex decides. Always given. */
   pictureChoice: PictureChoice | null;
   /** Shows the 48 px photo frame; give the image URL or null for the placeholder. */
   photo?: { src: string | null } | null;

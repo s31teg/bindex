@@ -36,7 +36,7 @@ export function deviceWords(browsers: boolean) {
   return {
     signOutAll: `Sign out all other ${noun}s`,
     none: browsers
-      ? "No other browsers have Bindex open."
+      ? "No other browsers have bindex open."
       : "No other devices are signed in.",
     one: `Signed out that ${noun}.`,
     others: (count: number) =>

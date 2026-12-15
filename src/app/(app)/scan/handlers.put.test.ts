@@ -206,7 +206,7 @@ describe("putViewHandler", () => {
     expect(fresh.places.map((p) => p.locationId)).toEqual([w.b2.id]);
   });
 
-  it("keeps each of the four forms of foundBy, and an item found by its Bindex label keeps label", async () => {
+  it("keeps each of the four forms of foundBy, and an item found by its bindex label keeps label", async () => {
     const forms = [
       { by: "label", text: w.insert.code ?? "" },
       { by: "barcode", text: "5012345678900" },
@@ -890,7 +890,7 @@ describe("pairHandler", () => {
     const label = await rejection(pair(w.magnet.id, "7K2Q9X"));
     expect(label).toBeInstanceOf(ValidationError);
     expect((label as Error).message).toBe(
-      "That reads as a Bindex code, so a scan would take it for a label. Bindex cannot remember it as a barcode.",
+      "That reads as a bindex code, so a scan would take it for a label. bindex cannot remember it as a barcode.",
     );
     const { archiveItem } = await import("@/server/services/items");
     await archiveItem(t.db, w.socket.id);

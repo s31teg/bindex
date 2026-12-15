@@ -43,7 +43,7 @@ export async function signInStatus(
         state.addresses.length > 0 ? state.addresses.join(", ") : "no address";
       return state.mode === "access"
         ? `Sign-in off since ${since}, behind Cloudflare Access (${state.access.teamDomain}). A valid Access token gets in without a password at: ${where}.\n`
-        : `Sign-in off since ${since}, for a home network. Anything that can reach Bindex gets in without a password at: ${where}.\n`;
+        : `Sign-in off since ${since}, for a home network. Anything that can reach bindex gets in without a password at: ${where}.\n`;
     }
   }
 }

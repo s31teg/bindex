@@ -48,7 +48,7 @@ export type LoadFailure = {
 
 /** Said when the call itself did not get through. */
 export const UNREACHABLE_LOAD =
-  "Could not reach Bindex. Check your connection, then try again.";
+  "Could not reach bindex. Check your connection, then try again.";
 
 /**
  * The words for a load that failed: the action's own message ("Sign in to

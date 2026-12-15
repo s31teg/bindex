@@ -16,7 +16,7 @@ test("first run: setup, sign out, sign in, return to the address", async ({
   await app.visit("/inventory");
   await expect(page).toHaveURL(/\/setup$/);
   await expect(
-    page.getByRole("heading", { name: "Set up Bindex" }),
+    page.getByRole("heading", { name: "Set up bindex" }),
   ).toBeVisible();
 
   // A wrong code is refused and creates nothing.

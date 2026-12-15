@@ -26,7 +26,7 @@ export type TableMember = {
   name: string;
   spec: string | null;
   material: string | null;
-  /** The owner's chosen picture, or null: Bindex decides (`itemDrawing`). */
+  /** The owner's chosen picture, or null: bindex decides (`itemDrawing`). */
   pictureChoice: PictureChoice | null;
   quantity: number;
   minQty: number | null;

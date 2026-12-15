@@ -37,7 +37,7 @@ import * as words from "./words";
  * fourteen pictures takes and their limits, how a typed sheet becomes a
  * drawing, where the sheet starts, and which row it marks. Pure; browser-safe.
  *
- * It asks what Bindex would draw only through `itemDrawing`, `suggestSpecs`
+ * It asks what bindex would draw only through `itemDrawing`, `suggestSpecs`
  * and `noPictureReason`, never the engine's own rule.
  */
 
@@ -629,7 +629,7 @@ function startingFinish(type: PictureType, from: SheetStart): PartMaterial {
 }
 
 export type SheetStart = {
-  /** What `sheetGuide` gives: the chosen drawing, else Bindex's own, else the first suggestion's, else null. */
+  /** What `sheetGuide` gives: the chosen drawing, else bindex's own, else the first suggestion's, else null. */
   drawing: PictureDrawing | null;
   spec: string;
   name: string;
@@ -655,7 +655,7 @@ export function startingValues(
 
 /**
  * The best guide to a sheet's sizes: the chosen drawing; else the drawing
- * Bindex itself decides for the typed text (also while "no picture" is
+ * bindex itself decides for the typed text (also while "no picture" is
  * chosen); else the first suggestion's; else null.
  */
 export function sheetGuide(
@@ -675,7 +675,7 @@ export type MarkedRow = { type: PictureType; why: "shown" | "nearest" };
 
 /**
  * The row of the list that is marked, at most one: the picture the field shows;
- * else the one Bindex would draw (while "no picture" is chosen); else the type
+ * else the one bindex would draw (while "no picture" is chosen); else the type
  * the name, spec or material nearly draws; else none.
  */
 export function markedRow(

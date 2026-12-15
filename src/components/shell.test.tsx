@@ -126,7 +126,7 @@ describe("Sidebar", () => {
   it("is 240 px wide with the lockup and six 44 px links", () => {
     const html = render(<Sidebar active="places" />);
     expect(html).toContain("w-60");
-    expect(html).toContain('aria-label="Bindex"');
+    expect(html).toContain('aria-label="bindex"');
     expect(html.match(/h-11 items-center gap-3/g)).toHaveLength(6);
     expect(html.match(/aria-current="page"/g)).toHaveLength(1);
     expect(html).toContain("bg-inverse");

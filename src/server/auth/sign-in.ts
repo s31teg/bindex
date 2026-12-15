@@ -34,19 +34,19 @@ import {
 } from "./sessions";
 
 /**
- * Sign-in off. Bindex keeps checking who you are; it stops asking for the
+ * Sign-in off. bindex keeps checking who you are; it stops asking for the
  * password before it starts a session. While the setting `signInOff` is valid,
- * a browser that opens Bindex at an address the owner chose, and passes the
+ * a browser that opens bindex at an address the owner chose, and passes the
  * extra condition of the kind of off in force, is given an ordinary session by
  * GET /enter (src/app/enter/route.ts). Everything else (the cookie, the proxy,
  * the guards, the actor) is as for a signed-in owner.
  *
  * Two kinds of off, decided by the server's environment:
  *  - behind Cloudflare Access (BINDEX_ACCESS_TEAM_DOMAIN and BINDEX_ACCESS_AUD
- *    set): only a request with an Access token that Bindex verifies itself
+ *    set): only a request with an Access token that bindex verifies itself
  *    opens (cloudflare-access.ts);
  *  - on a home network (neither set): a request that did not come through
- *    Cloudflare opens, which is every device that can reach Bindex's port.
+ *    Cloudflare opens, which is every device that can reach bindex's port.
  *
  * The address list decides which names a session may start at, never who gets
  * in: a request names its own address. No value of any environment variable
@@ -371,7 +371,7 @@ export function turnOffOffer(
 // --- Writing the row --------------------------------------------------------------
 
 const THROUGH_CLOUDFLARE_MESSAGE =
-  "This page came through Cloudflare, and Bindex is not set up to check Cloudflare Access's token, so sign-in stays on. Set BINDEX_ACCESS_TEAM_DOMAIN and BINDEX_ACCESS_AUD and restart Bindex, or turn sign-in off from a device at home.";
+  "This page came through Cloudflare, and bindex is not set up to check Cloudflare Access's token, so sign-in stays on. Set BINDEX_ACCESS_TEAM_DOMAIN and BINDEX_ACCESS_AUD and restart bindex, or turn sign-in off from a device at home.";
 const NO_TOKEN_MESSAGE =
   "This page did not carry a valid Cloudflare Access token, so sign-in stays on. Open Settings > Account through Cloudflare Access and try again.";
 const FORCED_MESSAGE = "This server is set to always need sign-in.";
@@ -422,7 +422,7 @@ export async function turnSignInOff(
             ? NO_TOKEN_MESSAGE
             : offer.why === "forced"
               ? FORCED_MESSAGE
-              : "Bindex's Cloudflare Access settings are not valid, so sign-in stays on.",
+              : "bindex's Cloudflare Access settings are not valid, so sign-in stays on.",
       );
     }
     let access: AccessConfig | null = null;
@@ -452,7 +452,7 @@ export async function turnSignInOff(
       );
     }
     // A mismatched row is the end of an off period whose sessions may still be
-    // alive (any device that could reach a home-network Bindex could have one).
+    // alive (any device that could reach a home-network bindex could have one).
     // Turning sign-in on revokes them; so does overwriting that row here, or
     // they would carry over into the new off period.
     if (state.state === "mismatch") {
@@ -592,8 +592,8 @@ export async function forgetOpenAddress(
 
 /**
  * While the gates act (off, mismatch, unknown), true unless the request is a
- * click on a page of this Bindex: starting a stock check from a link opened
- * outside Bindex asks first. Reads nothing for a click.
+ * click on a page of this bindex: starting a stock check from a link opened
+ * outside bindex asks first. Reads nothing for a click.
  */
 export async function mustConfirmStart(
   db: Database,

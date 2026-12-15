@@ -234,10 +234,10 @@ describe("Reorder settings card, saving and the answer", () => {
     const fail = view("10", null, {
       note: {
         tone: "fail",
-        text: "Could not reach Bindex. Check your connection, then try again.",
+        text: "Could not reach bindex. Check your connection, then try again.",
       },
     });
     expect(fail).toContain('role="alert"');
-    expect(fail).toContain("Could not reach Bindex.");
+    expect(fail).toContain("Could not reach bindex.");
   });
 });

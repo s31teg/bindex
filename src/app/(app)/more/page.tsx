@@ -17,7 +17,7 @@ export const metadata: Metadata = { title: "More" };
 /**
  * The account row, read per request: Sign out while sign-in is on, forced or
  * unreadable, and for a browser that would be asked for the password if it
- * signed out; "Sign-in is off" for a browser that Bindex opens without one. Under Suspense, with Sign out
+ * signed out; "Sign-in is off" for a browser that bindex opens without one. Under Suspense, with Sign out
  * as the first paint, so the page's first paint is what it always was.
  */
 async function AccountRow() {
@@ -62,7 +62,7 @@ export default function Page() {
           </Suspense>
         </RowList>
 
-        <p className="type-caption m-0 text-muted">Bindex {version}</p>
+        <p className="type-caption m-0 text-muted">bindex {version}</p>
         <NoNavigationNote />
       </PageBody>
     </>

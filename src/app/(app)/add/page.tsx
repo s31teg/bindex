@@ -51,7 +51,7 @@ async function Start({
     barcode: barcodeParam,
     back: backParam,
   } = await searchParams;
-  // From Put away's "Add it to Bindex": the packet's barcode, checked, and where Back goes.
+  // From Put away's "Add it to bindex": the packet's barcode, checked, and where Back goes.
   const carry = carryFromParams(barcodeParam, backParam);
   const db = getDb();
   const [drafts, place] = await Promise.all([

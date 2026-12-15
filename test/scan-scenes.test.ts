@@ -361,7 +361,7 @@ describe("the scenes of the live-scanner specs", () => {
         expect(sighting.candidates.map((code) => code.key)).toEqual([
           "5012345678900",
         ]);
-        // It is not a Bindex label: its key is its own text.
+        // It is not a bindex label: its key is its own text.
         expect(sighting.candidates[0]?.label).toBeNull();
       });
 

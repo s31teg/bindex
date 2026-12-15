@@ -40,7 +40,7 @@ const buttons = (html: string, only?: RegExp) =>
         (only ? only.test(m[1] ?? "") : true),
     )
     .map((m) => (m[2] ?? "").replace(/<[^>]*>/g, ""));
-/** The two buttons of the state: Choose picture, and Show no picture or Let Bindex decide. */
+/** The two buttons of the state: Choose picture, and Show no picture or Let bindex decide. */
 const stateButtons = (html: string) =>
   buttons(html, /data-picture-action="(choose|show-none|let-bindex-decide)"/);
 const text = (html: string) =>
@@ -57,7 +57,7 @@ describe("the Picture field's markup", () => {
     expect(html).toContain("size-16 flex-none");
   });
 
-  it("draws the picture in the box when Bindex draws one, and the quiet frame when it does not", () => {
+  it("draws the picture in the box when bindex draws one, and the quiet frame when it does not", () => {
     const withPicture = view(drawn);
     expect(withPicture).toContain("data-part-picture");
     expect(withPicture).toContain("type=insert");
@@ -77,7 +77,7 @@ describe("the Picture field's markup", () => {
   it("holds the item page's quiet frame in the 64 px box when nothing is drawn: aria-hidden, the package icon, no image, still 64 px", () => {
     const states: [string, string][] = [
       ["nothing typed", view({ name: "", spec: "", material: "" })],
-      ["a spec Bindex cannot read", view(owners)],
+      ["a spec bindex cannot read", view(owners)],
       ["no picture chosen", view(drawn, { source: "none" })],
     ];
     for (const [when, html] of states) {
@@ -132,7 +132,7 @@ describe("the Picture field's markup", () => {
       "Drawn as: heat-set insert, M3, 5\u00a0mm across, 4\u00a0mm long, brass.",
     );
     expect(text(html)).toContain(
-      "Bindex decides it from the name, spec and material.",
+      "bindex decides it from the name, spec and material.",
     );
   });
 
@@ -140,7 +140,7 @@ describe("the Picture field's markup", () => {
     const html = view(owners);
     expect(text(html)).toContain("No picture.");
     expect(text(html)).toContain(
-      "Bindex cannot read this spec as the size of a heat-set insert. It reads sizes like M3×5×4 (thread × outside diameter × length) or M3.",
+      "bindex cannot read this spec as the size of a heat-set insert. It reads sizes like M3×5×4 (thread × outside diameter × length) or M3.",
     );
     const group =
       /<div role="group" aria-labelledby="([^"]+)"[^>]*><span id="\1"[^>]*>Did you mean:<\/span>(.*?)<\/div>/.exec(
@@ -194,14 +194,14 @@ describe("the Picture field's markup", () => {
     }
   });
 
-  it("has Choose picture and Let Bindex decide while a choice stands", () => {
+  it("has Choose picture and Let bindex decide while a choice stands", () => {
     expect(stateButtons(view(owners, hexNut))).toEqual([
       "Choose picture",
-      "Let Bindex decide",
+      "Let bindex decide",
     ]);
     expect(stateButtons(view(owners, { source: "none" }))).toEqual([
       "Choose picture",
-      "Let Bindex decide",
+      "Let bindex decide",
     ]);
   });
 
@@ -218,18 +218,18 @@ describe("the Picture field's markup", () => {
     expect(html).toContain("thread=M4");
   });
 
-  it("says No picture: your choice for a chosen none, with what Bindex would draw", () => {
+  it("says No picture: your choice for a chosen none, with what bindex would draw", () => {
     const html = view(
       { name: "Socket cap screw", spec: "M3×23", material: "Steel" },
       { source: "none" },
     );
     expect(text(html)).toContain("No picture: your choice.");
     expect(text(html)).toContain(
-      "Bindex would draw a socket head cap screw, M3, 23\u00a0mm long, steel.",
+      "bindex would draw a socket head cap screw, M3, 23\u00a0mm long, steel.",
     );
     expect(html).not.toContain("data-part-picture");
     expect(text(view(owners, { source: "none" }))).toContain(
-      "Bindex would not draw one either.",
+      "bindex would not draw one either.",
     );
   });
 
@@ -311,7 +311,7 @@ describe("PictureField on the server", () => {
     const html = render({ name: "", spec: "", material: "" });
     expect(text(html)).toContain("No picture yet.");
     expect(text(html)).toContain(
-      "Type the name and spec, and the picture Bindex draws shows here.",
+      "Type the name and spec, and the picture bindex draws shows here.",
     );
   });
 

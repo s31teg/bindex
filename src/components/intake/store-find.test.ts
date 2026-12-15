@@ -25,7 +25,7 @@ describe("the Find field's words", () => {
   it.each<[NoneReason, string]>([
     [
       "name_needed",
-      "Type the product's name as well, or fill in the Name above, so Bindex knows where to look.",
+      "Type the product's name as well, or fill in the Name above, so bindex knows where to look.",
     ],
     [
       "no_candidates",

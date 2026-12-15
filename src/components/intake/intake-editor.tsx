@@ -95,7 +95,7 @@ export type IntakeEditorProps = {
   printerName: string | null;
   /** The place the draft was started from (a place's page, "Put something here"): the way back to /add keeps it. */
   fromPlace?: PlaceRef | null;
-  /** "scan" when the draft was started from Put away's "Add it to Bindex": a save goes back to the scanner. */
+  /** "scan" when the draft was started from Put away's "Add it to bindex": a save goes back to the scanner. */
   back?: "scan" | null;
 };
 

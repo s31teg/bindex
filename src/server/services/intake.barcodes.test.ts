@@ -114,7 +114,7 @@ describe("the draft's barcode fields", () => {
     );
     expect(error).toBeInstanceOf(ValidationError);
     expect(JSON.stringify((error as ValidationError).details)).toContain(
-      "That reads as a Bindex code, so a scan would take it for a label. Bindex cannot remember it as a barcode.",
+      "That reads as a bindex code, so a scan would take it for a label. bindex cannot remember it as a barcode.",
     );
     expect(await t.db.select().from(intakes)).toHaveLength(0);
   });
@@ -224,7 +224,7 @@ describe("commitIntake remembers the ticked barcodes in its transaction", () => 
     ]);
   });
 
-  it("a QR web address and a Bindex label in a photo are never offered", async () => {
+  it("a QR web address and a bindex label in a photo are never offered", async () => {
     const { id } = await draft();
     await photoShowing(id, [
       { format: "QRCode", text: "https://shop.example.com/products/insert" },

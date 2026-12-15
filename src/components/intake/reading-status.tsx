@@ -46,7 +46,7 @@ export function ReadingStatus({
       return (
         <p className="type-small m-0 flex items-start gap-2 text-muted">
           <Icon icon={Info} size={16} className="mt-0.5" />
-          Add a photo and Bindex reads the packaging.
+          Add a photo and bindex reads the packaging.
         </p>
       );
     case "running":

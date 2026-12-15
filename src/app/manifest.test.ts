@@ -8,9 +8,9 @@ const root = process.cwd();
 describe("web app manifest", () => {
   const m = manifest();
 
-  it("installs as a standalone app named Bindex", () => {
-    expect(m.name).toBe("Bindex");
-    expect(m.short_name).toBe("Bindex");
+  it("installs as a standalone app named bindex", () => {
+    expect(m.name).toBe("bindex");
+    expect(m.short_name).toBe("bindex");
     expect(m.display).toBe("standalone");
     expect(m.start_url).toBe("/");
     expect(m.description).toBeTruthy();

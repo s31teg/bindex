@@ -206,7 +206,7 @@ export type CompartmentItem = {
   spec: string | null;
   /** With the name, spec and kind, decides whether the part has a picture. Left out: none is looked for beyond what the name says. */
   material?: string | null;
-  /** The owner's chosen picture, or null: Bindex decides. Always given, so a screen cannot forget it. */
+  /** The owner's chosen picture, or null: bindex decides. Always given, so a screen cannot forget it. */
   pictureChoice: PictureChoice | null;
   qty: number;
   /** The item's own minimum. */

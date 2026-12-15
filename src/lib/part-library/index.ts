@@ -2,7 +2,7 @@
  * The parts library's format. The library site copies this
  * folder with the engine, and uses these exports and nothing else from it:
  * the interface between the two repositories, fixed on purpose. A later change
- * that needs another export changes Bindex and syncs again. index.test.ts
+ * that needs another export changes bindex and syncs again. index.test.ts
  * lists every name, so adding or dropping one is a decision.
  */
 export type { CheckContext, Finding, LivePart } from "./checks";

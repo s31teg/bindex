@@ -9,7 +9,7 @@ export type PhotoOption = {
   key: string;
   /** The text to look up. */
   value: string;
-  /** The short code when it is a Bindex label. */
+  /** The short code when it is a bindex label. */
   label: string | null;
 };
 
@@ -21,7 +21,7 @@ export type PhotoChoice =
   | { kind: "several"; options: PhotoOption[]; more: number };
 
 /**
- * What a photo's codes mean. One Bindex label is taken. Several different ones
+ * What a photo's codes mean. One bindex label is taken. Several different ones
  * are listed for the person to choose, never guessed: the photo already holds
  * what they want, so listing it costs one tap, whereas "take a closer photo"
  * costs a retake that may not help (the labels are small however near they are

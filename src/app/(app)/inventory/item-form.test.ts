@@ -254,7 +254,7 @@ describe("createItemHandler from Put away (a carried barcode)", () => {
     const label = await save(form({ barcode: "7K2Q9X" }));
     expect(label).toMatchObject({
       ok: false,
-      error: { fields: { barcode: expect.stringContaining("Bindex code") } },
+      error: { fields: { barcode: expect.stringContaining("bindex code") } },
     });
     expect((await t.db.select().from(items)).length).toBe(before);
   });
@@ -551,7 +551,7 @@ describe("the form's chosen picture (design-spec amendment 48)", () => {
   const posted = (choice: unknown) => JSON.stringify(choice);
   const REFUSED = "That picture cannot be drawn. Choose it again.";
 
-  it("reads the hidden field: nothing for an untouched picture, null for Bindex decides, the choice for a drawing or none", () => {
+  it("reads the hidden field: nothing for an untouched picture, null for bindex decides, the choice for a drawing or none", () => {
     expect(itemFormSchema.parse(form({ picture: "" })).picture).toBeUndefined();
     expect(itemFormSchema.parse(form()).picture).toBeUndefined();
     expect(

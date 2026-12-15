@@ -215,7 +215,7 @@ describe("media", () => {
     speed: 3,
   });
 
-  it("saves in Bindex without touching the printer", async () => {
+  it("saves in bindex without touching the printer", async () => {
     const zebra = await fake();
     const printer = await printerFor(zebra);
     const note = await saveMediaHandler(
@@ -343,13 +343,13 @@ describe("stored formats", () => {
     expect(note.text).toContain("did not keep");
   });
 
-  it("removes Bindex formats and leaves foreign files alone", async () => {
+  it("removes bindex formats and leaves foreign files alone", async () => {
     const zebra = await fake({ state: { files: { "E:BXFOREIGN.ZPL": "x" } } });
     const printer = await printerFor(zebra);
     await installOrVerifyHandler({ printerId: printer.id }, ctx());
     const note = await removeFormatsHandler({ printerId: printer.id }, ctx());
     expect(note.tone).toBe("ok");
-    expect(note.text).toContain("Removed 7 Bindex formats");
+    expect(note.text).toContain("Removed 7 bindex formats");
     expect(note.details?.join(" ")).toContain("BXFOREIGN");
     expect([...zebra.state.files.keys()]).toEqual(["E:BXFOREIGN.ZPL"]);
   });
@@ -690,7 +690,7 @@ describe("the roll of a printer", () => {
     }
   });
 
-  it("Install or verify on a 50 × 40 printer installs ten, and Remove Bindex formats removes them all", async () => {
+  it("Install or verify on a 50 × 40 printer installs ten, and Remove bindex formats removes them all", async () => {
     await setLargeLabels(t.db, true);
     const zebra = await fake();
     const printer = await printerFor(zebra);
@@ -703,7 +703,7 @@ describe("the roll of a printer", () => {
       { printerId: printer.id },
       ctx(),
     );
-    expect(removed.text).toContain("Removed 10 Bindex formats");
+    expect(removed.text).toContain("Removed 10 bindex formats");
     expect(zebra.state.files.size).toBe(0);
   });
 });

@@ -179,7 +179,7 @@ test("a reader sends a Shift before each capital: BX-style codes with capitals, 
   await app.signIn("/inventory");
   await printerOnline(app);
   const world = await makeWorld(app);
-  // Made up, with capitals, hyphens and digits, and not six characters long (so not read as a Bindex code).
+  // Made up, with capitals, hyphens and digits, and not six characters long (so not read as a bindex code).
   const text = `BX-${Math.floor(1000 + Math.random() * 9000)}-M3`;
   await rememberBarcode(app.api, world.insert, text);
   await openPutAway(app);
@@ -277,7 +277,7 @@ test("in the scanner's typed field two Finds in a row each open their own item's
   await escapeSheet(page);
   await expect(
     page.getByText(
-      "The six characters on a Bindex label, or the number under a barcode.",
+      "The six characters on a bindex label, or the number under a barcode.",
     ),
   ).toBeVisible();
 });

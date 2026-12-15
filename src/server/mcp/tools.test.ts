@@ -2501,7 +2501,7 @@ describe("pictures", () => {
     return row?.picture;
   };
 
-  it("says bindex for a part Bindex draws, and none for one it does not read", async () => {
+  it("says bindex for a part bindex draws, and none for one it does not read", async () => {
     expect(await pictureOf(fx.insert.id, "Heat set insert")).toBe("bindex");
     expect(await pictureOf(fx.screw.id, "Socket head screw")).toBe("bindex");
     expect(await pictureOf(fx.spacerA.id, "Nylon spacer")).toBe("none");

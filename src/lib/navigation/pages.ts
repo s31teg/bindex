@@ -1,5 +1,5 @@
 /*
- * The pages of Bindex a person can be sent to after signing in. The sign-in
+ * The pages of bindex a person can be sent to after signing in. The sign-in
  * page's `next` accepts only these: an address that is a page (not an API
  * route, the MCP endpoint, a file or a typed-in guess) is followed, anything
  * else becomes "/". Browser-safe: the proxy's bundle imports the file that

@@ -53,7 +53,7 @@ function placeText(item: ScanItem): string {
 function titleFor(result: SheetResult | null): string {
   switch (result?.kind) {
     case "matches":
-      return "Not a Bindex label";
+      return "Not a bindex label";
     case "unknown-label":
       return "Label not found";
     case "no-check":

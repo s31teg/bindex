@@ -24,16 +24,16 @@ export function unknownParagraph(
 ): { before: string; code: string; after: string } {
   return rememberable
     ? {
-        before: "Bindex does not know the barcode",
+        before: "bindex does not know the barcode",
         code: text,
         after:
-          "yet. Choose the item it belongs to, and Bindex will remember it.",
+          "yet. Choose the item it belongs to, and bindex will remember it.",
       }
     : {
-        before: "No Bindex label has the code",
+        before: "No bindex label has the code",
         code: text,
         after:
-          ". If it is printed on the packet, Bindex cannot remember it as a barcode, because it reads like a Bindex label code. Find the item to put it away.",
+          ". If it is printed on the packet, bindex cannot remember it as a barcode, because it reads like a bindex label code. Find the item to put it away.",
       };
 }
 

@@ -89,7 +89,7 @@ test("printer settings: add, test, install formats, print the test label", async
   // With the second size off the Media card says that only 35 × 15 mm labels are printed, and links to the switch.
   await expect(
     page.getByText(
-      "Bindex prints only 35 × 15 mm labels. The switch for 50 × 40 mm labels is in Label settings, under Label sizes.",
+      "bindex prints only 35 × 15 mm labels. The switch for 50 × 40 mm labels is in Label settings, under Label sizes.",
       { exact: true },
     ),
   ).toBeVisible();

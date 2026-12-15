@@ -10,7 +10,7 @@ import {
 
 export const UNREACHABLE_NOTE: Note = {
   tone: "fail",
-  text: "Could not reach Bindex. Check your connection, then try again.",
+  text: "Could not reach bindex. Check your connection, then try again.",
 };
 
 /**

@@ -14,7 +14,7 @@ export type IconProps = {
 };
 
 /**
- * A lucide icon with the Bindex treatment: 2 px stroke in a 24 unit box,
+ * A lucide icon with the bindex treatment: 2 px stroke in a 24 unit box,
  * square caps and miter joins, so strokes end like the square module of the
  * mark. Colour is `currentColor`.
  */

@@ -21,7 +21,7 @@ import { expect, test } from "./support/test";
  * - a cell opens the item and Back returns to the category;
  * - the first table row is in the first screen, and at 320 px every target is
  *   44 px and the page does not scroll sideways;
- * - an item Bindex cannot read is under No category, and typing a category
+ * - an item bindex cannot read is under No category, and typing a category
  *   gives it a chip of its own;
  * - the search, the tabs, the size chips and Back keep the category.
  *
@@ -527,7 +527,7 @@ test("an unread item is under No category, and typing a category makes its own c
   const id = tag();
   await app.signIn("/inventory");
   const box = await makeBox(app, id);
-  // One part Bindex reads (so the Category row shows) and one it cannot.
+  // One part bindex reads (so the Category row shows) and one it cannot.
   await makeScrews(app, box, id, [
     { head: "BHCS", length: 60, quantity: 5, where: "A1" },
   ]);
@@ -554,7 +554,7 @@ test("an unread item is under No category, and typing a category makes its own c
   await expect(
     page
       .getByText(
-        "1 item with no category. Bindex cannot group these by their names. Type a category on an item to group it.",
+        "1 item with no category. bindex cannot group these by their names. Type a category on an item to group it.",
       )
       .filter({ visible: true }),
   ).toBeVisible();
@@ -757,7 +757,7 @@ test("items that are not in a table are listed under Also in, paged by 30 with L
   ).toBeVisible();
   await expect(
     page.getByText(
-      "Not in a table: Bindex could not read their size or type, or there is only one of their kind.",
+      "Not in a table: bindex could not read their size or type, or there is only one of their kind.",
     ),
   ).toBeVisible();
   const list = page.getByRole("list", { name: `Also in ${category}` });

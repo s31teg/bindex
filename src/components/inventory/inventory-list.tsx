@@ -30,7 +30,7 @@ export type InventoryEntry = {
   name: string;
   spec: string | null;
   material: string | null;
-  /** The owner's chosen picture, or null: Bindex decides (`itemDrawing`). */
+  /** The owner's chosen picture, or null: bindex decides (`itemDrawing`). */
   pictureChoice: PictureChoice | null;
   quantity: number;
   /** The item's own minimum. */
@@ -53,7 +53,7 @@ export function morePlaces(entry: Pick<InventoryEntry, "placeCount">): number {
   return Math.max(0, (entry.placeCount ?? 1) - 1);
 }
 
-/** Whether this entry shows a picture: the owner's choice, else what Bindex decides. */
+/** Whether this entry shows a picture: the owner's choice, else what bindex decides. */
 export function hasPicture(
   entry: Pick<
     InventoryEntry,

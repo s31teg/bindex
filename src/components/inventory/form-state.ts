@@ -25,11 +25,11 @@ export const FORM_FIELDS = [
   "productName",
   "productCode",
   "packQty",
-  /** From Put away's "Add it to Bindex": the packet's barcode, remembered for the new item when it is saved. */
+  /** From Put away's "Add it to bindex": the packet's barcode, remembered for the new item when it is saved. */
   "barcode",
   /**
    * The picture the owner chose (design-spec amendment 48): "" when the picture
-   * was not touched in this visit (what is stored stays), "automatic" for Bindex
+   * was not touched in this visit (what is stored stays), "automatic" for bindex
    * decides, otherwise the choice as JSON. See `encodeFormPicture`.
    */
   "picture",

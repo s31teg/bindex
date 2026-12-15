@@ -407,7 +407,7 @@ describe("the documents agree with the code", () => {
       "src/components/places/put-here.tsx",
     ]) {
       const text = read(page);
-      expect(text, page).not.toContain("Bindex reads the packaging");
+      expect(text, page).not.toContain("bindex reads the packaging");
       expect(text, page).not.toContain("is read for you to check");
     }
     expect(read("src/app/(app)/add/page.tsx")).toContain("isVisionEnabled()");
@@ -417,7 +417,7 @@ describe("the documents agree with the code", () => {
     // The README does not say a photo is read without saying the key it needs.
     const readme = read("README.md");
     expect(readme).toContain(
-      "With an Anthropic key Bindex reads the name, size, pack size and product code",
+      "With an Anthropic key bindex reads the name, size, pack size and product code",
     );
     expect(readme).toContain("Without an Anthropic key photos are not read");
   });
@@ -447,7 +447,7 @@ describe("the documents agree with the code", () => {
       "Print character test",
       "Cancel queued labels",
       "Install or verify",
-      "Remove Bindex formats",
+      "Remove bindex formats",
       "Apply to printer",
       "Test connection",
       "Offsets and fine tuning",
@@ -1437,8 +1437,8 @@ describe("what the first Docker run changed: printer addresses, health and who m
 
   it("tells a Docker user which printer address to enter", () => {
     expect(printing).toContain("127.0.0.1");
-    expect(printing).toContain("the Bindex container itself");
-    expect(printing).toContain("the Bindex image has no ping");
+    expect(printing).toContain("the bindex container itself");
+    expect(printing).toContain("the bindex image has no ping");
     // The message for this machine's own address says the same thing.
     expect(read("src/server/printing/zebra-client.ts")).toContain(
       "is this machine itself",
@@ -1559,7 +1559,7 @@ describe("the scanner: what the documents say is what the code does", () => {
       "tap it after a moment, or take it out of the picture for 4 seconds and bring it back",
     );
     expect(readme).toContain(
-      "In Take out, a Bindex label, or a product code or remembered barcode that exactly one part carries, opens a sheet that asks how many (it starts at 1); nothing is taken until you press Take out.",
+      "In Take out, a bindex label, or a product code or remembered barcode that exactly one part carries, opens a sheet that asks how many (it starts at 1); nothing is taken until you press Take out.",
     );
     expect(readme).not.toContain("is taken without a press");
     expect(readme).not.toContain("a second and a half");
@@ -1710,7 +1710,7 @@ describe("running behind a sign-in proxy: what the documents say", () => {
   it("says in the browser section that an open page shows Sign in again", () => {
     expect(mcp).toContain('"Sign in again"');
     expect(deployment).toContain('"Sign in again"');
-    expect(deployment).toContain('"Bindex was updated"');
+    expect(deployment).toContain('"bindex was updated"');
   });
 });
 
@@ -1776,10 +1776,10 @@ describe("pictures of parts: what the documents say is what the code does", () =
   });
 
   it("says what is drawn, from what, that no supplier file is used, and that an unknown part gets none", () => {
-    expect(section).toContain("drawn by Bindex itself");
+    expect(section).toContain("drawn by bindex itself");
     expect(section).toContain("dimensions the standards publish");
     expect(section).toContain("No supplier's CAD file or picture is used");
-    expect(section).toContain("A part Bindex cannot recognise gets no picture");
+    expect(section).toContain("A part bindex cannot recognise gets no picture");
     // The two parts that the owner's answers now draw, and the lock nut that stays undrawn.
     expect(section).toContain(
       'A "Self Tapping Screw" whose name does not say the head is drawn with a button head',
@@ -1930,7 +1930,7 @@ describe("turning sign-in off: what the documents say is what the code does", ()
     );
     expect(when).toContain("not on every request afterwards");
     expect(when).toContain(
-      "What the home-network kind does not protect against: every device and program that can reach Bindex's port",
+      "What the home-network kind does not protect against: every device and program that can reach bindex's port",
     );
     expect(when).toContain("A proxy other than Cloudflare adds no `Cf-Ray`");
   });
@@ -2034,7 +2034,7 @@ describe("turning sign-in off: what the documents say is what the code does", ()
       "Sign-in always needed (BINDEX_SIGN_IN is set).",
       "Sign-in is needed: the setting could not be read.",
       "Sign-in was turned off, but the Cloudflare Access settings have changed since, so it is needed.",
-      "for a home network. Anything that can reach Bindex gets in without a password at:",
+      "for a home network. Anything that can reach bindex gets in without a password at:",
       "A valid Access token gets in without a password at:",
     ]) {
       expect(source, `code: ${line}`).toContain(line);
@@ -2143,7 +2143,7 @@ describe("loose contents (design-spec amendment 42)", () => {
     expect(readme).toContain("Loose contents are never counted");
   });
 
-  it("lists Read the photo among what Bindex sends out, in SECURITY.md", () => {
+  it("lists Read the photo among what bindex sends out, in SECURITY.md", () => {
     const security = read("SECURITY.md");
     expect(security).toContain("press Read the photo on a place");
     expect(security).toContain("The Anthropic API");
@@ -2292,7 +2292,7 @@ describe("Put away is in the documents (design-spec amendment 45)", () => {
 
   it("has amendment 45 after amendment 44, with recipe 7.37 and the edits of 7.4, 7.24 and the display row", () => {
     expect(spec).toMatch(
-      /^45\. \*\*Put away: a fourth scan mode for stock coming in, barcodes an item remembers, where it goes in large type, one press that adds what arrived, and a label line that says only what Bindex recorded\.\*\*/m,
+      /^45\. \*\*Put away: a fourth scan mode for stock coming in, barcodes an item remembers, where it goes in large type, one press that adds what arrived, and a label line that says only what bindex recorded\.\*\*/m,
     );
     expect(spec.indexOf("\n45. **Put away")).toBeGreaterThan(
       spec.indexOf("\n44. **Storage boxes and bags"),
@@ -2368,7 +2368,7 @@ describe("Put away is in the documents (design-spec amendment 45)", () => {
     expect(api).toContain("`barcode`");
     expect(api).toContain('match: "barcode"');
     const mcp = read("docs/mcp.md");
-    expect(mcp).toContain("Bindex never looks a barcode up anywhere");
+    expect(mcp).toContain("bindex never looks a barcode up anywhere");
     // The one-line summary of search_parts in Settings, API & MCP, and the README's table, name it.
     const tools = read("src/app/(app)/settings/api/mcp-tools.ts");
     expect(tools).toContain("short code, product code or a remembered barcode");
@@ -2383,7 +2383,7 @@ describe("Put away is in the documents (design-spec amendment 45)", () => {
     );
     expect(readme).toContain("Print is a button; nothing prints by itself.");
     expect(readme).toContain(
-      "Bindex never sends a barcode anywhere to find out what it is.",
+      "bindex never sends a barcode anywhere to find out what it is.",
     );
     const section = readme.indexOf("### Putting a delivery away");
     expect(section).toBeGreaterThan(
@@ -2499,7 +2499,7 @@ describe("The default minimum is in the documents (design-spec amendment 47)", (
 
 describe("the test label follows the roll (design-spec amendment 49)", () => {
   const POINTER =
-    "Bindex prints only 35 × 15 mm labels. The switch for 50 × 40 mm labels is in Label settings, under Label sizes.";
+    "bindex prints only 35 × 15 mm labels. The switch for 50 × 40 mm labels is in Label settings, under Label sizes.";
   const SMALL_LINE =
     "Workshop Zebra has the 35 × 15 mm roll in, so the test label and the character test print at 35 × 15 mm.";
   const FINE_TUNING_LINE =
@@ -2577,7 +2577,7 @@ describe("Choosing a part's picture is in the documents (design-spec amendment 4
 
   it("has amendment 48 after amendment 47 (and after 46 when it is there), and recipe 7.40 before section 8", () => {
     expect(spec).toMatch(
-      /^48\. \*\*Choosing a part's picture, and a spec Bindex offers to correct\./m,
+      /^48\. \*\*Choosing a part's picture, and a spec bindex offers to correct\./m,
     );
     const at48 = spec.indexOf("\n48. **Choosing a part's picture");
     expect(at48).toBeGreaterThan(spec.indexOf("\n47. **A default minimum"));
@@ -2744,8 +2744,8 @@ describe("Choosing a part's picture is in the documents (design-spec amendment 4
       readme.indexOf("## Labels and the printer"),
     );
     expect(section).toContain("**Choosing a picture.**");
-    expect(section).toContain("A part Bindex cannot recognise gets no picture");
-    expect(section).toContain("**Let Bindex decide**");
+    expect(section).toContain("A part bindex cannot recognise gets no picture");
+    expect(section).toContain("**Let bindex decide**");
     expect(readme).toContain("add-phone.png");
   });
 
@@ -2761,7 +2761,7 @@ describe("Choosing a part's picture is in the documents (design-spec amendment 4
       "Did you mean:",
       "Choose picture",
       "Show no picture",
-      "Let Bindex decide",
+      "Let bindex decide",
       "Nearest to the name: Heat-set insert.",
       "Enter a number from 2 to 25.",
     ]) {

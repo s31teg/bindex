@@ -661,7 +661,7 @@ describe("the sentences that follow a lookup", () => {
       `tap it after a moment, or take it out of the picture for \${AWAY_SECONDS} seconds and bring it back`,
       "in the square. Move closer so that one is in the square, or tap the one you want.",
       "is outside the square. Move it into the square, or tap it.",
-      "Point at a Bindex label",
+      "Point at a bindex label",
     ]) {
       expect(markers, sentence).toContain(sentence);
     }
@@ -676,7 +676,7 @@ describe("the sentences that follow a lookup", () => {
       for (const sentence of [
         "in the square. Move closer so that one is in the square, or tap the one you want.",
         "is outside the square. Move it into the square, or tap it.",
-        "Point at a Bindex label",
+        "Point at a bindex label",
       ]) {
         expect(page, sentence).toContain(sentence);
       }
@@ -804,7 +804,7 @@ describe("the four modes and a remembered barcode are in the documents", () => {
 
   it("has the Put away caption in markers.ts, the spec and the screens", () => {
     const caption = captionFor([], { mode: "put" });
-    expect(caption).toBe("Point at a packet's barcode or a Bindex label");
+    expect(caption).toBe("Point at a packet's barcode or a bindex label");
     expect(read("src/components/scan/markers.ts")).toContain(caption);
     expect(spec).toContain(caption);
     expect(screens).toContain(caption);

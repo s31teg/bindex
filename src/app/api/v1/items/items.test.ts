@@ -621,7 +621,7 @@ describe("a chosen picture", () => {
     expect(answer.body.error.details.issues[0]).toMatchObject({
       path: "pictureChoice.drawing.length",
       message:
-        "3.2 is not a length Bindex draws for this picture; the nearest it draws is 3.",
+        "3.2 is not a length bindex draws for this picture; the nearest it draws is 3.",
     });
   });
 

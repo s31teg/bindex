@@ -106,12 +106,12 @@ describe("rememberBarcode", () => {
       [
         `${"A".repeat(64)}1`,
         "long",
-        "Bindex keeps barcodes of up to 64 characters.",
+        "bindex keeps barcodes of up to 64 characters.",
       ],
       [
         "7K2Q9X",
         "label",
-        "That reads as a Bindex code, so a scan would take it for a label. Bindex cannot remember it as a barcode.",
+        "That reads as a bindex code, so a scan would take it for a label. bindex cannot remember it as a barcode.",
       ],
       [
         "https://shop.example.com/p/1",

@@ -163,7 +163,7 @@ test("after a take the green pop-up rises above the caption, a lookup that is lo
   abortLookups = true;
   await expect(markerOf(page, "SCANR1")).toBeHidden({ timeout: 10_000 });
   const error = page.locator('[role="alert"] > div.bg-inverse').filter({
-    hasText: "Could not reach Bindex. Check the connection and try again.",
+    hasText: "Could not reach bindex. Check the connection and try again.",
   });
   await expect(error).toBeVisible({ timeout: 20_000 });
   const errorBox = await error.boundingBox();

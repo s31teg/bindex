@@ -190,13 +190,13 @@ type Found =
       kind: "item";
       itemId: string;
       /**
-       * Whether the text is the item's identity: a Bindex code, or a store
+       * Whether the text is the item's identity: a bindex code, or a store
        * code or a remembered barcode that exactly one item carries. A text that
        * only resembles one item (its name, its size, a shop address that holds
        * its name) is not.
        */
       exact: boolean;
-      /** How the text found it: a Bindex label, a store code, a remembered barcode, or only its name. */
+      /** How the text found it: a bindex label, a store code, a remembered barcode, or only its name. */
       via: FoundBy["by"];
       /** The item as a search found it, for a text that is not its identity. */
       summary: ItemSummary | null;
@@ -213,11 +213,11 @@ type Found =
   | { kind: "unknown-label"; code: string };
 
 /**
- * A Bindex label (its link, in any case and on any host, or a bare six-character
+ * A bindex label (its link, in any case and on any host, or a bare six-character
  * code) finds an item or a place. Anything else, such as a shop barcode or a
  * product code, searches the inventory; a code that more than one item carries
  * is never resolved to one of them. A find is `exact` only for an identity (a
- * Bindex code, a store code or a remembered barcode that exactly one item
+ * bindex code, a store code or a remembered barcode that exactly one item
  * carries); one item that merely matches the text is found but not exact, and
  * Take out never takes it by itself.
  */
@@ -287,7 +287,7 @@ async function resolveText(db: Database, text: string): Promise<Found> {
       summary: first,
     };
   }
-  // Looks like a Bindex code (typed, or read from a label) and matches nothing at all.
+  // Looks like a bindex code (typed, or read from a label) and matches nothing at all.
   if (code && found.items.length === 0) return { kind: "unknown-label", code };
   return {
     kind: "matches",
@@ -507,7 +507,7 @@ async function putLookup(
         total: found.total,
       };
     case "unknown-label":
-      // A label link nothing carries is "Label not found". A bare code that reads as a Bindex code is a
+      // A label link nothing carries is "Label not found". A bare code that reads as a bindex code is a
       // packet's own code, perhaps: it cannot be remembered, so the sheet offers its search only.
       if (LABEL_LINK.test(text.trim())) return found;
       return {
@@ -810,7 +810,7 @@ export async function pairHandler(
 }
 
 /**
- * Bindex waits for an item's label to pair a barcode with. An item's own label
+ * bindex waits for an item's label to pair a barcode with. An item's own label
  * pairs it. A place's label only narrows the choice: the items kept there are
  * listed, one included, and the owner chooses (a choice goes to `pairHandler`).
  * Nothing is remembered by any other answer.

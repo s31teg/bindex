@@ -165,7 +165,7 @@ function modelXml(mesh, name) {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">',
     `<metadata name="Title">${escapeXml(name)}</metadata>`,
-    '<metadata name="Application">Bindex scoop insert generator</metadata>',
+    '<metadata name="Application">bindex scoop insert generator</metadata>',
     "<resources>",
     `<object id="1" type="model" name="${escapeXml(name)}">`,
     "<mesh>",

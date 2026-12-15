@@ -1,5 +1,5 @@
 /**
- * The words Bindex reads in a part's name: the lists and the small functions
+ * The words bindex reads in a part's name: the lists and the small functions
  * that `partDrawing` (the pictures of parts) is built on, and that the part
  * reader shares. Moved here unchanged from `@/lib/part-picture/drawing`, so
  * that there is one vocabulary; the golden file of

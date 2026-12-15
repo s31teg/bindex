@@ -39,7 +39,7 @@ export type WhichItemSheetProps = {
   error: string | null;
   /** A row was chosen. */
   onChoose: (item: ScanItem) => void;
-  /** "Scan its Bindex label": the wait of 11.6. */
+  /** "Scan its bindex label": the wait of 11.6. */
   onScanLabel: () => void;
   onClose: () => void;
 };
@@ -163,8 +163,8 @@ function FindItem({
 
 /**
  * M32, "Which item is this?": for a barcode nothing carries, the items whose
- * photos show it, loose matches, a search, "Scan its Bindex label" and "Add it
- * to Bindex". In its place variant (after a place's label) only the items kept
+ * photos show it, loose matches, a search, "Scan its bindex label" and "Add it
+ * to bindex". In its place variant (after a place's label) only the items kept
  * there. Nothing here is "the" action, so there is no primary: choosing a row
  * remembers the barcode at once, with Undo in the sheet that opens.
  */
@@ -233,17 +233,17 @@ export function WhichItemSheet({
         {unknown?.rememberable && (
           <>
             <Button size="lg" block icon={ScanLine} onClick={onScanLabel}>
-              Scan its Bindex label
+              Scan its bindex label
             </Button>
             <div className="flex flex-col gap-2">
-              <p className="type-small m-0 text-muted">Not in Bindex yet?</p>
+              <p className="type-small m-0 text-muted">Not in bindex yet?</p>
               <Button
                 size="lg"
                 block
                 icon={Plus}
                 href={addItemHref(unknown.text)}
               >
-                Add it to Bindex
+                Add it to bindex
               </Button>
               <div>
                 <Button variant="ghost" href={addByHandHref(unknown.text)}>

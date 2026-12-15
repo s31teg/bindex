@@ -295,7 +295,7 @@ describe("sign-in off: handlers", () => {
       ).catch((e) => e);
       expect(error.details.issues[0].path).toBe("addresses");
       expect(error.message).toMatch(
-        /^This page came through Cloudflare, and Bindex is not set up/,
+        /^This page came through Cloudflare, and bindex is not set up/,
       );
       expect(await getSetting(t.db, "signInOff")).toBeUndefined();
     });

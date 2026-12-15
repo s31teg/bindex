@@ -1,5 +1,5 @@
 /**
- * Bindex admin command-line tool.
+ * bindex admin command-line tool.
  *
  * Bundled by `npm run build:scripts` to dist/cli.cjs, so it runs in the
  * production image next to the app:

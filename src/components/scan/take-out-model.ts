@@ -51,7 +51,7 @@ export const NONE: TakeStatus = { kind: "none", text: "", of: "none" };
 
 export const TAKING_WORD = "Taking out…";
 export const LOCKED_TAKE_LINE =
-  "Kept as it was until Bindex answers, so it is not taken twice.";
+  "Kept as it was until bindex answers, so it is not taken twice.";
 export const ALREADY_BACK =
   "It was already put back. Scan the label again to see how many are left.";
 
@@ -367,9 +367,9 @@ export function takeFailureText(
   kind: "unknown" | "silent" | "thrown",
   message?: string,
 ): string {
-  if (kind === "silent") return `No answer from Bindex. ${TRY_AGAIN}`;
-  if (kind === "thrown") return `Could not reach Bindex. ${TRY_AGAIN}`;
-  return `${message ?? "Bindex could not take it."} ${TRY_AGAIN}`;
+  if (kind === "silent") return `No answer from bindex. ${TRY_AGAIN}`;
+  if (kind === "thrown") return `Could not reach bindex. ${TRY_AGAIN}`;
+  return `${message ?? "bindex could not take it."} ${TRY_AGAIN}`;
 }
 
 /**
@@ -411,7 +411,7 @@ export const isAlreadyUndone = (
   error.code === "conflict" && error.details?.movementId === movementId;
 
 export const undoFailureText = (kind: "silent" | "thrown"): string =>
-  `${kind === "silent" ? "No answer from Bindex" : "Could not reach Bindex"}. It may or may not have been put back. Scan the label again to see how many are left.`;
+  `${kind === "silent" ? "No answer from bindex" : "Could not reach bindex"}. It may or may not have been put back. Scan the label again to see how many are left.`;
 
 /** A pop-up as the shared toast takes it. */
 export type TakeToast = {

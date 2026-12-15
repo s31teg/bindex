@@ -49,7 +49,7 @@ import { choosePlace, toast } from "./support/ui";
  * the item goes, how many are there and whether it needs a label; one press of
  * Add writes one receive. Every item, place and barcode of a test is made for
  * that test (section 21, L5). The owner's own path (an unknown packet, "Which
- * item is this?", "Scan its Bindex label") is flow 97's learn spec.
+ * item is this?", "Scan its bindex label") is flow 97's learn spec.
  */
 
 test.beforeEach(async ({ page }) => {
@@ -272,7 +272,7 @@ for (const [width, height] of [
       spec: "M4",
       tags: [world.id],
     });
-    // An archived item is found by its Bindex label, not by a barcode (search leaves archived items out).
+    // An archived item is found by its bindex label, not by a barcode (search leaves archived items out).
     await app.api.post(`/api/v1/items/${archived.id}/archive`);
 
     const inView = async (state: string) => {
@@ -781,21 +781,21 @@ test("a part that is not bagged: a label that was sent says so and Add closes at
   // A tool: stepped by one, no help line, and no label was ever sent.
   await typeCodeEnter(page, toolCode);
   await expect(
-    sheet.getByText("Bindex has no record of a label for it."),
+    sheet.getByText("bindex has no record of a label for it."),
   ).toBeVisible();
   await expect(sheet.getByRole("button", { name: "One more" })).toBeVisible();
   await expect(sheet.getByText(/A (pack|bag) (is|holds)/)).toHaveCount(0);
   await sheet.getByRole("button", { name: "Print label", exact: true }).click();
   await expect(sheet.getByText(/^Label sent to Workshop Zebra/)).toBeVisible();
   expect(await copiesSent()).toBe(1);
-  // The line is drawn again from what Bindex recorded: it no longer says there is no record, and offers Print again.
+  // The line is drawn again from what bindex recorded: it no longer says there is no record, and offers Print again.
   await expect(
     sheet.getByText(
       /^Label sent \d{1,2} [A-Z][a-z]{2} \d{4}\. Print another only if it is missing\.$/,
     ),
   ).toBeVisible();
   await expect(
-    sheet.getByText("Bindex has no record of a label for it."),
+    sheet.getByText("bindex has no record of a label for it."),
   ).toHaveCount(0);
   await expect(
     sheet.getByRole("button", { name: "Print again" }),
@@ -1241,13 +1241,13 @@ test("no answer: the put-away request is lost after the server has it; the contr
   await expect(
     alertIn(
       sheet,
-      /^(No answer from Bindex|Could not reach Bindex)\. It may or may not have been added\. Press Add again: within two minutes it is not added twice\./,
+      /^(No answer from bindex|Could not reach bindex)\. It may or may not have been added\. Press Add again: within two minutes it is not added twice\./,
     ),
   ).toBeVisible();
   // The controls are kept as they were, and the sheet says why.
   await expect(
     sheet.getByText(
-      "Kept as it was until Bindex answers, so it is not added twice.",
+      "Kept as it was until bindex answers, so it is not added twice.",
     ),
   ).toBeVisible();
   await expect(
@@ -1753,7 +1753,7 @@ test("a tool whose print fails: the line says its label is waiting in Labels and
   const sheet = putSheet(page);
   await settled(sheet);
   await expect(
-    sheet.getByText("Bindex has no record of a label for it."),
+    sheet.getByText("bindex has no record of a label for it."),
   ).toBeVisible();
   await fakePrinter.setMode("refuse");
   try {
@@ -1767,7 +1767,7 @@ test("a tool whose print fails: the line says its label is waiting in Labels and
       sheet.getByText("Its label is waiting in Labels and has not been sent."),
     ).toBeVisible();
     await expect(
-      sheet.getByText("Bindex has no record of a label for it."),
+      sheet.getByText("bindex has no record of a label for it."),
     ).toHaveCount(0);
     // Nothing on the sheet makes a second job for it.
     await expect(sheet.getByRole("button", { name: /^Print/ })).toHaveCount(0);
@@ -1947,7 +1947,7 @@ test("the owner leaves the sheet by its link and comes back: the quantity, the c
   // The label line: a label is sent elsewhere meanwhile, so Print label no longer stands.
   await typeCode(page, toolCode);
   await expect(
-    sheet.getByText("Bindex has no record of a label for it."),
+    sheet.getByText("bindex has no record of a label for it."),
   ).toBeVisible();
   await sheet.getByRole("link", { name: `Open ${tool.name}` }).click();
   await expect(page).toHaveURL(new RegExp(`/i/${tool.code}`));
@@ -1963,7 +1963,7 @@ test("the owner leaves the sheet by its link and comes back: the quantity, the c
     ),
   ).toBeVisible();
   await expect(
-    sheet.getByText("Bindex has no record of a label for it."),
+    sheet.getByText("bindex has no record of a label for it."),
   ).toHaveCount(0);
   await expect(
     sheet.getByRole("button", { name: "Print label", exact: true }),

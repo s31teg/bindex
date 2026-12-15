@@ -160,7 +160,7 @@ export const CAPTION_TYPED = "Typed";
 
 export const photoSheetTitle = (name: string) => `Photo of ${name}`;
 export const photoSheetDescription = (date: string) =>
-  `Added ${date}. Only people signed in to Bindex, or holding an API token, can see it.`;
+  `Added ${date}. Only people signed in to bindex, or holding an API token, can see it.`;
 export const photoAlt = (name: string, date: string) =>
   `Photo of ${name}, added ${date}`;
 export const removePhotoTitle = (name: string) =>

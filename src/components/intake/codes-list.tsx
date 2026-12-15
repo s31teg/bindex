@@ -4,7 +4,7 @@ import { type DecodedCode, describeCode } from "./snapshot";
 
 /** What sits under the list when it offers ticks (design-spec amendment 45, M3). */
 export const TICKS_NOTE =
-  "Ticked barcodes are remembered for the new item, so a scan of its packet finds it. A shop's own code, such as a Code 128, is offered unticked because it often changes with each delivery: tick it to remember it. Bindex never looks a barcode up anywhere.";
+  "Ticked barcodes are remembered for the new item, so a scan of its packet finds it. A shop's own code, such as a Code 128, is offered unticked because it often changes with each delivery: tick it to remember it. bindex never looks a barcode up anywhere.";
 
 export type CodesListProps = {
   codes: readonly DecodedCode[];
@@ -44,7 +44,7 @@ function Remember({
 /**
  * Barcodes and QR codes the server decoded from the photos, in words, so the
  * owner sees what was found even when nothing else could be read. A QR web
- * address or a Bindex label gets no tick: it is not a barcode.
+ * address or a bindex label gets no tick: it is not a barcode.
  */
 export function CodesList({
   codes,

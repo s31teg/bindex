@@ -20,7 +20,7 @@ import { classify, pickCandidates } from "./sighting";
  *
  * 1. What is decided is what is drawn. The candidates are the codes whose last
  *    sighting was in the square and that still count (rule 2), not the
- *    current reading alone. A Bindex label counts before any other kind of
+ *    current reading alone. A bindex label counts before any other kind of
  *    code. Exactly one candidate is "found" (the only one that can be taken by
  *    itself); every other marker has the role its own last sighting gives it.
  * 2. A code that was last seen in the square and then is not read is probably

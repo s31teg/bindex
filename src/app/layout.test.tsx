@@ -10,10 +10,10 @@ vi.mock("./globals.css", () => ({}));
 const { metadata, viewport } = await import("./layout");
 
 describe("root layout metadata", () => {
-  it("installs on iOS as a standalone app named Bindex", () => {
+  it("installs on iOS as a standalone app named bindex", () => {
     const web = metadata.appleWebApp;
     expect(web && typeof web === "object" && web.capable).toBe(true);
-    expect(web && typeof web === "object" && web.title).toBe("Bindex");
+    expect(web && typeof web === "object" && web.title).toBe("bindex");
   });
 
   it("uses the default status bar, not black-translucent", () => {

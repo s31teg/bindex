@@ -497,7 +497,7 @@ describe("testConnection", () => {
     expect(result).toMatchObject({ ok: true, dpmm: 8, dpmmChanged: false });
   });
 
-  it("does not adopt a resolution Bindex cannot print at, and says so", async () => {
+  it("does not adopt a resolution bindex cannot print at, and says so", async () => {
     const zebra = await fake({ state: { dpmm: 24 } });
     const printer = await printerFor(zebra, { dpmm: 8 });
     const result = await testConnection(t.db, printer.id);
@@ -826,7 +826,7 @@ describe("removeFormats", () => {
     "R:BXP1A.ZPL": "^XA^XZ",
   };
 
-  it("removes Bindex's formats and leaves other people's files alone", async () => {
+  it("removes bindex's formats and leaves other people's files alone", async () => {
     const zebra = await fake({ state: { files: foreign } });
     const printer = await printerFor(zebra);
     await installFormats(t.db, printer.id);
@@ -1470,7 +1470,7 @@ describe("the stored formats of the 50 × 40 mm label", () => {
     ]);
   });
 
-  it("Remove Bindex formats removes BXW files too, and they are not 'other' files", async () => {
+  it("Remove bindex formats removes BXW files too, and they are not 'other' files", async () => {
     await setLargeLabels(t.db, true);
     const zebra = await fake({
       state: {

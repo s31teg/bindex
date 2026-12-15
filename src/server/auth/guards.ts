@@ -158,7 +158,7 @@ function isSameOrigin(request: Request): boolean {
 }
 
 /**
- * While sign-in is off, every browser that opens Bindex holds a session, so a
+ * While sign-in is off, every browser that opens bindex holds a session, so a
  * browser session may not use the admin and session-only endpoints (settings,
  * printers, tokens): they need an API token. The same while the setting is
  * mismatched (sessions from the off period may still be alive), and a setting

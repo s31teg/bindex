@@ -82,7 +82,7 @@ describe("the starter parts", () => {
     ]);
   });
 
-  it("takes each title from the picture's own name, except the sized washer's, which Bindex reads as nothing", () => {
+  it("takes each title from the picture's own name, except the sized washer's, which bindex reads as nothing", () => {
     for (const part of drawn) {
       const type = part.picture?.type as PictureType;
       if (type === "washerdim") {
@@ -224,7 +224,7 @@ describe("the starter parts", () => {
     expect(others[1]?.names).toEqual(["Ring crimp terminal"]);
   });
 
-  it("writes the ring crimp terminal's sizes in a form Bindex reads: for every stud, the kind crimp terminal, the ring type and that stud", () => {
+  it("writes the ring crimp terminal's sizes in a form bindex reads: for every stud, the kind crimp terminal, the ring type and that stud", () => {
     const crimp = others[1];
     const labels = (crimp?.sizes as PlainSize[]).map((s) => s.label);
     expect([...labels].sort()).toEqual([...CRIMP_STUDS].sort());
@@ -235,7 +235,7 @@ describe("the starter parts", () => {
     }
   });
 
-  it("writes the ferrule labels in a form Bindex reads exactly as it reads '<n> mm\u00b2'", () => {
+  it("writes the ferrule labels in a form bindex reads exactly as it reads '<n> mm\u00b2'", () => {
     for (const n of FERRULE_ROWS) {
       const plain = readPart({ name: "Ferrule", spec: `${n} mm2` });
       const superscript = readPart({ name: "Ferrule", spec: `${n} mm\u00b2` });
@@ -252,12 +252,12 @@ describe("the starter parts", () => {
   it("says where the sizes came from, with the first seven characters of the engine commit when it is given", () => {
     for (const part of parts) {
       expect(part.sources).toBe(
-        "From Bindex's own drawing tables and everyday sizes (engine 8e51d95).",
+        "From bindex's own drawing tables and everyday sizes (engine 8e51d95).",
       );
     }
     for (const part of starterParts()) {
       expect(part.sources).toBe(
-        "From Bindex's own drawing tables and everyday sizes.",
+        "From bindex's own drawing tables and everyday sizes.",
       );
     }
     expect(starterParts().map((p) => p.title)).toEqual(
@@ -366,7 +366,7 @@ describe("the starter parts", () => {
     expect(files).toBe(1188);
   });
 
-  it("are read by Bindex as their own kind, and draw their own picture with their first size", () => {
+  it("are read by bindex as their own kind, and draw their own picture with their first size", () => {
     for (const part of drawn) {
       const type = part.picture?.type as PictureType;
       const first = (part.sizes as DrawnSize[])[0] as DrawnSize;

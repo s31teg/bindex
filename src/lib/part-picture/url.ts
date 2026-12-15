@@ -442,7 +442,7 @@ export function parsePictureQuery(query: RawPictureQuery): PictureQueryResult {
   const thread = single(query.thread);
   if (params.thread) {
     if (!isThreadSize(thread)) {
-      return fail("thread", "The thread is not one that Bindex draws.");
+      return fail("thread", "The thread is not one that bindex draws.");
     }
   } else if (query.thread !== undefined) {
     return fail("thread", `A ${type} has no thread.`);

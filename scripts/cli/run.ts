@@ -26,7 +26,7 @@ export type CliContext = {
   >;
 };
 
-export const USAGE = `Bindex admin tool
+export const USAGE = `bindex admin tool
 
 Usage: node dist/cli.cjs <command> [options]
 

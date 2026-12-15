@@ -17,7 +17,7 @@ export type FormState = {
   labelQty: number | null;
   locationId: string;
   /**
-   * The picture the owner chose (design-spec amendment 48); null lets Bindex
+   * The picture the owner chose (design-spec amendment 48); null lets bindex
    * decide. It is kept while the kind is Tool and only the draft is sent null,
    * so switching back to Part brings the choice back.
    */

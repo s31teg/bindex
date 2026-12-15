@@ -301,7 +301,7 @@ test("sign-in off: the switch, who gets in, what still asks, and on again", asyn
     strangerPage.getByRole("heading", { name: "Sign in" }),
   ).toBeVisible();
   await expect(
-    strangerPage.getByText("Sign-in is off for this Bindex"),
+    strangerPage.getByText("Sign-in is off for this bindex"),
   ).toHaveCount(0);
   expect((await stranger.cookies()).map((c) => c.name)).not.toContain(
     "bindex_session",
@@ -398,7 +398,7 @@ test("sign-in off: the switch, who gets in, what still asks, and on again", asyn
   ).toBeVisible();
   await cloudKnown.close();
 
-  // 8. A stock check does not start from a link opened outside Bindex.
+  // 8. A stock check does not start from a link opened outside bindex.
   const checks = () =>
     withDatabase(async (client) =>
       Number(

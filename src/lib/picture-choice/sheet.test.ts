@@ -506,7 +506,7 @@ describe("startingValues and sheetGuide", () => {
     });
   });
 
-  it("with M2×4×3.2 it opens at M2, 4, 3, brass: Bindex's own drawing", () => {
+  it("with M2×4×3.2 it opens at M2, 4, 3, brass: bindex's own drawing", () => {
     expect(start("insert", "Heat-set insert", "M2×4×3.2", "Brass")).toEqual({
       thread: "M2",
       outerDiameter: "4",
@@ -733,7 +733,7 @@ describe("startingValues and sheetGuide", () => {
   describe("sheetGuide", () => {
     const drawing = (d: Partial<PictureDrawing> & { type: PictureType }) =>
       d as PictureDrawing;
-    it("is the chosen drawing, else Bindex's own, else the first suggestion's, else null", () => {
+    it("is the chosen drawing, else bindex's own, else the first suggestion's, else null", () => {
       const chosen: PictureChoice = {
         source: "drawing",
         drawing: SAMPLE_DRAWINGS.dowel,
@@ -801,7 +801,7 @@ describe("markedRow", () => {
     ).toEqual({ type: "nut", why: "shown" });
   });
 
-  it("marks nothing for a name Bindex does not read, a blank name or a tool", () => {
+  it("marks nothing for a name bindex does not read, a blank name or a tool", () => {
     expect(markedRow(typed("Coupling nut", "M4", "Steel"), null)).toBeNull();
     expect(markedRow(typed("", "M3×5×4", "Brass"), null)).toBeNull();
     expect(

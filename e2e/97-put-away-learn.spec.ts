@@ -42,7 +42,7 @@ import { expect, test } from "./support/test";
 import { choosePlace, toast } from "./support/ui";
 
 /**
- * Flow 97, the learning half: what Put away does with a barcode Bindex does not
+ * Flow 97, the learning half: what Put away does with a barcode bindex does not
  * know yet, on a phone (390 x 844) with typed codes and no camera. The first
  * test is the owner's own path (section 21, L7): "link a barcode from a package
  * to the bindex label so when more products come i can scan them to add and
@@ -53,7 +53,7 @@ test.beforeEach(async ({ page }) => {
   await withoutCamera(page);
 });
 
-test("the owner's path: a packet nothing knows, Which item is this?, Scan its Bindex label, Remembered, Add; the same packet opens the sheet that says where it goes; Look up finds the item by it", async ({
+test("the owner's path: a packet nothing knows, Which item is this?, Scan its bindex label, Remembered, Add; the same packet opens the sheet that says where it goes; Look up finds the item by it", async ({
   app,
   page,
 }) => {
@@ -70,17 +70,17 @@ test("the owner's path: a packet nothing knows, Which item is this?, Scan its Bi
   await settled(which);
   await expect(
     which.getByText(
-      `Bindex does not know the barcode ${packet} yet. Choose the item it belongs to, and Bindex will remember it.`,
+      `bindex does not know the barcode ${packet} yet. Choose the item it belongs to, and bindex will remember it.`,
     ),
   ).toBeVisible();
   expect((await barcodesOf(app.api, world.insert)).length).toBe(0);
 
-  // 2. "Scan its Bindex label": the sheet closes into a wait for the item's label.
-  await which.getByRole("button", { name: "Scan its Bindex label" }).click();
+  // 2. "Scan its bindex label": the sheet closes into a wait for the item's label.
+  await which.getByRole("button", { name: "Scan its bindex label" }).click();
   await expect(which).toBeHidden();
   await expect(
     page.getByText(
-      "Scan the Bindex label of the item, or of the place it lives in.",
+      "Scan the bindex label of the item, or of the place it lives in.",
     ),
   ).toBeVisible();
   await expect(
@@ -180,15 +180,15 @@ test("a place's label: it lists what is kept there, the owner chooses, and nothi
   await typeCode(page, packet);
   const which = whichItemSheet(page);
   await expect(which).toBeVisible();
-  await which.getByRole("button", { name: "Scan its Bindex label" }).click();
+  await which.getByRole("button", { name: "Scan its bindex label" }).click();
   await expect(which).toBeHidden();
 
-  // Something that is not a Bindex label keeps the wait.
+  // Something that is not a bindex label keeps the wait.
   await typeCodeEnter(page, "hello there");
   await expect(
     toast(
       page,
-      "That is not a Bindex label. Scan the item's label or its place's, or Cancel.",
+      "That is not a bindex label. Scan the item's label or its place's, or Cancel.",
     ),
   ).toBeVisible();
   // A code no part or place has keeps it too.
@@ -218,10 +218,10 @@ test("a place's label: it lists what is kept there, the owner chooses, and nothi
     ),
   ).toBeVisible();
   await expect(
-    which.getByRole("button", { name: "Scan its Bindex label" }),
+    which.getByRole("button", { name: "Scan its bindex label" }),
   ).toHaveCount(0);
   await expect(
-    which.getByRole("button", { name: "Add it to Bindex" }),
+    which.getByRole("button", { name: "Add it to bindex" }),
   ).toHaveCount(0);
   // Before the choice, no item carries the barcode.
   const none = await app.api.get<{ items: unknown[] }>(
@@ -249,7 +249,7 @@ test("a place's label: it lists what is kept there, the owner chooses, and nothi
   const other = ean13();
   await typeCodeEnter(page, other);
   await expect(which).toBeVisible();
-  await which.getByRole("button", { name: "Scan its Bindex label" }).click();
+  await which.getByRole("button", { name: "Scan its bindex label" }).click();
   await page.getByRole("button", { name: "Cancel scanning a label" }).click();
   await expect(
     page.getByRole("button", { name: "Cancel scanning a label" }),
@@ -305,7 +305,7 @@ test("a name search in Which item is this?: choose, Remembered, Undo forgets, ch
   await putStatus(sheet).getByRole("button", { name: "Undo" }).click();
   await expectGreenNote(
     putStatus(sheet),
-    `Bindex no longer pairs ${packet} with this item.`,
+    `bindex no longer pairs ${packet} with this item.`,
     { undo: false },
   );
   expect(await barcodesOf(app.api, nut)).toEqual([]);
@@ -349,7 +349,7 @@ test("a name search in Which item is this?: choose, Remembered, Undo forgets, ch
   ]);
 });
 
-test('"Bindex already pairs ..." is a plain line in ink: nothing just happened, so it is not the green note and has no Undo', async ({
+test('"bindex already pairs ..." is a plain line in ink: nothing just happened, so it is not the green note and has no Undo', async ({
   app,
   page,
 }) => {
@@ -376,7 +376,7 @@ test('"Bindex already pairs ..." is a plain line in ink: nothing just happened, 
   const sheet = putSheet(page);
   await expect(sheet).toBeVisible();
   await expect(putStatus(sheet)).toContainText(
-    `Bindex already pairs ${packet} with this item.`,
+    `bindex already pairs ${packet} with this item.`,
   );
   await expect(putStatus(sheet)).toHaveAttribute("role", "status");
   await expectNotGreen(putStatus(sheet));
@@ -438,7 +438,7 @@ for (const [width, height] of [
     // Undo forgets it, and what it says is in view too.
     await putStatus(sheet).getByRole("button", { name: "Undo" }).click();
     await expect(putStatus(sheet)).toContainText(
-      `Bindex no longer pairs ${packet} with this item.`,
+      `bindex no longer pairs ${packet} with this item.`,
     );
     await expectStatusInView(sheet, "after Undo of the pairing");
     expect(await barcodesOf(app.api, nut)).toEqual([]);
@@ -649,11 +649,11 @@ test("a barcode two items carry: Which one came in? lists them, choosing opens t
   const unknown = whichItemSheet(page);
   await expect(unknown).toBeVisible();
   await expect(
-    unknown.getByText(`Bindex does not know the barcode ${shared} yet.`),
+    unknown.getByText(`bindex does not know the barcode ${shared} yet.`),
   ).toBeVisible();
   await expect(unknown.getByText("In its photos")).toHaveCount(0);
   await expect(
-    unknown.getByRole("button", { name: "Scan its Bindex label" }),
+    unknown.getByRole("button", { name: "Scan its bindex label" }),
   ).toBeVisible();
 });
 
@@ -670,14 +670,14 @@ test("a bare six-character text nothing carries cannot be remembered: the sheet 
   await settled(which);
   await expect(
     which.getByText(
-      "No Bindex label has the code 123456. If it is printed on the packet, Bindex cannot remember it as a barcode, because it reads like a Bindex label code. Find the item to put it away.",
+      "No bindex label has the code 123456. If it is printed on the packet, bindex cannot remember it as a barcode, because it reads like a bindex label code. Find the item to put it away.",
     ),
   ).toBeVisible();
   await expect(
-    which.getByRole("button", { name: "Scan its Bindex label" }),
+    which.getByRole("button", { name: "Scan its bindex label" }),
   ).toHaveCount(0);
   await expect(
-    which.getByRole("button", { name: "Add it to Bindex" }),
+    which.getByRole("button", { name: "Add it to bindex" }),
   ).toHaveCount(0);
   await which.getByLabel("Find the item").fill(`Heat-set insert ${world.id}`);
   await which
@@ -771,7 +771,7 @@ test("a photo suggestion: the packet's number is in an item's packaging photo, s
   ]);
 });
 
-test("the Barcodes card: Add a barcode refuses a Bindex code and words, adds a number (Enter works), says already has, links the other item, and an archived item has Remove and no Add", async ({
+test("the Barcodes card: Add a barcode refuses a bindex code and words, adds a number (Enter works), says already has, links the other item, and an archived item has Remove and no Add", async ({
   app,
   page,
 }) => {
@@ -799,17 +799,17 @@ test("the Barcodes card: Add a barcode refuses a Bindex code and words, adds a n
   await expect(field).toBeFocused();
   await expect(
     card.getByText(
-      "Type the digits under the bars, or scan them with a hand-held reader. Bindex never looks a barcode up anywhere.",
+      "Type the digits under the bars, or scan them with a hand-held reader. bindex never looks a barcode up anywhere.",
     ),
   ).toBeVisible();
 
-  // A text that reads as a Bindex code is refused under the field, with its sentence; Enter adds.
+  // A text that reads as a bindex code is refused under the field, with its sentence; Enter adds.
   await field.fill("7K2Q9X");
   await field.press("Enter");
   await expect(
     alertIn(
       card,
-      "That reads as a Bindex code, so a scan would take it for a label. Bindex cannot remember it as a barcode.",
+      "That reads as a bindex code, so a scan would take it for a label. bindex cannot remember it as a barcode.",
     ),
   ).toBeVisible();
   await field.fill("heat insert");
@@ -903,7 +903,7 @@ test("the Barcodes card: Add a barcode refuses a Bindex code and words, adds a n
   ).toHaveCount(0);
 });
 
-test("Add it to Bindex and Add by hand instead carry the barcode: the page says so, the quantity is what arrived, a save goes back to Put away, and the same packet then opens the new item", async ({
+test("Add it to bindex and Add by hand instead carry the barcode: the page says so, the quantity is what arrived, a save goes back to Put away, and the same packet then opens the new item", async ({
   app,
   page,
 }) => {
@@ -920,9 +920,9 @@ test("Add it to Bindex and Add by hand instead carry the barcode: the page says 
   await typeCode(page, packet);
   const which = whichItemSheet(page);
   await expect(which).toBeVisible();
-  await expect(which.getByText("Not in Bindex yet?")).toBeVisible();
+  await expect(which.getByText("Not in bindex yet?")).toBeVisible();
   await expect(
-    which.getByRole("link", { name: "Add it to Bindex" }),
+    which.getByRole("link", { name: "Add it to bindex" }),
   ).toHaveAttribute("href", `/add?barcode=${packet}&back=scan`);
   const byHand = which.getByRole("link", { name: "Add by hand instead" });
   await expect(byHand).toHaveAttribute(
@@ -930,8 +930,8 @@ test("Add it to Bindex and Add by hand instead carry the barcode: the page says 
     `/inventory/new?barcode=${packet}&back=scan`,
   );
 
-  // Add it to Bindex: the photo screen says what the new item will remember, and Back goes to the scanner.
-  await which.getByRole("link", { name: "Add it to Bindex" }).click();
+  // Add it to bindex: the photo screen says what the new item will remember, and Back goes to the scanner.
+  await which.getByRole("link", { name: "Add it to bindex" }).click();
   await expect(page).toHaveURL(
     new RegExp(`/add\\?barcode=${packet}&back=scan`),
   );
@@ -1183,7 +1183,7 @@ test("a second press of a row while the first one's answer is on its way does no
   // the Undo away ("already pairs" has none).
   await putStatus(sheet).getByRole("button", { name: "Undo" }).click();
   await expect(putStatus(sheet)).toContainText(
-    `Bindex no longer pairs ${packet} with this item.`,
+    `bindex no longer pairs ${packet} with this item.`,
   );
   expect(pairings).toBe(1);
   expect(await barcodesOf(app.api, nut)).toEqual([]);

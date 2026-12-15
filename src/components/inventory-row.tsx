@@ -22,7 +22,7 @@ export type InventoryRowProps = {
   /** Spec in the mono face, for example "M3×5×4". Parts only. */
   spec?: string | null;
   material?: string | null;
-  /** The owner's chosen picture, or null: Bindex decides. Always given, so a screen cannot forget it. */
+  /** The owner's chosen picture, or null: bindex decides. Always given, so a screen cannot forget it. */
   pictureChoice: PictureChoice | null;
   /**
    * Where it lives. A part shows it as a location chip in its canonical form
@@ -43,7 +43,7 @@ export type InventoryRowProps = {
   /** Shows the 48 px photo frame; give the image URL or null for the placeholder. */
   photo?: { src: string | null } | null;
   /**
-   * A part Bindex can draw shows its picture, 40 px square, before the name.
+   * A part bindex can draw shows its picture, 40 px square, before the name.
    * Set this when other rows of the same list have a picture: a row with none
    * then keeps the 40 px as an empty space, so every name starts at the same
    * place. Alone, a row with no picture reserves nothing.
@@ -91,7 +91,7 @@ function ToolPlace({ path, morePlaces }: { path: string; morePlaces: number }) {
  * never cut, and on a narrow row the place chip drops under it and, if it is
  * still too wide, truncates its text (its "+1" never). A tool's path keeps its
  * drawer whole. An item in several places shows "+1" after its main one. Chips
- * inside are static, never links. A part Bindex can draw has its picture
+ * inside are static, never links. A part bindex can draw has its picture
  * before the name (see `alignPictures`).
  * Render it inside RowList as an `li`.
  */

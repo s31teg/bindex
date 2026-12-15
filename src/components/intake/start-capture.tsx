@@ -34,7 +34,7 @@ export function StartCapture({
   carry,
 }: {
   place?: PlaceRef | null;
-  /** What Put away's "Add it to Bindex" brought: the barcode, and that Back goes to the scanner. */
+  /** What Put away's "Add it to bindex" brought: the barcode, and that Back goes to the scanner. */
   carry?: CarryRef | null;
 } = {}) {
   const camera = useRef<HTMLInputElement>(null);

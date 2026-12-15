@@ -205,7 +205,7 @@ describe("isSameOriginClick", () => {
       ...extra,
     });
 
-  it("is true for same-origin with a Referer on a Bindex page at this host", () => {
+  it("is true for same-origin with a Referer on a bindex page at this host", () => {
     for (const path of [
       "/places/AB12",
       "/check",
@@ -268,7 +268,7 @@ describe("isSameOriginClick", () => {
     }
   });
 
-  it("is false when the Referer path cannot be decoded, and true for a decoded page of Bindex", () => {
+  it("is false when the Referer path cannot be decoded, and true for a decoded page of bindex", () => {
     expect(isSameOriginClick(at("https://bindex.example.com/%E0%A4%A"))).toBe(
       false,
     );

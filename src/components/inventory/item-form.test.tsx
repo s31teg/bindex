@@ -257,7 +257,7 @@ describe("the Picture field of the item form (design-spec amendment 48)", () => 
       hexNut,
     );
     expect(text(html)).toContain("Chosen: hex nut, M4, steel.");
-    expect(html).toContain("Let Bindex decide");
+    expect(html).toContain("Let bindex decide");
     expect(html).not.toContain("Show no picture");
   });
 

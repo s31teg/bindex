@@ -22,8 +22,8 @@ import {
 } from "./family";
 
 /**
- * The library's first parts, built from Bindex's own tables:
- * one part per picture Bindex draws (fourteen), and one per kind Bindex reads
+ * The library's first parts, built from bindex's own tables:
+ * one part per picture bindex draws (fourteen), and one per kind bindex reads
  * but does not draw (a ferrule, a crimp terminal; never a lever connector).
  * Every part is what `normaliseDescription` saves, so the library can store
  * it as it is, and passes `checkPart` with no blocking finding (start.test.ts
@@ -112,7 +112,7 @@ const STARTERS: readonly Starter[] = [
   },
   {
     // TYPE_NAMES says "Flat washer, sized by outside diameter and thickness",
-    // which Bindex reads as nothing; "Flat washer" it reads and draws.
+    // which bindex reads as nothing; "Flat washer" it reads and draws.
     type: "washerdim",
     title: "Flat washer",
     sizes: () => [sampleSize("washerdim")],
@@ -154,7 +154,7 @@ const STARTERS: readonly Starter[] = [
 
 /** What the library says of where a starter's sizes came from. `engineCommit` is the site's own (the first seven characters are shown). */
 function sourcesText(engineCommit: string | undefined): string {
-  const base = "From Bindex's own drawing tables and everyday sizes";
+  const base = "From bindex's own drawing tables and everyday sizes";
   return engineCommit
     ? `${base} (engine ${engineCommit.slice(0, 7)}).`
     : `${base}.`;
@@ -208,7 +208,7 @@ export function starterParts(engineCommit?: string): PartDescription[] {
       FERRULE_ROWS.map((n) => `${n} mm²`),
       sources,
     ),
-    // Bindex reads the stud from this name and a size that is the stud alone.
+    // bindex reads the stud from this name and a size that is the stud alone.
     unpictured(
       "Ring crimp terminal",
       "Crimp terminals",

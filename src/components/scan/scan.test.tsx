@@ -152,7 +152,7 @@ describe("ScanOverlay", () => {
       marker("AAAAAA", "found", 480, 480),
       marker("5012345678955", "outside", 100, 100, null),
     ]);
-    expect(html).toContain('aria-label="Bindex label AAAAAA"');
+    expect(html).toContain('aria-label="bindex label AAAAAA"');
     expect(html).toContain('aria-label="Barcode 5012345678955"');
     expect(html.match(/<button/g)).toHaveLength(2);
     // 60 decoded px are 36 px on this box (0.6 each): the target is raised to 44.

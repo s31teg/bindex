@@ -117,7 +117,7 @@ test("the camera reads a product barcode and Put away opens the sheet of the ite
   await app.check();
 });
 
-test("the packet's barcode still in view while Put away waits for the item's Bindex label: the caption says what is waited for, and Cancel is never under it, at 390 and at 320", async ({
+test("the packet's barcode still in view while Put away waits for the item's bindex label: the caption says what is waited for, and Cancel is never under it, at 390 and at 320", async ({
   app,
   page,
 }) => {
@@ -128,7 +128,7 @@ test("the packet's barcode still in view while Put away waits for the item's Bin
   const which = page.getByRole("dialog", { name: "Which item is this?" });
   await expect(which).toBeVisible({ timeout: 60_000 });
   await settled(which);
-  await which.getByRole("button", { name: "Scan its Bindex label" }).click();
+  await which.getByRole("button", { name: "Scan its bindex label" }).click();
   await expect(which).toBeHidden();
 
   const cancel = page.getByRole("button", { name: "Cancel scanning a label" });
@@ -142,7 +142,7 @@ test("the packet's barcode still in view while Put away waits for the item's Bin
     // The packet stays in view, and the reading goes on: the caption must not turn into "was looked up, tap it",
     // which would send the packet's barcode as the label. It is the wait's sentence, however long it is looked at.
     await expect(caption).toHaveText(
-      "Scan the Bindex label of the item, or of the place it lives in.",
+      "Scan the bindex label of the item, or of the place it lives in.",
     );
     await expect(caption).not.toContainText("tap it");
     const boxes = await page.evaluate(() => {

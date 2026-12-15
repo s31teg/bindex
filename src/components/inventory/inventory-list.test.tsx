@@ -772,7 +772,7 @@ describe("a chosen picture in the Inventory lists (amendment 48)", () => {
       <InventoryTable entries={entries} hrefFor={(e) => `/x?${e.code}`} />,
     );
 
-  it("the table's picture column and its width follow a chosen drawing on a name Bindex does not read", () => {
+  it("the table's picture column and its width follow a chosen drawing on a name bindex does not read", () => {
     const columns = inventoryColumns([coupling()]).map((c) => c.key);
     expect(columns.slice(0, 2)).toEqual(["picture", "name"]);
     expect(fullSetNeedPx([coupling()])).toBe(fullSetNeedPx([entry()]));

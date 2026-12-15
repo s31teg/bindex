@@ -170,7 +170,7 @@ function quantitiesText(parts: readonly { qty: number }[]): string {
 }
 
 /**
- * "Split B1-B2?": one row per part, each with a "Goes to" choice and Bindex's
+ * "Split B1-B2?": one row per part, each with a "Goes to" choice and bindex's
  * suggestion already chosen. A part that came from two or more cells and has
  * not changed since the merge also offers (and has chosen) "as before".
  */
@@ -245,7 +245,7 @@ export function SplitSheet({
       open={open}
       onClose={onClose}
       title={`Split ${range}?`}
-      description="Each part goes to one cell. Bindex has chosen where it was before the merge."
+      description="Each part goes to one cell. bindex has chosen where it was before the merge."
       footer={
         <>
           <Button size="lg" onClick={onClose}>

@@ -8,12 +8,12 @@ import {
 
 /**
  * The owner's chosen picture of a part (design-spec amendment 48). null (no
- * choice) lets Bindex decide from the name, spec, material and kind.
+ * choice) lets bindex decide from the name, spec, material and kind.
  *
  * `{ source: "none" }` shows no picture. `{ source: "drawing" }` shows that
  * drawing, which is always one the picture route would answer, canonical (on
  * its grid and inside its limits). `source` is the discriminator: a later
- * source (a library part) is read by this version as "Bindex decides".
+ * source (a library part) is read by this version as "bindex decides".
  */
 export type PictureChoice =
   | { source: "none" }
@@ -59,7 +59,7 @@ export function checkPictureChoice(value: unknown): PictureChoiceCheck {
   if (!isPlainObject(value)) {
     return refuse(
       [],
-      'A chosen picture is {"source":"none"} or {"source":"drawing","drawing":{…}}; null lets Bindex decide.',
+      'A chosen picture is {"source":"none"} or {"source":"drawing","drawing":{…}}; null lets bindex decide.',
     );
   }
   if (value.source === "none") {
@@ -127,7 +127,7 @@ export function checkPictureChoice(value: unknown): PictureChoiceCheck {
     if (canonical[key] !== drawing[key]) {
       return refuse(
         ["drawing", key],
-        `${drawing[key]} is not a ${key} Bindex draws for this picture; the nearest it draws is ${canonical[key]}.`,
+        `${drawing[key]} is not a ${key} bindex draws for this picture; the nearest it draws is ${canonical[key]}.`,
       );
     }
   }
@@ -147,9 +147,9 @@ export function checkPictureChoice(value: unknown): PictureChoiceCheck {
 }
 
 /**
- * A stored value as this version reads it: a choice, or null (Bindex decides)
+ * A stored value as this version reads it: a choice, or null (bindex decides)
  * for nothing, JSON null or anything it cannot read. It does not parse
- * strings (a double-encoded value reads as "Bindex decides") and never throws.
+ * strings (a double-encoded value reads as "bindex decides") and never throws.
  */
 export function readPictureChoice(value: unknown): PictureChoice | null {
   try {
@@ -161,14 +161,14 @@ export function readPictureChoice(value: unknown): PictureChoice | null {
   }
 }
 
-/** An item as far as its picture goes: what Bindex reads, and the owner's choice. */
+/** An item as far as its picture goes: what bindex reads, and the owner's choice. */
 export type ItemPictureInput = PartInput & {
   pictureChoice: PictureChoice | null;
 };
 
 /**
  * The picture an item shows, on every screen: none for a tool; the owner's
- * chosen picture when there is one (a drawing, or none); otherwise what Bindex
+ * chosen picture when there is one (a drawing, or none); otherwise what bindex
  * decides from the name, spec, material and kind (partDrawing, unchanged).
  * Pure; shared by the server and the browser.
  */

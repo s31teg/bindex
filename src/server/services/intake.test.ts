@@ -1834,7 +1834,7 @@ describe("a chosen picture in the draft", () => {
     expect((await getIntake(t.db, id)).draft.pictureChoice).toBeNull();
   });
 
-  it("stores a choice and reads it back, and null lets Bindex decide again", async () => {
+  it("stores a choice and reads it back, and null lets bindex decide again", async () => {
     const { id } = await createIntake(t.db);
     const saved = await updateIntakeDraft(t.db, id, {
       pictureChoice: chosen as never,
@@ -1856,7 +1856,7 @@ describe("a chosen picture in the draft", () => {
     expect(after.draft.pictureChoice).toEqual(chosen);
   });
 
-  it("refuses a choice Bindex cannot draw", async () => {
+  it("refuses a choice bindex cannot draw", async () => {
     const { id } = await createIntake(t.db);
     await expect(
       updateIntakeDraft(t.db, id, {

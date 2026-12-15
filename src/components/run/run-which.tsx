@@ -151,7 +151,7 @@ function TickBox({
   );
 }
 
-/** One column head: the picture of a sample part (where Bindex draws one), the label, and the spoken name. */
+/** One column head: the picture of a sample part (where bindex draws one), the label, and the spoken name. */
 function ColumnHead({ grid, col }: { grid: TickGrid; col: number }) {
   const axis = grid.cols[col];
   if (!axis) return null;
@@ -554,7 +554,7 @@ export function RunWhich({
           </div>
         ))}
         <p className="type-small m-0 text-muted">
-          Tick the sizes to add. A number shows one already in Bindex, with its
+          Tick the sizes to add. A number shows one already in bindex, with its
           count.
         </p>
 

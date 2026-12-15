@@ -7,7 +7,7 @@ import { choosePlace } from "./support/ui";
 
 /**
  * Flow 58, phone (390 x 844, dark): choosing a part's picture, and a spec
- * Bindex offers to correct (design-spec amendment 48, recipe 7.40, M36 and M37).
+ * bindex offers to correct (design-spec amendment 48, recipe 7.40, M36 and M37).
  *
  * What a unit test cannot show, this shows in the browser: the Picture field
  * is drawn with the page and nothing moves when the script starts; nothing in
@@ -20,7 +20,7 @@ import { choosePlace } from "./support/ui";
  * It uses only the fake printer (none is pressed): Save turns "Print label
  * after saving" off where it is on. Every place and item is made through the
  * REST helpers or the forms with the spec's own tag, and removed in `finally`.
- * No part is named with the tag: a word Bindex does not know would get no
+ * No part is named with the tag: a word bindex does not know would get no
  * picture (flow 55). The forms' Category is the tag, so search finds them.
  */
 
@@ -30,7 +30,7 @@ const INSERT_NAME = "Heat-set insert";
 const INSERT_DRAWN =
   "Drawn as: heat-set insert, M2, 4 mm across, 3 mm long, brass.";
 const SPEC_REASON =
-  "Bindex cannot read this spec as the size of a heat-set insert. It reads sizes like M3×5×4 (thread × outside diameter × length) or M3.";
+  "bindex cannot read this spec as the size of a heat-set insert. It reads sizes like M3×5×4 (thread × outside diameter × length) or M3.";
 
 /** The Picture field: a group named "Picture". */
 const field = (page: Page) =>
@@ -331,9 +331,9 @@ test("choose a part's picture, take a corrected spec, and see it on every screen
     await button(field(page), "Show no picture").click();
     await expect(status(page)).toContainText("No picture: your choice.");
     await expect(status(page)).toContainText(
-      "Bindex would draw a heat-set insert, M2, 4 mm across, 3 mm long, brass.",
+      "bindex would draw a heat-set insert, M2, 4 mm across, 3 mm long, brass.",
     );
-    await expect(button(field(page), "Let Bindex decide")).toBeFocused();
+    await expect(button(field(page), "Let bindex decide")).toBeFocused();
     await printOff(page);
     await saveAndLeaveItem(page);
     await expect(pictures(page.locator("main"))).toHaveCount(0);
@@ -351,7 +351,7 @@ test("choose a part's picture, take a corrected spec, and see it on every screen
     // Hex nut's row has a picture, so the insert's row keeps the room for one.
     await expect(noneRow.locator("[data-picture-space]")).toHaveCount(1);
 
-    // 9. Choose picture: the nearest marked, the sizes from Bindex's drawing.
+    // 9. Choose picture: the nearest marked, the sizes from bindex's drawing.
     await app.visit(`/i/${code}/edit`);
     await button(field(page), "Choose picture").click();
     await expect(dialog).toBeVisible();
@@ -359,7 +359,7 @@ test("choose a part's picture, take a corrected spec, and see it on every screen
       dialog.getByRole("heading", { name: "Choose picture", level: 2 }),
     ).toBeFocused();
     await expect(dialog).toContainText(
-      `Pick what ${INSERT_NAME} looks like. Bindex draws it with the sizes you give. Nearest to the name: Heat-set insert.`,
+      `Pick what ${INSERT_NAME} looks like. bindex draws it with the sizes you give. Nearest to the name: Heat-set insert.`,
     );
     await expect(dialog.getByRole("heading", { level: 3 })).toHaveText([
       "Machine screws",
@@ -429,7 +429,7 @@ test("choose a part's picture, take a corrected spec, and see it on every screen
     await expect(status(page)).toContainText(
       "Chosen: heat-set insert, M2, 4 mm across, 6 mm long, brass.",
     );
-    await expect(button(field(page), "Let Bindex decide")).toBeVisible();
+    await expect(button(field(page), "Let bindex decide")).toBeVisible();
     await printOff(page);
     await saveAndLeaveItem(page);
 
@@ -480,10 +480,10 @@ test("choose a part's picture, take a corrected spec, and see it on every screen
     await expectAddress(pictures(found), { ...CHOSEN, size: "64x64" });
     await page.keyboard.press("Escape");
 
-    // 11. Let Bindex decide: the insert is drawn from the spec again.
+    // 11. Let bindex decide: the insert is drawn from the spec again.
     await app.visit(`/i/${code}/edit`);
     await expect(status(page)).toContainText("Chosen:");
-    await button(field(page), "Let Bindex decide").click();
+    await button(field(page), "Let bindex decide").click();
     await expect(status(page)).toContainText(INSERT_DRAWN);
     await expect(button(field(page), "Show no picture")).toBeFocused();
     await printOff(page);
@@ -579,7 +579,7 @@ test("choose a part's picture, take a corrected spec, and see it on every screen
     await page.getByLabel("Material").blur();
     await expect(status(page)).toContainText("No picture.");
     await expect(status(page)).toContainText(
-      "Bindex does not recognise this name as a part it draws.",
+      "bindex does not recognise this name as a part it draws.",
     );
     // The field stands after Kind and before Category.
     const kindTop = await pageTop(button(page, "Tool"));

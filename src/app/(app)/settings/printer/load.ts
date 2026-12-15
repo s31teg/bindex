@@ -59,7 +59,7 @@ export function toPrinterView(printer: Printer, now: Date): PrinterView {
 }
 
 /**
- * The stored formats this printer should hold, each marked from what Bindex
+ * The stored formats this printer should hold, each marked from what bindex
  * last recorded: installed (the recorded layout matches today's), out of date
  * (recorded, but the layout or the printer's settings changed since) or
  * missing (never installed, or a check found it gone). This is the last known

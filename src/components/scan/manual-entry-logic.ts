@@ -1,6 +1,6 @@
 /** The help under the typed field in Put away: a barcode is typed there too. */
 export const PUT_AWAY_ENTRY_HELP =
-  "The six characters on a Bindex label, or the number under a barcode.";
+  "The six characters on a bindex label, or the number under a barcode.";
 
 /** The help under the typed field in the other modes. */
 export const ENTRY_HELP = "Six characters, printed on the label.";

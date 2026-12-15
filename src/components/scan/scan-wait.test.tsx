@@ -52,7 +52,7 @@ describe("the waits of Put away", () => {
       <ScanWaitNotice wait={label} onCancel={noop} />,
     );
     expect(other).toContain(
-      "Scan the Bindex label of the item, or of the place it lives in.",
+      "Scan the bindex label of the item, or of the place it lives in.",
     );
     expect(other).toContain('aria-label="Cancel scanning a label"');
   });
